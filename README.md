@@ -6,7 +6,8 @@ To see it, open `index.html` in a browser. There is nothing to install.
 
 - `index.html`: all pages and text
 - `style.css`: layout, colour and type
-- `live.js`: live roads, weather, map, cameras and Ledger Radio
+- `live.js`: live roads, weather, map, cameras and the radio player
+- `bulletin.js`: turns the live data into plain spoken lines
 - `snapshot.js`: saved data, shown only when the live feeds cannot be reached
 - `images/`: 3D illustrations made for this paper
 
@@ -14,8 +15,15 @@ To see it, open `index.html` in a browser. There is nothing to install.
 
 - Roads and cameras: City of Ottawa, https://traffic.ottawa.ca/en/opendata, no key needed. The city asks developers who use camera images to register.
 - Weather: Environment and Climate Change Canada, https://api.weather.gc.ca
-- The bulletin is read by the voice built into the visitor's browser, so it costs nothing to run.
 
-The headlines Ledger Radio reads are in `NEWS` in `live.js`. Each has an end date and drops out on its own.
+## Ledger Radio
+
+Every 10 minutes from 5 a.m. to midnight, `.github/workflows/radio.yml` runs `radio/build.mjs`. It reads the live data, writes the bulletin, voices new lines with ElevenLabs and puts the result on the `radio` branch. The website plays it, and every listener hears the same line at the same moment.
+
+To go on air, add the ElevenLabs key as a repository secret named `ELEVENLABS_API_KEY` (Settings, Secrets and variables, Actions). Until then the schedule does nothing and spends nothing. Never put the key in a file.
+
+A line is voiced once and reused. New text is limited to 5,000 characters a day; change `RADIO_DAILY_CHARS` to move the limit. Reports can be 10 to 20 minutes old, because GitHub does not promise exact times.
+
+The headlines the radio reads are in `NEWS` in `bulletin.js`. Each has an end date and drops out on its own.
 
 The stories are samples drafted with AI from the public reports linked under each one. No editor has reviewed them.

@@ -1,0 +1,25 @@
+name: Ledger Radio
+# Every 10 minutes from 5 a.m. to midnight in Ottawa (UTC times). Does nothing until ELEVENLABS_API_KEY is set.
+on:
+  schedule:
+    - cron: '4-59/10 0-4,10-23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: radio, cancel-in-progress: false}
+jobs:
+  air:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}'}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.ELEVENLABS_API_KEY != ''
+      - name: Voice the bulletin and publish it to the radio branch
+        if: env.ELEVENLABS_API_KEY != ''
+        run: |
+          git fetch --depth 1 origin radio && git worktree add radio-out FETCH_HEAD || mkdir -p radio-out
+          node radio/build.mjs
+          rm -rf radio-out/.git && cd radio-out && git init -q -b radio && git add -A
+          git -c user.name='Ledger Radio' -c user.email='radio@users.noreply.github.com' commit -qm "On air $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" radio
