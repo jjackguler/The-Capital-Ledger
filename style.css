@@ -141,7 +141,33 @@ footer p{max-width:440px}
 .story .field h1{padding:clamp(48px,7vw,110px) max(20px,3.9vw) 0;font-size:clamp(50px,9vw,146px);line-height:.94;letter-spacing:-.03em}
 .story .field>p{padding:24px max(20px,3.9vw) 0;font-size:clamp(20px,2.1vw,32px);line-height:1.34;max-width:30em;font-weight:500}
 
+/* cases */
+.caseband{background:var(--deep);color:var(--cream);padding:80px max(20px,3.9vw) 88px}
+.caseband h2{font-size:clamp(40px,6vw,92px);line-height:.98;letter-spacing:-.025em;max-width:13em}
+.caseband p{margin:22px 0 30px;font-size:clamp(19px,1.8vw,27px);max-width:30em}
+.caseband a,.send{display:inline-flex;align-items:center;min-height:60px;padding:0 30px;border:0;border-radius:30px;background:#F6B81F;color:var(--ink);font:700 21px/1 "Schibsted Grotesk",Arial,sans-serif;text-decoration:none;cursor:pointer}
+.caseband a:hover,.send:hover{background:#FFD25E}
+.steps,.file,.mine,.opencases{padding:72px max(20px,3.9vw)}
+.steps h2,.file h2,.mine h2,.opencases h2{font-size:clamp(34px,3.6vw,52px);line-height:1.03;letter-spacing:-.018em}
+.steps ol{list-style:none;counter-reset:s;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:40px}
+.steps li{counter-increment:s}.steps li::before{content:counter(s);display:block;font:400 92px/.9 Gloock,Georgia,serif;color:var(--red)}
+.steps h3{font-size:29px;line-height:1.1;margin:14px 0 8px}
+.file{background:var(--ice);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:72px}
+.file form{display:grid;gap:8px;margin-top:28px;max-width:720px}
+.file label{font:700 17px/1.4 "Schibsted Grotesk",Arial,sans-serif;margin-top:14px}
+.file input,.file select,.file textarea{width:100%;font:400 19px/1.4 Newsreader,Georgia,serif;padding:14px 16px;border:2px solid var(--deep);border-radius:8px;background:#fff;color:var(--ink)}
+.file input:focus-visible,.file select:focus-visible,.file textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.send{margin-top:22px;justify-self:start;background:var(--deep);color:var(--cream)}.send:hover{background:#17455E}
+#case-note{font:600 17px/1.4 "Schibsted Grotesk",Arial,sans-serif;min-height:1.4em}
+.fine{align-self:start;margin-top:8px}.fine h3{font-size:27px;margin-bottom:12px}.fine p{margin-bottom:14px}
+#my-cases{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:28px;max-width:760px}
+#my-cases h3{font-size:27px;line-height:1.1}#my-cases p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}#my-cases small{font:500 15px/1.5 "Schibsted Grotesk",Arial,sans-serif;color:#5A5450;display:block}
+#my-cases button{margin-top:10px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;background:none;color:var(--ink);font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif;cursor:pointer}
+.opencases{background:var(--blush)}.opencases>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:48px;margin-top:36px}
+.opencases h3{font-size:31px;line-height:1.08;margin-bottom:12px}.opencases article p{margin-bottom:12px}.opencases b{font:700 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}.opencases a{font:700 17px/1.4 "Schibsted Grotesk",Arial,sans-serif}
+
 @media(max-width:1099px){
+ .file{grid-template-columns:1fr;gap:36px}
  .onair{grid-template-columns:1fr}.onair>div:last-child{position:static}
  .s-desks .text{height:auto;padding:22vw max(20px,8vw) 40px;font-size:20px}
  .s-desks .top{margin-bottom:0}
