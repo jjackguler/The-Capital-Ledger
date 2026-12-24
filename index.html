@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Capital Ledger</title>
+<meta name="claude:search" content="Working sample of a local newspaper website for Ottawa. Full-screen 3D illustrated covers in red, ice blue and green lead to three stories: office desks, the skating canal and a summer flood. Marked facts open to show their source.">
+<meta name="description" content="Ottawa, seen from above. A design sample for a local newspaper.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:opsz,wght@6..72,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="view" id="v-front">
+<section class="hero"><header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Stories"><a href="#desks">Desks</a><a href="#canal">The canal</a><a href="#flood">The flood</a></nav></header>
+<img src="images/desks.jpg" width="1500" height="2000" alt="Seen from above: ninety cream desks in rows on a red floor, and ten black chairs drifting with no desk">
+<div class="lead"><h1><a href="#desks">Ninety desks.<br>One hundred<br>public servants.</a></h1>
+<p>Ottawa’s biggest employer called its staff back four days a week. By fall it lacked room for about one in ten.</p></div>
+</section>
+<section class="pair">
+<a class="c1" href="#canal"><img src="images/ice.jpg" width="1500" height="2000" alt="Seen from above: a skater in red carves the number 30 into canal ice"><p>The canal opens when its ice is about this thick, in centimetres. Last winter it held for 56 days.</p><h2>centimetres to winter</h2></a>
+<a class="c2" href="#flood"><img src="images/lawn.jpg" width="1500" height="2000" alt="Seen from above: the contents of a basement laid out in rows on a green lawn"><div><h2>Everything we kept below the stairs</h2><p>What the Canada Day storm carried up from more than 7,000 Ottawa basements.</p></div></a>
+</section>
+<section class="more">
+<article><h3>Sutcliffe wins again, with 44.6 per cent</h3><p>Jeff Leiper took 33.9 per cent. Fewer than four in ten eligible voters cast a ballot.</p></article>
+<article><h3>Twenty-one familiar faces, three new ones</h3><p>Most incumbents are back at the council table. Kanata South is not among them.</p></article>
+<article><h3><a href="#canal">Could a chilled canal save skating?</a></h3><p>A study is weighing 1.3 kilometres of permanently refrigerated ice downtown.</p></article>
+<article><h3><a href="#desks">The shared offices closed. Where did 15,000 people go?</a></h3><p>More than that many federal workers had registered at the 12 sites that shut in September.</p></article>
+</section>
+<section class="proof"><div class="wrap"><h2>Tap a marked fact to see where it comes from</h2>
+<div class="say">Federal staff are due on site <button type="button" aria-expanded="false" aria-controls="answer" data-d="In force since July 6, 2026." data-s="The Canadian Press" data-u="https://www.cp24.com/news/canada/2026/07/06/office-space-scarce-as-federal-public-servants-return-to-the-office-four-days-a-week/">four days a week</button>. In September there was no room for <button type="button" aria-expanded="false" aria-controls="answer" data-d="The procurement department’s own estimate." data-s="CTV News Ottawa" data-u="https://www.ctvnews.ca/ottawa/article/10-of-federal-public-servants-cant-be-accommodated-in-office-4-days-a-week/">about one in ten</button>. The move is expected to cost <button type="button" aria-expanded="false" aria-controls="answer" data-d="What federal organizations expected to spend, as of September 2026." data-s="The Canadian Press" data-u="https://www.bnnbloomberg.ca/business/politics/2026/09/23/federal-organizations-to-spend-more-than-18-million-on-return-to-office">more than $18 million</button>.</div><p id="answer" aria-live="polite">Nothing picked yet. Each marked fact opens its source here.</p></div></section>
+</main>
+
+<main class="view s-desks" id="v-desks" hidden>
+<div class="top"><header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Stories"><a href="#desks">Desks</a><a href="#canal">The canal</a><a href="#flood">The flood</a></nav></header><h1>Please take<span><span>a </span><span>seat</span></span></h1>
+<p class="deck">Public servants are due in the office four days a week. For about one in ten, there was nowhere to sit this fall.</p>
+<p class="meta">Sample story<br>December 24, 2026<br>Two-minute read, six sources</p>
+<img class="chair" src="images/chair.png" width="606" height="905" alt="A black office chair seen from behind, with no desk"></div>
+<div class="text"><div class="col l"><div class="shape" aria-hidden="true" style="float:right;height:36.59vw;shape-outside:polygon(44vw 0,25.97vw 0.00vw,25.74vw 0.68vw,25.74vw 6.55vw,35.37vw 9.77vw,35.46vw 15.13vw,27.85vw 16.92vw,27.32vw 23.72vw,35.99vw 26.65vw,35.70vw 36.59vw,44vw 36.59vw)"></div><p>Federal public servants have been due on site four days a week since July 6. Executives had already moved to five days on May 4. Before that, most core employees had been coming in three days a week since September 2024.</p>
+<p>The floor space has not kept up. In September, Public Services and Procurement Canada said about 10 per cent of public servants could not be accommodated four days a week this fall. It aims to cut that to five per cent by March 31, 2027.</p>
+<p>So the search is on for rooms. In July the department asked landlords what they had to offer in three places: downtown Ottawa, Orléans and Kanata.</p>
+<p>While it looked, another door closed. The GCcoworking sites in Ottawa and Gatineau shut at the end of September. There were 12 of them, and more than 15,000 public servants in over 50 departments and agencies had signed up to use them.</p>
+</div><div class="col r"><div class="shape" aria-hidden="true" style="float:left;height:36.59vw;shape-outside:polygon(0vw 0,18.94vw 0.00vw,16.67vw 3.97vw,16.58vw 7.19vw,9.92vw 10.41vw,16.20vw 14.42vw,17.30vw 18.00vw,17.30vw 23.36vw,14.38vw 26.58vw,14.14vw 36.59vw,0vw 36.59vw)"></div><p>Three departments said in the spring that they would hold off on the four-day rule because they lacked the space: Global Affairs Canada, Statistics Canada, and Immigration, Refugees and Citizenship Canada.</p>
+<p>The bill is still being added up. Federal organizations expect to spend more than $18 million on the return, The Canadian Press reported in September. The procurement department had not finished its own estimate.</p>
+<p>Downtown, some are glad of the traffic. Mayor Mark Sutcliffe has said more workers are good news for the ByWard Market and Centretown, if not for all of them.</p>
+<p>We have not found a public list of the buildings and teams still short of desks. If yours is one of them, tell us.</p>
+</div></div>
+<section class="src"><div class="wrap"><div><h2>Check it yourself</h2><p>This sample was drafted with AI from the reports listed here. No editor has reviewed it yet. In the live paper, a named editor signs every story.</p></div><ul><li><a href="https://www.ctvnews.ca/ottawa/article/10-of-federal-public-servants-cant-be-accommodated-in-office-4-days-a-week/">CTV News Ottawa: the ten per cent</a></li><li><a href="https://www.cp24.com/news/canada/2026/07/06/office-space-scarce-as-federal-public-servants-return-to-the-office-four-days-a-week/">The Canadian Press: space scarce as the rule begins</a></li><li><a href="https://www.cp24.com/news/canada/2026/05/04/executive-public-servants-are-back-in-the-office-full-time-starting-today/">The Canadian Press: executives back full time</a></li><li><a href="https://www.bnnbloomberg.ca/business/2026/05/22/federal-government-to-re-introduce-assigned-seating-for-public-servants-this-summer/">BNN Bloomberg: three departments delay</a></li><li><a href="https://www.bnnbloomberg.ca/business/politics/2026/09/23/federal-organizations-to-spend-more-than-18-million-on-return-to-office">The Canadian Press: the $18 million</a></li><li><a href="https://www.cp24.com/news/canada/2026/02/05/federal-government-to-order-public-servants-back-to-office-minimum-4-days-per-week-this-summer/">CTV News: the mayor on downtown</a></li></ul></div></section>
+<a class="next" href="#canal">Next: thirty centimetres to winter</a>
+</main>
+
+<main class="view s-ice" id="v-canal" hidden>
+<div class="photo"><img src="images/ice.jpg" width="1500" height="2000" alt="Seen from above: a skater in red carves the number 30 into canal ice; dark open water lies beyond"><header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Stories"><a href="#desks">Desks</a><a href="#canal">The canal</a><a href="#flood">The flood</a></nav></header>
+<div class="over"><p>The Rideau Canal opens when its ice is about this thick. Last winter it held for 56 days. In 2022–23 it never opened.</p></div><h1>centimetres to winter</h1></div>
+<article class="read"><p>Every fall the canal is drained so that change rooms, stairs and ramps can be set along its 7.8 kilometres. Then the water rises again, and Ottawa waits for cold.</p>
+<p>The number to watch is 30. That is how many centimetres of good ice the National Capital Commission generally wants before it lets skaters on, though it has made exceptions.</p>
+<p>Lately the wait has been a gamble.</p>
+<h2>Days of skating, winter by winter</h2>
+<div class="rows"><div>2022–23<span><i style="--v:0.000;--c:#0B2A3B"></i>0 days</span></div><div>2023–24<span><i style="--v:0.179;--c:#0B2A3B"></i>10 days</span></div><div>2024–25<span><i style="--v:0.929;--c:#0B2A3B"></i>52 days</span></div><div>2025–26<span><i style="--v:1.000;--c:#0B2A3B"></i>56 days</span></div></div>
+<p>Last season began on New Year’s Eve and drew more than a million visits before it closed on March 4. This year the commission is preparing under an El Niño, which tends to make ice harder to build.</p>
+<p>One idea for the future: chill the canal itself. The commission has had outside experts look at permanent refrigeration for a 1.3-kilometre stretch downtown.</p></article>
+<section class="src"><div class="wrap"><div><h2>Check it yourself</h2><p>This sample was drafted with AI from the reports listed here. No editor has reviewed it yet. In the live paper, a named editor signs every story.</p></div><ul><li><a href="https://www.ctvnews.ca/ottawa/article/rideau-canal-water-levels-rising-as-ncc-plans-for-skateway-season-in-face-of-el-nino/">CTV News Ottawa: water levels rise for the season</a></li><li><a href="https://ncc-ccn.gc.ca/news/rideau-canal-skateway-56th-season-ends-tomorrow">NCC: the 56th season ends</a></li><li><a href="https://www.cp24.com/news/canada/2026/01/05/ottawa-skaters-lace-up-as-rideau-canal-skateway-fully-opens/">CP24: past seasons compared</a></li><li><a href="https://globalnews.ca/news/12181883/rideau-canal-skateway-refrigeration/">Global News: refrigerating the canal</a></li></ul></div></section>
+<a class="next" href="#flood">Next: everything we kept below the stairs</a>
+</main>
+
+<main class="view s-flood" id="v-flood" hidden>
+<div class="photo"><img src="images/lawn.jpg" width="1500" height="2000" alt="Seen from above: a basement’s contents, all cream except one red bicycle, laid out on a green lawn"><header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Stories"><a href="#desks">Desks</a><a href="#canal">The canal</a><a href="#flood">The flood</a></nav></header>
+<div class="over"><h1>Everything we kept below the stairs</h1><p>On Canada Day the sky dropped 167 millimetres on Britannia. More than 7,000 people reported a flooded basement.</p></div></div>
+<article class="read"><p>The old July 1 record was 58.9 millimetres, set in 1959. This year the airport gauge read 118. The city later called it a storm to expect once in 200 years.</p>
+<p>It did not fall evenly. The east end barely got wet. The west end filled up.</p>
+<h2>Rain on July 1, by station</h2>
+<div class="rows"><div>Britannia<span><i style="--v:1.000;--c:#1B7354"></i>167 mm</span></div><div>Colonnade<span><i style="--v:0.904;--c:#1B7354"></i>151 mm</span></div><div>Nepean<span><i style="--v:0.862;--c:#1B7354"></i>144 mm</span></div><div>Mooney’s Bay<span><i style="--v:0.701;--c:#1B7354"></i>117 mm</span></div><div>Trim Road<span><i style="--v:0.090;--c:#1B7354"></i>15 mm</span></div></div>
+<p>For days, no one at city hall had the full picture. Reports of flooded basements passed 1,900 by the next day and kept climbing, to more than 6,000 when staff briefed council, and later to more than 7,000.</p>
+<p>Some of the water was sewage. Families tore out drywall and carpet and carried the rest to the curb: furniture, appliances, boxes.</p></article>
+<section class="src"><div class="wrap"><div><h2>Check it yourself</h2><p>This sample was drafted with AI from the reports listed here. No editor has reviewed it yet. In the live paper, a named editor signs every story.</p></div><ul><li><a href="https://www.ctvnews.ca/ottawa/article/canada-day-storm-a-1-in-200-year-weather-event-with-167-mm-of-rain-in-some-areas-city-of-ottawa/">CTV News Ottawa: a one-in-200-year storm</a></li><li><a href="https://www.ctvnews.ca/ottawa/article/full-extent-of-canada-day-flooding-in-ottawa-took-days-to-learn-city-staff-say/">CTV News Ottawa: the extent took days to learn</a></li><li><a href="https://www.cp24.com/news/canada/2026/07/02/cleanup-underway-after-118-mm-of-rain-hits-ottawa-on-canada-day/">CP24: 1,900 basements by the next day</a></li><li><a href="https://thenarwhal.ca/ottawa-municipal-election-flooding/">The Narwhal: more than 7,000 reports</a></li><li><a href="https://www.ctvnews.ca/ottawa/article/were-getting-through-it-ottawa-residents-continue-difficult-flood-clean-up/">CTV News Ottawa: the clean-up</a></li></ul></div></section>
+<a class="next" href="#desks">Next: ninety desks, one hundred public servants</a>
+</main>
+
+<footer><div class="wrap"><b>The Capital<br>Ledger</b><p>Design sample. The facts come from public reporting. The covers are 3D illustrations made for this paper.</p></div></footer>
+
+<script>
+{
+const views={front:'The Capital Ledger',desks:'Please take a seat',canal:'Centimetres to winter',flood:'Below the stairs'};
+const show=first=>{
+  const id=location.hash.slice(1), v=views[id]?id:'front';
+  for(const k in views)document.getElementById('v-'+k).hidden=k!==v;
+  document.title=v==='front'?views.front:views[v]+' | The Capital Ledger';
+  if(first!==true)scrollTo(0,0);
+};
+addEventListener('hashchange',show); show(true);
+const answer=document.getElementById('answer'), facts=document.querySelectorAll('.say button');
+for(const b of facts)b.addEventListener('click',()=>{
+  for(const o of facts)o.setAttribute('aria-expanded',o===b);
+  const a=document.createElement('a'); a.href=b.dataset.u; a.textContent='Read it at '+b.dataset.s;
+  answer.replaceChildren(b.dataset.d+' ',a);
+});
+}
+</script>
+</body>
+</html>
