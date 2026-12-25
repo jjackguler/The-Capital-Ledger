@@ -21,6 +21,7 @@ To see it, open `index.html` in a browser. There is nothing to install.
 - City road data and other City of Ottawa open data: free to reuse, also commercially, with credit, under the city's Open Data Licence.
 - Environment Canada data: free to reuse with the credit "Data Source: Environment and Climate Change Canada". Weather alerts are shown as issued and never reworded.
 - City news releases and web pages are not open data. We read them, report the facts in our own words, and link to the original. We do not copy their text or photos.
+- City news feed: `https://ottawa.ca/en/news.rss`. `city.js` shows its titles and dates with links to the city's pages. The feed also carries the full text of each notice; we do not use it.
 - Other news outlets are tips only. We do not take their wording, headlines or pictures.
 
 ## Ledger Radio
