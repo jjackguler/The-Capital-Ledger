@@ -16,6 +16,13 @@ To see it, open `index.html` in a browser. There is nothing to install.
 - Roads and cameras: City of Ottawa, https://traffic.ottawa.ca/en/opendata, no key needed. The city asks developers who use camera images to register.
 - Weather: Environment and Climate Change Canada, https://api.weather.gc.ca
 
+## Sources and rights
+
+- City road data and other City of Ottawa open data: free to reuse, also commercially, with credit, under the city's Open Data Licence.
+- Environment Canada data: free to reuse with the credit "Data Source: Environment and Climate Change Canada". Weather alerts are shown as issued and never reworded.
+- City news releases and web pages are not open data. We read them, report the facts in our own words, and link to the original. We do not copy their text or photos.
+- Other news outlets are tips only. We do not take their wording, headlines or pictures.
+
 ## Ledger Radio
 
 Every 10 minutes from 5 a.m. to midnight, `.github/workflows/radio.yml` runs `radio/build.mjs`. It reads the live data, writes the bulletin, voices new lines with ElevenLabs and puts the result on the `radio` branch. The website plays it, and every listener hears the same line at the same moment.
