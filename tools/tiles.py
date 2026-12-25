@@ -1,6 +1,6 @@
 # The wire's tile set: one object per desk, seen from above, one ground colour each.
 # python3 tiles.py <name|all> <quality 0..1>
-import sys; sys.path.insert(0, '.')
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 import bmesh
 R = math.radians
@@ -162,4 +162,4 @@ ALL = dict(roads=roads, weather=weather, safety=safety, cityhall=cityhall, waste
 if __name__ == '__main__':
     which, q = sys.argv[1], float(sys.argv[2])
     for name in (ALL if which == 'all' else which.split(',')):
-        ALL[name](q); render(f'r/tile_{name}{"" if q >= 1 else "_t"}.png')
+        ALL[name](q); os.makedirs('r', exist_ok=True); render(f'r/tile_{name}{"" if q >= 1 else "_t"}.png')
