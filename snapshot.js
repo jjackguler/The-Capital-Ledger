@@ -1,7 +1,7 @@
 // City of Ottawa road events, Environment Canada weather: both saved December 24, 2026 at 7:12 p.m.
 // Shown only when the live feeds cannot be reached.
 const SNAPSHOT={at:'2026-12-24T19:12',
-weather:{temp:4,sky:'mostly cloudy',wind:19,gust:30,warn:['Special weather statement'],next:[
+weather:{temp:4,sky:'mostly cloudy',wind:19,gust:30,warn:['Special weather statement'],alerts:[{name:'Special weather statement',url:'https://weather.gc.ca/warnings/report_e.html?onrm104',issued:'2026-12-24T23:41:06Z'}],next:[
 ['Tonight','Rain ending early this evening then cloudy with 60 percent chance of snow. Wind becoming southwest 30 km/h gusting to 50 this evening. Low minus 2. Wind chill minus 9 overnight.'],
 ['Friday','Mainly sunny. Increasing cloudiness late in the morning then 40 percent chance of flurries in the afternoon. Wind southwest 30 km/h gusting to 60. Temperature steady near minus 1.'],
 ['Friday night','Mainly cloudy. 40 percent chance of flurries in the evening. Wind southwest 30 km/h gusting to 50. Low minus 2.']]},
@@ -27,3 +27,16 @@ events:[
 [30425,'CONSTRUCTION','(LRT) BYRON closed between COMPTON and WOODROFFE due to construction. From December 8th 2026, to August 31st 2027.','MEDIUM','2026-12-08T07:00','2027-08-31T17:00',-75.7755,45.3766],
 [30623,'CONSTRUCTION','Highway 417 Eastbound from ELGIN ST to MAIN ST - Nightly Engineering Investigation. 1 Left Lane(s). Left lane closure affecting EB/WB traffic.(Ottawa). 2027-01-04 21:00 to 2027-01-08 06:00','UNKNOWN','2027-01-04T21:00','2027-01-08T06:00',-75.685,45.4118]
 ]};
+
+// The city's news feed as saved with the rest: date, desk, the city's title, the end of its address.
+SNAPSHOT.city=[
+['2026-12-21','weather','Expect the unexpected: Eight ways to prepare for extreme winter weather','expect-unexpected-eight-ways-prepare-extreme-winter-weather'],
+['2026-12-18','community','Ottawa’s generosity shines at 42nd OC Transpo / Loblaw Annual Holiday Food Drive','ottawas-generosity-shines-42nd-oc-transpo-loblaw-annual-holiday-food-drive'],
+['2026-12-17','arts','Discover local sounds on the 2026 #ottmusic Winter City Sounds Playlist','discover-local-sounds-2026-ottmusic-winter-city-sounds-playlist'],
+['2026-12-17','cityhall','Holiday season schedule changes','holiday-season-schedule-changes-0'],
+['2026-12-16','roads','OC Transpo winter service improvements begin Sunday, December 20','oc-transpo-winter-service-improvements-begin-sunday-december-20'],
+['2026-12-16','safety','Protect yourself from job posting scams','protect-yourself-job-posting-scams'],
+['2026-12-15','safety','Don’t let a holiday fire set your festivities ablaze','dont-let-holiday-fire-set-your-festivities-ablaze'],
+['2026-12-14','cityhall','Be it resolved that you join this board or committee','be-it-resolved-you-join-board-or-committee'],
+['2026-12-13','cityhall','City of Ottawa lowers flags to half-mast in honour of former Prime Minister Paul Martin','city-ottawa-lowers-flags-half-mast-honour-former-prime-minister-paul-martin'],
+['2026-12-11','community','City outlines winter services response for people experiencing homelessness','city-outlines-winter-services-response-people-experiencing-homelessness']];

@@ -25,6 +25,7 @@ const readEvents=j=>j.events.filter(e=>e.status!=='ARCHIVED').map(e=>{let g=[];t
 const readSky=j=>{const p=j.properties,c=p.currentConditions||{},v=x=>x?.value?.en;
  return {temp:Math.round(v(c.temperature)),sky:(c.condition?.en||'').toLowerCase(),wind:+v(c.wind?.speed)||0,gust:+v(c.wind?.gust)||0,
   warn:(p.warnings||[]).filter(w=>!/ended/i.test(w.type?.en||'')).map(w=>{const s=(w.description?.en||'').toLowerCase();return s[0]?.toUpperCase()+s.slice(1)}).filter(Boolean),
+  alerts:(p.warnings||[]).filter(w=>!/ended/i.test(w.type?.en||'')&&w.description?.en).map(w=>{const n=w.description.en.toLowerCase();return {name:n[0].toUpperCase()+n.slice(1),url:/^https:\/\/weather\.gc\.ca\//.test(w.url?.en||'')?w.url.en:'',issued:w.eventIssue?.en||''}}),
   next:(p.forecastGroup?.forecasts||[]).slice(0,3).map(f=>[f.period?.textForecastName?.en||'',f.textSummary?.en||''])}};
 const NEWS=[
  ['2027-01-27T00:00','Council wants to cut the monthly bus pass to ninety-five dollars. The draft budget arrives January 27.'],

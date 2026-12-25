@@ -79,6 +79,7 @@ function paint(){
  if(w)document.querySelectorAll('.sky-now').forEach(n=>n.textContent=`${String(w.temp).replace('-','−')}° ${w.sky}`);else document.querySelectorAll('.sky-now').forEach(n=>n.textContent='Weather unavailable');
  const u=$('#events');if(u)u.replaceChildren(...state.events.map(e=>{const l=el('li',e.type==='INCIDENT'?'inc':'');l.dataset.e=e.id;l.append(el('p','',e.text));const d=e.soon?`Starts ${day(e.start)}`:e.end?`Until ${day(e.end)}`:'No end date given';l.append(el('small','',e.type==='INCIDENT'?'Incident. '+d:d));return l}));
  if(!on){lines=script();paintScript()} paintMap();
+ dispatchEvent(new CustomEvent('ledger:live',{detail:{live:state.live,now:state.now,events:state.events,weather:state.weather}}));
 }
 const CAMS=[[118,'417 at Kanata Avenue'],[158,'417 near Pinecrest'],[161,'417 near Carling'],[162,'417, Holland to Parkdale'],[164,'417 near Lees'],[167,'417 at the 174 split'],[85,'174 at Trim'],[64,'Rideau at Sussex']];
 function cams(){const b=$('#cams');if(!b||!state.live)return;$('#cam-wrap').hidden=false;if(!b.children.length)CAMS.forEach(([id,n])=>{const f=el('figure'),i=el('img');i.alt='Traffic camera: '+n;i.width=640;i.height=480;i.dataset.id=id;f.append(i,el('figcaption','',n));b.append(f)});

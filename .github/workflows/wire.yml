@@ -1,0 +1,27 @@
+name: The wire
+# Once an hour: read the City of Ottawa's news feed and keep a sorted record of it on the wire branch.
+# The website reads that record when a visitor's browser can't reach the feed itself.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['wire/**', 'wire-rules.js', '.github/workflows/wire.yml']
+permissions:
+  contents: write
+concurrency: {group: wire, cancel-in-progress: false}
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the feed and publish the record to the wire branch
+        run: |
+          git fetch --depth 1 origin wire && git worktree add wire-out FETCH_HEAD || mkdir -p wire-out
+          node wire/build.mjs
+          test -f wire-out/wire.json || { echo "No record to publish yet."; exit 0; }
+          rm -rf wire-out/.git && cd wire-out && git init -q -b wire && git add -A
+          git -c user.name='The wire' -c user.email='wire@users.noreply.github.com' commit -qm "Wire read $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wire
