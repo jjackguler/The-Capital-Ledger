@@ -31,7 +31,7 @@ To see it, open `index.html` in a browser. There is nothing to install.
 ## Pictures
 
 - Pictures are labelled on the picture itself: "Illustration". No exceptions, on every page and in every share image.
-- Two kinds. 3D renders made by the scripts in `tools/`, for anything that has to be counted or measured (the mugs, the desks, the crates). And everyday scenes made with Google's Gemini image model, for stories about daily life: `moving.jpg`, `lunchroom.jpg`, `desk1857.jpg`, `till.jpg`, `mail.jpg`, `bus.jpg`.
+- Two kinds. 3D renders made by the scripts in `tools/`, for anything that has to be counted or measured (the mugs, the desks, the crates). And everyday scenes made with Google's Gemini image model, for stories about daily life: `moving.jpg`, `lunchroom.jpg`, `desk1857.jpg`, `till.jpg`, `mail.jpg`, `bus.jpg`, `tap.jpg`, `platform.jpg`, `tracks.jpg`, `lot.jpg`, `table.jpg`.
 - Everyday scenes look used: window light, wear, things left lying around. No coloured studio backdrops and no advertising gloss. Nobody is in them, and there is no real place, brand, sign or readable word.
 - New scenes are made in Google Flow, not on ElevenLabs.
 - We never make or alter a picture of a real event, place or person so that it can pass for a photograph.

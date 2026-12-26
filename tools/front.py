@@ -31,10 +31,13 @@ BUS='Inside a city bus on a winter night: a glove and a few coins on an empty bl
 MOVE='An empty apartment on moving day: keys on a worn wooden floor, taped boxes, a rolled rug and wet winter boots.'
 LUNCH='A staff lunchroom before dawn in winter: used coffee mugs on a long table, and one alone at the far end by an empty chair.'
 DESK='A scratched writing desk by candlelight: four envelopes in a pile and a fifth, closed with red wax, set apart.'
-G=dict(robots=im('images/mail.jpg',MAIL,1024,682),groceries=im('images/till.jpg',TILL,819,1024),buspass=im('images/bus.jpg',BUS,1024,682),rent=im('images/moving.jpg',MOVE,1024,682),jobs=im('images/lunchroom.jpg',LUNCH,1024,768),history=im('images/desk1857.jpg',DESK,1024,682))
+G=dict(robots=im('images/mail.jpg',MAIL,1024,682),groceries=im('images/till.jpg',TILL,819,1024),buspass=im('images/bus.jpg',BUS,1024,682),rent=im('images/moving.jpg',MOVE,1024,682),jobs=im('images/lunchroom.jpg',LUNCH,1024,768),history=im('images/desk1857.jpg',DESK,1024,682),
+water=im('images/tap.jpg','A kitchen tap running into a glass on a wet draining board, on a winter evening.',995,559),train=im('images/platform.jpg','An empty railway platform in the snow before sunrise: a thermos, a bag and a mitten on a bench, and train lights far away.',995,559),
+coyotes=im('images/tracks.jpg','A snowy backyard seen through a patio door at first light. A line of paw prints crosses it from the fence to the steps.',995,559),arena=im('images/lot.jpg','A big empty lot in the snow at dusk, with survey stakes, orange ribbon, a hockey stick and a puck.',995,559),
+budget=im('images/table.jpg','A kitchen table late in the evening: a blank sheet and a pen, a calculator, opened envelopes, cold tea and coloured pencils.',995,559))
 ICE='Seen from above: a skater in red carves the number 30 into canal ice.'
 LAWN='Seen from above: the contents of a basement laid out in rows on a green lawn.'
-NOW='<section class="now"><div class="clk"><h2>Ottawa, right now</h2><b id="now-clock"></b><p id="now-day"></p></div><ol id="now"></ol></section>'
+NOW='<section class="rightnow"><div class="clk"><h2>Ottawa, right now</h2><b id="now-clock"></b><p id="now-day"></p></div><ol id="now"></ol></section>'
 def front(M,V,traffic,caseband):
     import asked as Q
     return f'''<section class="lede"><p>{S["desks"][1]}{go("desks")}</p></section>
@@ -46,8 +49,9 @@ def front(M,V,traffic,caseband):
 <section class="row uneven rev">{s("groceries","two real",G["groceries"])}{s("robots","two real low",G["robots"])}</section>
 {traffic}
 <section class="row">{s("crates","two",im("images/crates.jpg","Seen from above: rows of full food crates, and one red crate that is empty."))}{s("guide","two low",im("images/plate.jpg","Seen from above: a plate laid out as a clock, with a knife and a fork for hands."))}</section>
+<section class="row uneven">{s("coyotes","two real",G["coyotes"])}{s("train","two real low",G["train"])}</section>
 <section class="row">{s("history","wide flip real",G["history"])}</section>
-<section class="lst"><h2>Also today</h2><div>{"".join(s(k,"txt") for k in ("buspass","budget","golf","water","shops","train"))}</div></section>
+<section class="lst"><h2>Also today</h2><div>{"".join(s(k,"txt") for k in ("buspass","budget","golf","water","shops","arena"))}</div></section>
 {M.INDEX}
 {caseband}'''
 def city(bar,M,wire,holiday):
@@ -55,9 +59,11 @@ def city(bar,M,wire,holiday):
 {bar}
 <div class="pagehead"><h1>The city</h1><p>Written from public records: city notices, council memos and open data.</p></div>
 <section class="row">{s("shops","wide lead",im("tiles/roads.jpg","A traffic cone on a yellow ground, seen from above.",760,760))}</section>
-<section class="row">{s("water","two",im("tiles/water.jpg","Water, seen from above.",760,760))}{s("budget","two low",im("tiles/cityhall.jpg","A red gavel on a cream ground, seen from above.",760,760))}</section>
+<section class="row uneven">{s("water","two real",G["water"])}{s("budget","two real low",G["budget"])}</section>
 <section class="row">{s("buspass","wide flip real",G["buspass"])}</section>
-<section class="lst"><h2>More from the city</h2><div>{"".join(s(k,"txt") for k in ("robots","rent","train","coyotes","arena","canal","flood","golf","crates","desks"))}</div></section>
+<section class="row uneven rev">{s("train","two real",G["train"])}{s("coyotes","two real low",G["coyotes"])}</section>
+<section class="row">{s("arena","wide real",G["arena"])}</section>
+<section class="lst"><h2>More from the city</h2><div>{"".join(s(k,"txt") for k in ("robots","rent","canal","flood","golf","crates"))}</div></section>
 {M.briefs()}
 {wire}
 {holiday}
@@ -141,16 +147,16 @@ footer{margin-top:clamp(40px,5vw,72px)}
 #v-groceries .shead .pic img{object-position:50% 72%}
 .shead.lived .pic{height:auto;margin-left:max(20px,3.9vw);margin-right:max(20px,3.9vw);max-width:1180px}.shead.lived .pic img{height:auto;max-height:84vh}
 .st.real .pic img{aspect-ratio:auto}.row.uneven{grid-template-columns:1.45fr 1fr}.row.uneven.rev{grid-template-columns:1fr 1.45fr}
-.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px max(32px,3.9vw);padding:clamp(56px,6vw,92px) max(20px,3.9vw) 0}
-.now h2{font-size:clamp(28px,2.6vw,40px)}.now .clk b{display:block;font:700 clamp(64px,8.4vw,132px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.012em;font-variant-numeric:lining-nums tabular-nums;margin-top:10px;white-space:nowrap}.now .clk p{font-size:clamp(19px,1.6vw,24px);margin-top:6px}
+.rightnow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px max(32px,3.9vw);padding:clamp(56px,6vw,92px) max(20px,3.9vw) 0}
+.rightnow h2{font-size:clamp(28px,2.6vw,40px)}.rightnow .clk b{display:block;font:700 clamp(64px,8.4vw,132px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.012em;font-variant-numeric:lining-nums tabular-nums;margin-top:10px;white-space:nowrap}.rightnow .clk p{font-size:clamp(19px,1.6vw,24px);margin-top:6px}
 #now{list-style:none;margin:0;padding:0}#now li{display:grid;grid-template-columns:minmax(118px,.34fr) 1fr;gap:18px;padding:13px 0 13px 20px;border-left:3px solid #D9CFC6;position:relative}
 #now li>b{font:700 17px/1.35 "Schibsted Grotesk",Arial,sans-serif}#now .t{font-size:clamp(20px,1.5vw,23px);line-height:1.3;color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#B8ABA0}#now a.t:hover{text-decoration-color:currentColor}#now small{display:block;font:500 16px/1.4 "Schibsted Grotesk",Arial,sans-serif;color:#5A4E46;margin-top:2px}
 #now .on{border-left-color:#EC432B;background:#FFF0EA}#now .on>b{color:#B3260F}#now .on:first-of-type::before,#now li:not(.on)+.on::before{content:"";position:absolute;left:-9px;top:20px;width:15px;height:15px;border-radius:50%;background:#EC432B;animation:beat 2.4s ease-out infinite}#now .due>b{color:#1B7354}
 @keyframes beat{0%{box-shadow:0 0 0 0 rgba(236,67,43,.5)}70%,100%{box-shadow:0 0 0 14px rgba(236,67,43,0)}}@media(prefers-reduced-motion:reduce){#now .on::before{animation:none!important}}
-@media(max-width:900px){.now{grid-template-columns:1fr}.row.uneven,.row.uneven.rev{grid-template-columns:1fr}}@media(max-width:700px){#now li{grid-template-columns:1fr;gap:2px}.now .clk b{font-size:21vw}.shead.lived .pic{margin-left:0;margin-right:0}.shead.lived .pic img{max-height:none}}
+@media(max-width:900px){.rightnow{grid-template-columns:1fr}.row.uneven,.row.uneven.rev{grid-template-columns:1fr}}@media(max-width:700px){#now li{grid-template-columns:1fr;gap:2px}.rightnow .clk b{font-size:21vw}.shead.lived .pic{margin-left:0;margin-right:0}.shead.lived .pic img{max-height:none}}
 .shead .pic{position:relative;margin-top:22px;height:min(76vh,58vw);overflow:hidden}.shead .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .shead .hd1{padding:40px max(20px,3.9vw) 0;max-width:1240px}.shead h1{font-size:clamp(42px,6.8vw,104px);line-height:1.03}.shead .hd1 p{margin-top:18px;font-size:clamp(21px,2vw,30px);line-height:1.36;max-width:29em}.shead .hd1 .dated{font:600 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}
-.open{display:block;width:100%;height:auto;margin:8px 0 18px}.open text{font:600 17px "Schibsted Grotesk",Arial,sans-serif;fill:#4A403A}.open .g{stroke:#E1D8CF;stroke-width:1.5}.open .now{stroke:#B3260F;stroke-width:2;stroke-dasharray:5 5}.open .nowt{fill:#B3260F}.open .in{fill:#EC432B}.open .out{fill:#0B2A3B}.open .never{fill:#0B2A3B}
+.open{display:block;width:100%;height:auto;margin:8px 0 18px}.open text{font:600 17px "Schibsted Grotesk",Arial,sans-serif;fill:#4A403A}.open .g{stroke:#E1D8CF;stroke-width:1.5}.open .rightnow{stroke:#B3260F;stroke-width:2;stroke-dasharray:5 5}.open .nowt{fill:#B3260F}.open .in{fill:#EC432B}.open .out{fill:#0B2A3B}.open .never{fill:#0B2A3B}
 .tale .rows>div{grid-template-columns:minmax(150px,.8fr) 1.6fr}
 /* colour bands are kept apart by white */
 .checks,.eat,.walk,.dig,.almanac,.cal,.allw,.flu,.kid,.finder,.dates,.src,.proof,.steps+.file,.opencases{margin-top:clamp(32px,4vw,60px)}
