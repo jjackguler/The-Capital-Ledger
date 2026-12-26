@@ -173,7 +173,7 @@ html=f'''<!DOCTYPE html>
 {SHOPS}
 {PAGES}
 <div class="player" role="region" aria-label="Ledger Radio" hidden><b>Ledger Radio</b><p></p>{LISTEN}</div>
-<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The pictures are illustrations made for this paper, in 3D software or with AI. The only photographs are the old ones from the archives, on the History page and under “On this day”, and each carries its credit.</p></div></footer>
+<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The drawings and scenes were made for this paper, in 3D software or with AI, and each says so. The photographs are real. They were shared under free licences, and each carries its photographer’s name.</p>@@PHOTOS@@</div></footer>
 
 <script src="bulletin.js"></script>
 <script src="snapshot.js"></script>
@@ -241,6 +241,7 @@ vids.forEach(v=>io.observe(v));addEventListener('hashchange',()=>setTimeout(()=>
 </body>"""
     return h.replace('</body>',js,1)
 html=covers(html)
+html=html.replace('@@PHOTOS@@','<details class="pcs"><summary>Photo credits</summary><ul>'+''.join(f'<li>{N.by(k)}</li>' for k in dict.fromkeys(N.USED+['lrv']))+'<li>Album photographs: Edwin Lester Brittain, Canadian Museum of History, CC BY-SA 4.0, credited one by one on the <a href="#history">History page</a>.</li></ul><p>Resized for the page, otherwise unchanged.</p></details>')
 _i=html.index('<section class="index">'); html=html[:_i]+'<section class="tdy-w"><div class="tdy" id="today-ph"></div></section>\n'+html[_i:]
 import archive; archive.build('archive-paths.txt','archive-captions.txt','/home/claude/the-capital-ledger/archive.js')
 # every cover says what it is, on the picture itself

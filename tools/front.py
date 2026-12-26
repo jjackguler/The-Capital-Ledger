@@ -32,7 +32,7 @@ MOVE='An empty apartment on moving day: keys on a worn wooden floor, taped boxes
 LUNCH='A staff lunchroom before dawn in winter: used coffee mugs on a long table, and one alone at the far end by an empty chair.'
 DESK='A scratched writing desk by candlelight: four envelopes in a pile and a fifth, closed with red wax, set apart.'
 G=dict(robots=im('images/mail.jpg',MAIL,1024,682),groceries=im('images/till.jpg',TILL,819,1024),buspass=im('images/bus.jpg',BUS,1024,682),rent=im('images/moving.jpg',MOVE,1024,682),jobs=im('images/lunchroom.jpg',LUNCH,1024,768),history=im('images/desk1857.jpg',DESK,1024,682),
-water=im('images/tap.jpg','A kitchen tap running into a glass on a wet draining board, on a winter evening.',995,559),train=im('images/platform.jpg','An empty railway platform in the snow before sunrise: a thermos, a bag and a mitten on a bench, and train lights far away.',995,559),
+water=im('images/tap.jpg','A kitchen tap running into a glass on a wet draining board, on a winter evening.',995,559),train=im('photos/lrv.jpg','A white and red light-rail train rounds a curve under a dark sky.',1500,844)+'<span class="ill">Photograph: Youngjin, CC BY-SA 3.0</span>',
 coyotes=im('images/tracks.jpg','A snowy backyard seen through a patio door at first light. A line of paw prints crosses it from the fence to the steps.',995,559),arena=im('images/lot.jpg','A big empty lot in the snow at dusk, with survey stakes, orange ribbon, a hockey stick and a puck.',995,559),
 budget=im('images/table.jpg','A kitchen table late in the evening: a blank sheet and a pen, a calculator, opened envelopes, cold tea and coloured pencils.',995,559))
 ICE='Seen from above: a skater in red carves the number 30 into canal ice.'

@@ -98,4 +98,8 @@ Every section page is built from `tb()` blocks in `tools/inner.py`: the topic an
 
 ## On this day
 
-`archive.js` opens a dated photograph for today, or the closest date before it. The 54 photographs are by Edwin Lester Brittain of Ottawa (Canadian Museum of History, CC BY-SA 4.0). They are loaded from Wikimedia Commons, whole and unretouched, with the credit, record number and licence under each. To add one, add a line to `tools/archive-captions.txt` and `tools/archive-paths.txt`. Captions are in our own words, from the photographer's notes.
+`archive.js` opens a dated photograph for today, or the closest date before it. The 54 photographs are by Edwin Lester Brittain of Ottawa (Canadian Museum of History, CC BY-SA 4.0). The copies are in `archive/`, whole and unretouched, with the credit, record number and licence under each. To add one, add a line to `tools/archive-captions.txt` and `tools/archive-paths.txt`. Captions are in our own words, from the photographer's notes.
+
+## Photographs
+
+Real photographs come from Wikimedia Commons, under licences that allow use with credit. `photos/list.tsv` names each file and its address; when that list changes, `.github/workflows/photos.yml` copies what is missing into `photos/` and `archive/`. The photographer, date, licence and link are in `PH` in `tools/inner.py`, and the page prints them under every picture and again under "Photo credits" in the footer. Only use a file whose Commons page states a free licence.
