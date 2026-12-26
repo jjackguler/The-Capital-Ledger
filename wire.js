@@ -6,7 +6,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const RECORD='https://raw.githubusercontent.com/jjackguler/The-Capital-Ledger/wire/wire.json';
 const ALERTS='https://weather.gc.ca/warnings/report_e.html?onrm104';
 // Notices the Ledger has written up itself: the end of the city's address, and where our version is.
-const OURS={'expect-unexpected-eight-ways-prepare-extreme-winter-weather':'brief'};
+const OURS={'do-not-go-onto-the-rideau-canal-ice-surface':'#canal','expect-unexpected-eight-ways-prepare-extreme-winter-weather':'brief'};
 const MONTHS=['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
 const today=()=>B.localNow().slice(0,10);
 const stop=s=>s.replace(/\.\.$/,'.');
@@ -18,7 +18,7 @@ function card({desk,title,href,meta,ours,urgent,outside}){
  i.src=`tiles/${desk}-s.jpg`;i.alt='';i.width=i.height=176;i.loading='lazy';i.style.background=W.DESKS[desk].ground;
  l.href=href;if(outside)l.rel='noopener';h.append(l);
  d.append(el('p','wdesk',W.DESKS[desk].name+(urgent?', urgent':'')),h,m);
- if(ours){const b=el('button','ours','Read our version');b.type='button';b.onclick=()=>document.getElementById(ours)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});d.append(b)}
+ if(ours){const b=el('button','ours','Read our version');b.type='button';b.onclick=()=>ours[0]==='#'?location.hash=ours:document.getElementById(ours)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});d.append(b)}
  a.append(i,d);return a;
 }
 
@@ -26,8 +26,8 @@ let items=[],origin='saved',stamp='';
 function paintCity(){
  const box=$('#wire-city'),note=$('#wire-note');if(!box)return;
  const list=W.rank(items,today()).slice(0,8);
- box.replaceChildren(...list.map(i=>card({desk:i.desk,title:i.title,href:i.link,outside:true,urgent:i.hot,meta:'City of Ottawa, '+when(i),ours:OURS[i.link.split('/').pop()]})));
- if(note)note.textContent=stop(origin==='live'?`Read from the city’s news feed at ${B.clock(B.localNow())}.`:origin==='record'?`From our hourly record of the city’s news feed, last read ${stamped(stamp)}.`:`A copy of the city’s news feed saved ${B.day(SNAPSHOT.at,B.localNow())}.`);
+ box.replaceChildren(...list.map(i=>card({desk:i.desk,title:i.title,href:i.link,outside:true,urgent:i.hot,meta:W.from(i.link)+', '+when(i),ours:OURS[i.link.split('/').pop()]})));
+ if(note)note.textContent=stop(origin==='live'?`Read from the city’s news feed at ${B.clock(B.localNow())}.`:origin==='record'?`From our hourly record of the official notices, last read ${stamped(stamp)}.`:`A copy of the official notices saved ${B.day(SNAPSHOT.at,B.localNow())}.`);
 }
 // a time, with its day when that day is not today
 const stamped=iso=>{const t=B.localNow(new Date(iso));return (t.slice(0,10)===today()?'':B.day(t,B.localNow())+' ')+'at '+B.clock(t)};
@@ -43,10 +43,10 @@ function paintNow(s){
 }
 addEventListener('ledger:live',e=>paintNow(e.detail));
 
-items=(SNAPSHOT.city||[]).map(([date,desk,title,slug])=>({date,desk,title,link:'https://ottawa.ca/en/city-hall/city-news/newsroom/'+slug,urgent:W.urgent(title)}));
+items=(SNAPSHOT.city||[]).map(([date,desk,title,slug])=>({date,desk,title,link:'https://ottawa.ca/en/city-hall/city-news/newsroom/'+slug,urgent:W.urgent(title)})).concat((SNAPSHOT.ncc||[]).map(([date,desk,title,slug,urgent])=>({date,desk,title,link:'https://ncc-ccn.gc.ca/news/'+slug,urgent:!!urgent})));
 paintCity();
 (async()=>{
- try{const got=W.readFeed(await get(W.FEED,'text'));if(got.length>=3){items=got;origin='live';paintCity();return}}catch{}
- try{const j=await get(RECORD+'?t='+Math.floor(Date.now()/6e5),'json');const got=(j.items||[]).filter(W.valid);if(got.length>=3&&Date.parse(j.built)>Date.parse(SNAPSHOT.at)){items=got;origin='record';stamp=j.built;paintCity()}}catch{}
+ try{const got=W.readFeed(await get(W.FEED,'text'));if(got.length>=3){items=[...got,...items.filter(i=>W.from(i.link)!=='City of Ottawa')];origin='live';paintCity()}}catch{}
+ try{const j=await get(RECORD+'?t='+Math.floor(Date.now()/6e5),'json');const got=(j.items||[]).filter(W.valid);if(got.length>=3&&Date.parse(j.built)>Date.parse(SNAPSHOT.at)){if(origin==='live'){const n=got.filter(i=>W.from(i.link)!=='City of Ottawa');if(n.length)items=[...items.filter(i=>W.from(i.link)==='City of Ottawa'),...n]}else{items=got;origin='record';stamp=j.built}paintCity()}}catch{}
 })();
 }

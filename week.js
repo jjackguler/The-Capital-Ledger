@@ -1,28 +1,26 @@
 // Seven days: the forecast and what is on. Also the small pickers on Near you, Health and Schools.
 // Events were gathered on December 26, 2026. A day that has passed drops off by itself.
 {
-const T='https://ottawatourism.ca/en/event-calendar/',V='https://viaottawa.ca/ottawa-events-december',O='https://otttimes.ca/christmas-whats-open/';
+const T='https://ottawatourism.ca/en/event-calendar/',MK='https://www.ottawachristmasmarket.com/';
 // first day, last day, time, title, place, price, free, link
 const EV=[
 ['2026-12-26','2026-12-26','','The Vinyl Cafe Christmas Musical','National Arts Centre','',0,'https://nac-cna.ca/en/event/40379'],
 ['2026-12-28','2026-12-30','','The Vinyl Cafe Christmas Musical','National Arts Centre','',0,'https://nac-cna.ca/en/event/40379'],
 ['2026-12-26','2026-12-26','','Oh Canada Eh?','Montgomery Legion, 330 Kent Street','',0,T+'oh-canada-eh-ottawa'],
-['2026-12-27','2026-12-27','7 p.m.','Hogmanay concert','St. Andrew’s Presbyterian, 82 Kent Street. Proceeds go to a hot supper program','$25',0,T+'hogmanay-holiday-concert'],
+['2026-12-27','2026-12-27','','Hogmanay concert','St. Andrew’s Presbyterian, 82 Kent Street. Proceeds go to a hot supper program','',0,T+'hogmanay-holiday-concert'],
 ['2026-12-27','2026-12-27','','Ottawa Kwanzaa Celebration','Ukrainian Banquet Hall, 1000 Byron Avenue','',0,T+'ottawa-kwanzaa-celebration'],
 ['2026-12-27','2026-12-27','','La Bottine Souriante, fifty years on','Théâtre du Casino, Gatineau. Ages 18 and up','',0,T+'la-bottine-souriante-50th-anniversary'],
-['2026-12-27','2026-12-27','','Zeds Dead','History Ottawa','from $95.90',0,V],
 ['2026-12-27','2026-12-29','','A Snow White Christmas','Ron Maslin Playhouse, Kanata','',0,'https://kanatatheatre.ca/play/a-snow-white-christmas/'],
 ['2026-12-29','2026-12-29','7 p.m.','Senators v. Dallas','Canadian Tire Centre','',0,'#sports'],
 ['2026-12-29','2026-12-29','','Comedy open mic','The Carleton Tavern, Hintonburg','',0,T+'comedy-at-the-carleton'],
 ['2027-01-05','2027-01-05','','Comedy open mic','The Carleton Tavern, Hintonburg','',0,T+'comedy-at-the-carleton'],
 ['2027-01-12','2027-01-12','','Comedy open mic','The Carleton Tavern, Hintonburg','',0,T+'comedy-at-the-carleton'],
-['2026-12-29','2026-12-29','','Loud Luxury','History Ottawa','',0,V],
 ['2026-12-29','2026-12-29','4 p.m.','Deadline: five seats on the library board','Apply online with the city','Free',1,'https://ottawa.ca/en/city-hall/city-news/newsroom/make-difference-your-city-join-board-or-committee'],
 ['2027-01-25','2027-01-25','4 p.m.','Deadline: the other city boards','Apply online with the city','Free',1,'https://ottawa.ca/en/city-hall/city-news/newsroom/make-difference-your-city-join-board-or-committee'],
 ['2026-12-30','2026-12-30','','67’s hockey','TD Place, Lansdowne','',0,'#sports'],
 ['2026-12-31','2026-12-31','2 p.m.','Senators v. Pittsburgh','Canadian Tire Centre','',0,'#sports'],
-['2026-12-31','2026-12-31','5 p.m.','Free museums','Four national museums. Hours can differ on New Year’s Eve, so check first','Free',1,'#guide'],
-['2026-12-31','2026-12-31','6 p.m.','New Year’s Eve at the Christmas market','Lansdowne. Skating with a DJ, drones at 9, fireworks at midnight','Free',1,'https://viaottawa.ca/new-years-eve-ottawa'],
+['2026-12-31','2026-12-31','5 p.m.','Free museums','The Museum of Nature is open until 8. Check the hours of the other three first','Free',1,'#guide'],
+['2026-12-31','2026-12-31','6 p.m.','New Year’s Eve at the Christmas market','Lansdowne. Skating with a DJ, drones at 8:30, fireworks at midnight','',0,MK],
 ['2026-12-31','2026-12-31','6 p.m.','Free buses and trains','O-Train Line 1 runs until 2 a.m., then night buses take over downtown','Free',1,'https://ottawa.ca/en/city-hall/city-news/newsroom/holiday-season-schedule-changes-0'],
 ['2027-01-03','2027-01-03','','67’s hockey','TD Place, Lansdowne','',0,'#sports'],
 ['2027-01-04','2027-01-04','','Back to school','Both English boards','',0,'#schools'],
@@ -35,8 +33,8 @@ const EV=[
 ['2027-01-20','2027-01-20','7:30 p.m.','Senators v. Toronto','Canadian Tire Centre','',0,'#sports'],
 ['2027-01-27','2027-01-27','','The draft city budget comes out','City Hall','Free',1,'#budget'],
 // things that run for a while; shown after the day's own events
-['2026-12-26','2027-04-04','9 a.m.','Skating at the Rink of Dreams','City Hall, to 11 p.m., ice permitting','Free',1,O],
-['2026-12-26','2027-01-02','5:30 p.m.','Magic of Lights','Wesley Clover Parks, by car','',0,V],
+['2026-12-26','2027-04-04','9 a.m.','Skating at the Rink of Dreams','City Hall, to 11 p.m., ice permitting','Free',1,T+'rink-of-dreams'],
+['2026-12-26','2027-01-02','','Magic of Lights','Wesley Clover Parks, by car','',0,T+'magic-of-lights'],
 ['2026-12-26','2027-01-03','','Winter Wonders','Canada Science and Technology Museum','',0,'https://ingenium.ca/']];
 const SAVED=[['2026-12-26','Cloudy','High plus 4','Cloudy. Wind southwest 30 km/h gusting to 50. High plus 4.'],['2026-12-27','Sun and cloud','High plus 4','A mix of sun and cloud. High plus 4.'],['2026-12-28','Chance of snow','High plus 3','Cloudy with 40 percent chance of snow. High plus 3.'],['2026-12-29','Snow likely','High plus 1','Cloudy with 60 percent chance of snow. High plus 1.'],['2026-12-30','Sun and cloud','High minus 5','A mix of sun and cloud. High minus 5.'],['2026-12-31','Chance of flurries','High minus 5','A mix of sun and cloud with 40 percent chance of flurries. High minus 5.'],['2027-01-01','Chance of flurries','High minus 5','A mix of sun and cloud with 40 percent chance of flurries. High minus 5.']];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};

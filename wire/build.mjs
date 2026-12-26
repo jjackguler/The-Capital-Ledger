@@ -13,10 +13,16 @@ try{
  fresh=W.readFeed(await r.text());
 }catch(e){console.log('The feed could not be read: '+e.message+'. Keeping the last record.');process.exit(0)}
 if(fresh.length<3){console.log('The feed returned fewer than three notices. Keeping the last record.');process.exit(0)}
+// The commission's news page. If it refuses or changes shape we go on without it.
+try{
+ const r=await fetch(W.NCC,{headers:{'user-agent':UA,accept:'text/html'},signal:AbortSignal.timeout(20000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const n=W.readNCC(await r.text());console.log(`National Capital Commission: ${n.length} notices.`);fresh.push(...n);
+}catch(e){console.log('National Capital Commission: not read ('+e.message+').')}
 const now=new Date().toISOString(),seen=new Map(old.map(i=>[i.link,i]));let added=0;
 for(const i of fresh){const was=seen.get(i.link);if(!was)added++;seen.set(i.link,{...i,first:was?.first||now})}
 const items=[...seen.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title)).slice(0,KEEP);
 await mkdir(OUT,{recursive:true});
-await writeFile(`${OUT}/wire.json`,JSON.stringify({built:now,source:W.FEED,items},null,1)+'\n');
+await writeFile(`${OUT}/wire.json`,JSON.stringify({built:now,source:[W.FEED,W.NCC],items},null,1)+'\n');
 console.log(`${fresh.length} notices in the feed, ${added} new, ${items.length} on record.`);
 for(const i of fresh)console.log(` ${i.date}  ${(i.desk+'          ').slice(0,10)}${i.urgent?'URGENT ':''}${i.title}`);

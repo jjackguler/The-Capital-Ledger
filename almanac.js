@@ -16,7 +16,7 @@ const E=[
 ['1970-12-27','A parliament of teenagers, for the last time','The Ontario Older Boys’ Parliament opened its final session in the old Union Station. Roland Michener, the real governor general, played the lieutenant-governor.','Today in Ottawa’s History','https://todayinottawashistory.wordpress.com/'],
 ['1998-01-04','The ice storm starts','Over five days, 69.6 millimetres of freezing rain fell on Ottawa. The region declared an emergency on January 8, and some people waited more than three weeks for power.','City of Ottawa Archives','https://documents.ottawa.ca/sites/default/files/The%201998%20Ice%20Storm_A%20Terrible%20Beauty_Accessible_PDF.pdf'],
 ['2001-01-01','One city out of many','Kanata, Nepean, Gloucester, Vanier and their neighbours became part of a single Ottawa.','The Canadian Encyclopedia','https://www.thecanadianencyclopedia.ca/en/article/ottawa-ont'],
-['2024-04-03','Council votes on lunch','Councillors declared Ottawa the shawarma capital of Canada. Nobody voted against it.','CTV News Ottawa','https://www.ctvnews.ca/ottawa/article/ottawa-is-the-shawarma-capital-of-canada-council-declares/'],
+['2024-04-03','Council votes on lunch','Councillors gave Ottawa the title of Shawarma Capital of Canada, and wrote “objectively delicious” into the public record.','City council minutes','https://pub-ottawa.escribemeetings.com/Meeting.aspx?Id=f3abc02b-9f54-4127-a5f2-84db8252dbfe&Agenda=PostMinutes&lang=English'],
 ['2026-07-01','Rain on Canada Day','The airport gauge read 118 millimetres, twice the old record for the date. Thousands of basements flooded.','Our story: below the stairs','#flood']];
 const say=d=>MONTHS[+d.slice(5,7)-1]+' '+(+d.slice(8));
 const today=B.localNow().slice(0,10),md=today.slice(5);
@@ -30,5 +30,5 @@ function pick(e){
  $('al-src').textContent=e[3];$('al-src').href=e[4];
 }
 pick(first);
-if(same[0])$('door-when').textContent='On this day in '+same[0][0].slice(0,4)+': “'+same[0][1]+'”'
+if(same[0]&&$('door-when'))$('door-when').textContent='On this day in '+same[0][0].slice(0,4)+': “'+same[0][1]+'”'
 }

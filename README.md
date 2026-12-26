@@ -44,6 +44,13 @@ The headlines the radio reads are in `NEWS` in `bulletin.js`. Each has an end da
 
 The stories are samples drafted with AI from the public reports linked under each one. No editor has reviewed them.
 
+## Where the news comes from
+
+Only public and official sources: city notices, council memos and minutes, the National Capital Commission, federal and provincial pages, open data, and a company's or charity's own statements. No story is built on another newsroom's reporting. If a fact has no public source, it does not run.
+
+- `front.py` (in `tools/`) builds the front page and the City page: pictures keep their colour, words stand on white, and every story ends in "Read".
+- Headlines are set in Source Serif 4 bold, chosen for open, legible figures.
+
 ## The full paper (December 26)
 
 Twelve sections: City, Near you, What's on, Sports, Traffic, Health, Schools, Business, Help, Guide, History, Cases.

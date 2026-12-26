@@ -47,3 +47,8 @@ SNAPSHOT.city=[
 ['2026-12-14','cityhall','Be it resolved that you join this board or committee','be-it-resolved-you-join-board-or-committee'],
 ['2026-12-13','cityhall','City of Ottawa lowers flags to half-mast in honour of former Prime Minister Paul Martin','city-ottawa-lowers-flags-half-mast-honour-former-prime-minister-paul-martin'],
 ['2026-12-11','community','City outlines winter services response for people experiencing homelessness','city-outlines-winter-services-response-people-experiencing-homelessness']];
+
+// The National Capital Commission's news page, saved the same day. The last field marks a safety notice.
+SNAPSHOT.ncc=[
+['2026-12-23','safety','Do not go onto the Rideau Canal ice surface','do-not-go-onto-the-rideau-canal-ice-surface',1],
+['2026-11-20','cityhall','Season 13 of the NCC Urbanism Lab launches on November 25','season-13-of-the-ncc-urbanism-lab-launches-on-november-25-2']];

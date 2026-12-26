@@ -53,9 +53,18 @@ const readFeed=xml=>{
  }
  return out;
 };
-const valid=i=>i&&typeof i.title==='string'&&/^\d{4}-\d\d-\d\d$/.test(i.date)&&/^https:\/\/ottawa\.ca\/[\w\-./%]+$/.test(i.link)&&DESKS[i.desk];
+// The National Capital Commission has no feed, so the hourly record reads the list on its news page: title, date, link.
+const NCC='https://ncc-ccn.gc.ca/news';
+const readNCC=html=>{
+ const out=[],re=/<a href="(https:\/\/ncc-ccn\.gc\.ca\/news\/[\w-]+)">\s*([^<][^<]*?)\s*<\/a>[\s\S]{0,400}?<span[^>]*>\s*([A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}, \d{4})\s*<\/span>/g;
+ for(const m of html.matchAll(re)){const title=decode(m[2]).replace(/\s+/g,' ').trim(),d=new Date(m[3].replace(/^\w+, /,'')+' 12:00 UTC');
+  if(title&&!isNaN(d))out.push({title,link:m[1],date:d.toISOString().slice(0,10),desk:desk(title),urgent:urgent(title)||/^do not\b/i.test(title)})}
+ return out;
+};
+const from=link=>link.startsWith('https://ncc-ccn.gc.ca/')?'National Capital Commission':'City of Ottawa';
+const valid=i=>i&&typeof i.title==='string'&&/^\d{4}-\d\d-\d\d$/.test(i.date)&&/^https:\/\/(ottawa\.ca|ncc-ccn\.gc\.ca\/news)\/[\w\-./%]+$/.test(i.link)&&DESKS[i.desk];
 // What leads: an urgent notice from the last two days, then the newest.
 const rank=(items,today)=>{const age=d=>Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(d+'T12:00:00Z'))/864e5);
  return items.filter(valid).map(i=>({...i,age:age(i.date),hot:!!i.urgent&&age(i.date)<=2})).sort((a,b)=>b.hot-a.hot||b.date.localeCompare(a.date))};
-return {FEED,DESKS,desk,urgent,readFeed,valid,rank};
+return {FEED,NCC,DESKS,desk,urgent,readFeed,readNCC,from,valid,rank};
 })();

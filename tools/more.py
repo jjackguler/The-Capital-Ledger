@@ -1,11 +1,11 @@
 # The rest of the paper: near you, what's on, sports, health, schools, business, help, and three stories
 import datetime as D
 def ext(u,t): return f'<a href="{u}">{t}</a>'
-CT='https://www.ctvnews.ca/ottawa/article/'; NEWS='https://ottawa.ca/en/city-hall/city-news/newsroom/'; OTT='https://ottawatourism.ca/en/event-calendar/'
+NEWS='https://ottawa.ca/en/city-hall/city-news/newsroom/'; OTT='https://ottawatourism.ca/en/event-calendar/'
 NOTE='Drafted with AI from the sources linked here; no editor has reviewed it.'
 NAV=[('city','City'),('near','Near you'),('whatson','What’s on'),('sports','Sports'),('traffic','Traffic'),('health','Health'),('schools','Schools'),('business','Business'),('help','Help'),('guide','Guide'),('history','History'),('cases','Cases')]
 BAR='<header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav></header>'
-VIEWS=dict(near='Near you',whatson='What’s on',sports='Sports',health='Health',schools='Schools',business='Business',help='Help',golf='New holes for the golf course',crates='The food is free',budget='Tell the city what to keep')
+VIEWS=dict(near='Near you',whatson='What’s on',sports='Sports',health='Health',schools='Schools',business='Business',help='Help',golf='New holes for the golf course',crates='The food is free',budget='Tell the city what to keep',canal='The canal used to be open by now') ; VIEWS.pop('canal')
 # which section a story sits in
 SEC=dict(shops='business',tenders='business',bigstore='business',golf='near',crates='help',train='near',coyotes='near',water='health',arena='sports')
 FOOT='<nav class="fnav" aria-label="All sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav>'
@@ -31,20 +31,20 @@ AREAS=[
  ('A Snow White Christmas','At the Ron Maslin Playhouse from December 27. '+ext('https://kanatatheatre.ca/play/a-snow-white-christmas/','Kanata Theatre'))]),
 ('west','West end','#F6B81F','#130B08',[
  ('Byron Avenue stays shut until August 31, 2027','Light-rail work has closed it between Compton and Redwood. <a href="#traffic">On the map</a>'),
- ('<a href="#shops">The road closes for nine months. Who helps the shops?</a>','Richmond Road’s owners have been through this before.'),
+ ('<a href="#shops">The road closes for nine months. Who helps the shops?</a>','Half the work zones on the city’s map outlast six months.'),
  ('<a href="#flood">Everything we kept below the stairs</a>','Britannia took 167 millimetres of rain on Canada Day.'),
  ('Bayswater closes for two days','Between Gladstone and Young, December 29 and 30. <a href="#traffic">On the map</a>'),
  ('Tom Brown Arena has no weekday ice before 4 p.m.','Eight weeks, from December 14, while its columns are braced. '+ext(NEWS+BRIEFS[5][2],'City notice')),
  ('Kwanzaa on Byron','Music, dance and food at 1000 Byron Avenue on December 27. '+ext(OTT+'ottawa-kwanzaa-celebration','Ottawa Tourism'))]),
 ('core','Downtown and the Glebe','#EC432B','#FFF6E9',[
  ('<a href="#guide">At five on Thursday, the museums are free</a>','The next free evening is New Year’s Eve.'),
- ('The Christmas market goes out with fireworks','Lansdowne, December 31, 6 p.m. to 1 a.m. Free. '+ext('https://viaottawa.ca/new-years-eve-ottawa','Via Ottawa')),
+ ('The Christmas market goes out with fireworks','Lansdowne, December 31, 6 p.m. to 1 a.m. Drones at 8:30, fireworks at midnight. '+ext('https://www.ottawachristmasmarket.com/','Ottawa Christmas Market')),
  ('Albert Street is down a lane','Between Elgin and Metcalfe, until January 26. <a href="#traffic">On the map</a>'),
- ('<a href="#arena">The Sens say 2031, not 2035</a>','LeBreton Flats, and two different calendars.'),
- ('<a href="#canal">Could a chilled canal save skating?</a>','It takes about 30 centimetres of ice to open.')]),
+ ('<a href="#arena">Wanted: neighbours for the Senators’ new rink</a>','The deadline moved to January 19.'),
+ ('<a href="#canal">The canal used to be open by now</a>','Every opening day since 1970, on one chart.')]),
 ('east','Orléans and the east','#0B2A3B','#FFF6E9',[
- ('<a href="#train">The train to Orléans is running. You can’t get on yet.</a>','Six items still need work.'),
- ('<a href="#coyotes">Coyotes on camera in Orléans</a>','Two were filmed near a home.'),
+ ('<a href="#train">The train to Orléans is running. You can’t get on yet.</a>','Everyone still gets off at Blair.'),
+ ('<a href="#coyotes">Three evenings about coyotes. One is left.</a>','Online, January 19 at 7 p.m.'),
  ('The E1 shuttle returns January 4','Every 15 minutes from Blair, 6:30 to 9 a.m. '+ext(NEWS+BRIEFS[4][2],'City notice')),
  ('St. Laurent loses its bus lane at times','Southbound, on and off, until June 4. <a href="#traffic">On the map</a>')]),
 ('south','South end','#FFD9CE','#130B08',[
@@ -53,7 +53,7 @@ AREAS=[
  ('Homes closer to the 263','The route now runs all the way to Meynell Road. '+ext(NEWS+BRIEFS[4][2],'City notice'))])]
 def near(bar):
     chips='<button type="button" data-a="" aria-pressed="true">Everywhere</button>'+''.join(f'<button type="button" data-a="{k}" aria-pressed="false">{n}</button>' for k,n,*_ in AREAS)
-    out=''.join(f'<section class="area" data-area="{k}" style="background:{c};color:{i}"><h2>{n}</h2><ul>{"".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h,p in li)}</ul></section>' for k,n,c,i,li in AREAS)
+    out=''.join(f'<section class="area" data-area="{k}" style="--c:{c};--i:{i}"><h2>{n}</h2><ul>{"".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h,p in li)}</ul></section>' for k,n,c,i,li in AREAS)
     return f'''<main class="view near" id="v-near" hidden>
 {bar}<div class="pagehead"><h1>Near you</h1><p>Pick your part of the city. We remember it on this device.</p></div>
 <div class="chips" id="area-chips" role="group" aria-label="Pick an area">{chips}</div>
@@ -61,7 +61,7 @@ def near(bar):
 <p class="hint foot">Road closures read from the city’s feed on December 26. {NOTE}</p></main>'''
 
 def golf(bar):
-    ev=[('1981','The developer Campeau agrees with the old City of Kanata to keep 40 per cent of the area as open space.'),('2018','ClubLink, which owns the course, announces a plan for about 1,500 homes.'),('2021','A judge sides with the city in February. The appeal court sides with ClubLink in November.'),('2025','The city loses its last appeal in January. In September the Supreme Court declines to hear the case.'),('2026','On January 27 the Ontario Land Tribunal approves the zoning and the subdivision plan. The city has since asked the province to step in.')]
+    ev=[('1981','The developer Campeau and the old City of Kanata agree that 40 per cent of the area stays open space. The golf course counts toward it.'),('2019','ClubLink applies in October to build about 1,500 homes.'),('2021','A court sides with the city in February. The appeal court sides with ClubLink in November.'),('2025','The city loses its appeal in January. In September the Supreme Court declines to hear the case.'),('2026','On January 27 the Ontario Land Tribunal approves the zoning and the subdivision plan.')]
     return f'''<main class="view history" id="v-golf" hidden>
 <section class="split green">{bar}<img src="images/golf.jpg" width="1400" height="1400" alt="Seen from above: a green with one hole, a flag and a ball, surrounded by dozens of freshly dug holes ringed with soil.">
 <div><h1>New holes for the golf course. None of them for golf.</h1><p>Test drilling was due to start this month at Kanata Lakes, where about 1,500 homes are planned.</p><p class="dated">Saturday, December 26, 2026</p></div></section>
@@ -74,7 +74,7 @@ def golf(bar):
 <div class="votes"><div><b>33</b><span>hectares of housing</span><i style="--v:.471"></i></div><div><b>23</b><span>hectares of parks, open space and stormwater ponds</span><i style="--v:.329"></i></div><div><b>14</b><span>hectares of roads</span><i style="--v:.2"></i></div></div>
 <h2>What we do not know yet</h2>
 <p>We have not confirmed that the drilling ended on schedule, and we have found no date for construction. We have not yet spoken to Minto, ClubLink or the people who live beside the fairways. If you are one of them, <a href="#cases">open a case</a>.</p>
-<p class="hint">Sources: {ext('https://www.kanatanorth.ca/kanata-lakes-golf-course-lands-upcoming-borehole-drilling/','Councillor Cathy Curry’s office')}, {ext('https://engage.ottawa.ca/kanata-lakes-golf-course-proposed-redevelopment/news_feed/background-and-legal-context','City of Ottawa, legal background')}, {ext(CT+'ottawa-to-ask-ontario-government-to-stop-kanata-golf-course-development/','CTV News Ottawa')}, {ext('https://www.cbc.ca/1.7637029','CBC Ottawa')}. {NOTE}</p>
+<p class="hint">Sources: {ext('https://www.kanatanorth.ca/kanata-lakes-golf-course-lands-upcoming-borehole-drilling/','Councillor Cathy Curry’s office')}, {ext('https://engage.ottawa.ca/kanata-lakes-golf-course-proposed-redevelopment/news_feed/background-and-legal-context','City of Ottawa, legal background')}. {NOTE}</p>
 </article><a class="next" href="#near">More from your part of the city</a></main>'''
 
 def crates(bar):
@@ -97,29 +97,29 @@ def crates(bar):
 </article><a class="next" href="#help">Where to get help, and where to give it</a></main>'''
 
 def budget(bar):
-    table=[('A cheaper bus pass','$95 a month, down from $138.50, and no more than $10 in fares in a day.'),('Free patios','No more city fees for patios, parklets and café seating. That is about $500,000 a year.'),('More for food','Ten per cent more for food security.'),('A roof with help attached','650 supportive homes over five years.'),('Time to pay','Staff will look at letting more people put off property tax without interest: households hit by hard events, seniors who are downsizing, new and small businesses.'),('Free rides for the young','Transit at no cost for youth in summer, in the evening and on weekends.')]
+    table=[('A cheaper bus pass','$95 a month, down from $138.50, and no more than $10 in fares in a day, down from $12.25.'),('Free patios','No more city fees for patios, parklets and café seating. That is about $500,000 a year.'),('More for food','Ten per cent more for food security.'),('A roof with help attached','650 supportive homes over five years.'),('Time to pay','Staff will look at letting more people put off property tax without interest: households hit by hard events, seniors who are downsizing, new and small businesses.'),('Free rides for the young','Transit at no cost for youth in summer, in the evening and on weekends.')]
     dates=[('Jan. 10','The questionnaire closes'),('Jan. 27','The draft budget is public'),('Feb. 21','Last day to ask questions online'),('Feb. 24','Council votes')]
     return f'''<main class="view story" id="v-budget" hidden><div class="field" style="background:#F6B81F;color:#130B08">{bar}<h1>Tell the city what to keep</h1><p>Staff aim to find $50 million to $75 million in savings. You have until January 10 to say where not to look.</p><p class="dated">Saturday, December 26, 2026</p></div>
 <ol class="dates">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in dates)}</ol>
 <article class="read">
 <p>Council gave staff two instructions that pull against each other. Keep the tax increase between 2 and 2.5 per cent. And pay for some new things.</p>
-<p>At 2.5 per cent, the average urban home pays about $115 more. A rural one pays about $93. Water, sewer and garbage fees come on top; staff put that total near $197 for the average urban home.</p>
+<p>The savings target is $50 million to $75 million. Over the last council term, the city says, it found $252.7 million.</p>
 <h2>What council wants to add</h2>
 <ul class="adds">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in table)}</ul>
 <h2>What we have not found</h2>
 <p>A list of where the savings would come from. The city’s notice names what to add, not what to drop. That makes this the useful moment to write: before the draft exists, not after.</p>
 <p>Name one service you would protect and one you could live without. Add your street and your ward.</p>
 <p>{ext('https://ottawa.ca/en/city-hall/budget-finance-and-corporate-planning/budget-2027/we-want-your-input-ottawas-budget','Answer the city’s questionnaire')}, write to {ext('mailto:Budget@ottawa.ca','Budget@ottawa.ca')}, or call 3-1-1.</p>
-<p class="hint">Sources: {ext(NEWS+'council-approves-2027-budget-directions','City of Ottawa budget directions')}, December 9; {ext('https://www.kanatanorth.ca/2027-city-of-ottawa-budget/','budget dates, Ward 4 office')}; {ext(CT+'draft-2027-budget-directions-suggest-tax-increase-of-197-for-average-ottawa-home/','CTV News Ottawa')}. {NOTE}</p>
+<p class="hint">Sources: {ext(NEWS+'council-approves-2027-budget-directions','City of Ottawa budget directions')}, December 9; {ext('https://www.kanatanorth.ca/2027-city-of-ottawa-budget/','budget dates, Ward 4 office')}. {NOTE}</p>
 </article><a class="next" href="#buspass">Next: a bus pass for $95</a></main>'''
 
 def whatson(bar):
-    allw=[('Winter Wonders','Canada Science and Technology Museum','until January 3','https://ingenium.ca/'),('Magic of Lights','Wesley Clover Parks. Drive-through, 5:30 to 9 p.m., Friday and Saturday to 10','until January 2','https://viaottawa.ca/ottawa-events-december'),('Spotlight on Soccer','Canadian Museum of History','until January 3','https://www.historymuseum.ca/'),('Napoleon, in projections','Canadian Museum of History','until January 10','https://www.historymuseum.ca/'),('Rink of Dreams','City Hall. Free skating, 9 a.m. to 11 p.m., ice permitting','until April 4','https://otttimes.ca/christmas-whats-open/'),('The skating court at Lansdowne','Open, weather permitting. The Great Lawn and the sledding hill are closed','this winter','https://ottawa.ca/')]
+    allw=[('Winter Wonders','Canada Science and Technology Museum','until January 3','https://ingenium.ca/'),('Magic of Lights','Two kilometres of lights at Wesley Clover Parks, seen from your car','until January 2',OTT+'magic-of-lights'),('Spotlight on Soccer','Canadian Museum of History','until January 3','https://www.historymuseum.ca/'),('Napoleon, in projections','Canadian Museum of History','until January 10','https://www.historymuseum.ca/'),('Rink of Dreams','City Hall. Free skating, 9 a.m. to 11 p.m., ice permitting','until April 4',OTT+'rink-of-dreams'),('A sauna that floats','At the NCC River House. Ninety minutes of heat, then the cold plunge','since November 13','https://ncc-ccn.gc.ca/news/floating-sauna-cold-plunge-experience-saun-a-opens-at-the-ncc-river-house')]
     return f'''<main class="view whatson" id="v-whatson" hidden>
 {bar}<div class="pagehead"><h1>What’s on</h1><p>Seven days at a time, with the weather, because in Ottawa that decides it.</p></div>
 {WEEK.replace('{h}','Pick a day')}
 <section class="allw"><h2>Any day this week</h2><ul>{''.join(f'<li><h3>{ext(u,n)}</h3><p>{p}</p><b>{t}</b></li>' for n,p,t,u in allw)}</ul>
-<p class="hint">Listings gathered December 26 from {ext('https://ottawatourism.ca/en/event-calendar','Ottawa Tourism')}, {ext('https://viaottawa.ca/ottawa-events-december','Via Ottawa')}, {ext('https://otttimes.ca/christmas-whats-open/','OttTimes')} and the museums. Plans change: check before you leave. We take no money for a listing.</p></section>
+<p class="hint">Listings gathered December 26 from {ext('https://ottawatourism.ca/en/event-calendar','Ottawa Tourism')}, the {ext('https://www.ottawachristmasmarket.com/','Christmas market')}, the NCC and the museums themselves. Plans change: check before you leave. We take no money for a listing.</p></section>
 </main>'''
 
 ATL=[('Ottawa',51),('Florida',47),('Tampa Bay',45),('Montreal',44),('Buffalo',43),('Boston',39),('Detroit',33),('Toronto',30)]
@@ -143,7 +143,7 @@ def sports(bar):
 <ul class="key"><li class="s">Senators</li><li class="c">Charge</li><li class="o">67’s</li></ul>
 <div class="cal-h" aria-hidden="true"><span>Monday</span><span>Tuesday</span><span>Wednesday</span><span>Thursday</span><span>Friday</span><span>Saturday</span><span>Sunday</span></div><ol class="cal-g">{cells}</ol>
 <p class="hint">Where a time or opponent is missing, we have not confirmed it. A 67’s ticket includes the bus ride there and back, says Ottawa Tourism. Sources: {ext('https://www.nhl.com/senators/','Senators')}, {ext('https://www.thepwhl.com/en/teams/ottawa-charge/schedule','PWHL')}, {ext(OTT+'ottawa-67s','Ottawa Tourism')}.</p></section>
-<a class="next" href="#arena">The Sens say 2031, not 2035</a></main>'''
+<a class="next" href="#arena">Wanted: neighbours for the new rink</a></main>'''
 
 NUM=[('911','danger','Someone’s life is at risk, or there is a fire or a crime happening','Police, fire and ambulance.',''),
 ('811','sick','I feel ill and don’t know where to go','Health811. A nurse can talk it through at any hour, for free, and tell you where to go next.','https://health811.ontario.ca/'),
@@ -156,11 +156,11 @@ def health(bar):
 <div class="nq">{''.join(f'<button type="button" data-n="{n}" aria-pressed="{"true" if i==0 else "false"}">{q}</button>' for i,(n,k,q,a,u) in enumerate(NUM))}</div>
 <div class="na" aria-live="polite">{''.join(f'<div data-n="{n}"{"" if i==0 else " hidden"}><a class="big" href="tel:{n}">{n}</a><p>{a} {ext(u,"More") if u else ""}</p></div>' for i,(n,k,q,a,u) in enumerate(NUM))}</div>
 <p class="poison">Swallowed something it shouldn’t have? Ontario Poison Centre: <a href="tel:18002689017">1-800-268-9017</a></p></section>
-<section class="flu"><div><h2>Flu is climbing</h2><p>Thirty people were newly admitted to hospital with flu in the latest week, and 135 since the season began, according to Ottawa Public Health figures reported on December 22.</p><p>CHEO, the children’s hospital, has fewer flu admissions than at this point last year. Since November 2 it has asked for masks in waiting areas and allows two caregivers per child.</p><p class="hint">{ext('https://www.ottawapublichealth.ca/statistics-and-reports/infectious-diseases-and-outbreaks/respiratory-and-enteric-surveillance-dashboard/','Ottawa Public Health dashboard')}, as reported by CTV News Ottawa; {ext('https://www.cheo.on.ca/','CHEO')}. {NOTE}</p></div>
-<div class="d135" role="img" aria-label="One hundred and thirty-five dots, one for each person admitted this season. Thirty are red: the latest week.">{'<i></i>'*105}{'<i class="r"></i>'*30}<p>Each dot is one person admitted this season. Red is the latest week.</p></div></section>
+<section class="flu"><div><h2>Flu is climbing</h2><p>Forty-one people were newly admitted to Ottawa hospitals with flu in the week that ended December 19. That makes 176 since the season began at the end of August.</p><p>It is not only flu. COVID-19 brought in 46 people that week, and RSV eight. Flu and RSV were both rising in the city’s sewage, at levels the health unit calls very high.</p><p class="hint">{ext('https://www.ottawapublichealth.ca/statistics-and-reports/infectious-diseases-and-outbreaks/respiratory-and-enteric-surveillance-dashboard/','Ottawa Public Health dashboard')}, read December 26. The next update comes after the holidays. {NOTE}</p></div>
+<div class="d135" role="img" aria-label="One hundred and seventy-six dots, one for each person admitted with flu this season. Forty-one are red: the latest week.">{'<i></i>'*135}{'<i class="r"></i>'*41}<p>Each dot is one person admitted with flu this season. Red is the latest week.</p></div></section>
 <section class="hrow"><article><h2>No family doctor?</h2><p>Ontario keeps a list, called Health Care Connect. You sign up online or by calling 811, and a care connector looks for a doctor or nurse practitioner taking patients near you. Moving, or unhappy where you are? You can stay with your current doctor while you wait.</p>{ext('https://www.ontario.ca/page/health-care-connect-find-family-doctor-or-nurse-practitioner','Sign up with the province')}</article>
 <article><h2>Somewhere warm</h2><p>Ottawa keeps extra overnight places open until March 31. Call 211 for the list, or open it here. Hours change, so phone ahead.</p>{ext('https://cneo-nceo.ca/wp-content/uploads/2026_outofthecold_en.pdf','Out of the Cold list, 2026–27')}</article>
-<article><h2><a href="#water">The last of the fluoride</a></h2><p>The city ran short and paused. The water is still safe to drink.</p></article></section>
+<article><h2><a href="#water">Nobody bid on the fluoride</a></h2><p>The city ran short. The water is still safe to drink.</p></article></section>
 <p class="hint foot">General information, not medical advice.</p></main>'''
 
 def schools(bar):
@@ -177,17 +177,13 @@ def schools(bar):
 <p class="hint foot">Dates from the {ext('https://www.ocdsb.ca/news-events/calendar','public')} and {ext('https://www.ocsb.ca/parents/calendar/','Catholic')} boards’ calendars. {NOTE}</p></main>'''
 
 def business(bar):
-    B=[('bigstore','b-lead lots','#413832','#FFF6E9','Is the big store eating the small one?','It looks that way from the parking lot. We checked the numbers.','<img src="images/lots.jpg" alt="Seen from above: a full car park beside an empty one." width="1400" height="1400">'),
-       ('shops','','#FFB233','#130B08','The road closes for nine months. Who helps the shops?','Half the work zones on the city’s map outlast six months.',''),
-       ('tenders','','#EC432B','#FFF6E9','Wanted: one two-horse carriage','The federal government is shopping in Ottawa. Search the list.','')]
-    F=[('15%','less property tax','What qualifying small businesses already save against other commercial property. The business federation wants 25.','https://pub-ottawa.escribemeetings.com/filestream.ashx?DocumentId=307486','City tax policy report'),
+    CB='<section class="caseband"><div class="wrap"><h2>You run it. You know what changed.</h2><p>Rent, customers, staff, the road outside. Tell us, and we will ask who is responsible.</p><a href="#cases">Open a case</a></div></section>'
+    F_=[('15%','less property tax','What qualifying small businesses already save against other commercial property.','https://pub-ottawa.escribemeetings.com/filestream.ashx?DocumentId=307486','City tax policy report'),
        ('$0','for a patio','Council wants to drop city fees for patios, parklets and café seating. It gets decided with the budget on February 24.',NEWS+'council-approves-2027-budget-directions','City notice'),
        ('1','new rule book','The licensing by-law changes on January 1. One-day licences for food vendors at festivals, one yearly permit for venues that run all-night events, and higher maximum fines.',NEWS+'heads-changes-are-coming-business-licensing-2027','City notice')]
-    return f'''<main class="view city" id="v-business" hidden>
-{bar}<div class="pagehead"><h1>Business</h1><p>For the people who unlock the door in the morning.</p></div>
-<section class="blocks">{''.join(f'<article class="block {k}" style="background:{c};color:{i}">{im}<div><h2><a href="#{v}">{h}</a></h2><p>{d}</p></div></article>' for v,k,c,i,h,d,im in B)}</section>
-<section class="figs">{''.join(f'<article><b>{n}</b><h2>{h}</h2><p>{p}</p>{ext(u,s)}</article>' for n,h,p,u,s in F)}</section>
-<section class="caseband"><div class="wrap"><h2>You run it. You know what changed.</h2><p>Rent, customers, staff, the road outside. Tell us, and we will ask who is responsible.</p><a href="#cases">Open a case</a></div></section></main>'''
+    import front as F
+    figs=f'<section class="figs">{"".join(f"<article><b>{n}</b><h2>{h}</h2><p>{p}</p>{ext(u,s)}</article>" for n,h,p,u,s in F_)}</section>'
+    return F.business(bar,CB,figs)
 
 def help_(bar):
     get=[('Food today','Dial 211. Its list of free holiday meals in Ottawa was updated December 23.','https://cneo-nceo.ca/wp-content/uploads/2026_holiday_meal_EN.pdf','Free holiday meals'),
@@ -205,11 +201,11 @@ def help_(bar):
 <div class="hands"><section class="get"><h1>Get a hand</h1><ul>{side(get)}</ul></section><section class="give"><h1>Give a hand</h1><ul>{side(give)}</ul></section></div>
 <p class="hint foot">Read from the agencies’ own pages on December 26. Hours change, so phone ahead. We take no money for a listing.</p></main>'''
 
-IDX=[('Near you','near',[('golf','New holes for the golf course'),('train','The train to Orléans is running'),('coyotes','Coyotes on camera')]),
+IDX=[('Near you','near',[('golf','New holes for the golf course'),('train','The train to Orléans is running'),('coyotes','Three evenings about coyotes')]),
 ('City hall','city',[('budget','Tell the city what to keep'),('buspass','A bus pass for $95'),('flood','Below the stairs')]),
 ('Business','business',[('bigstore','Is the big store eating the small one?'),('shops','Who helps the shops?'),('tenders','Wanted: one two-horse carriage')]),
-('Sports','sports',[('sports','First at Christmas. Guess who’s last.'),('arena','The Sens say 2031, not 2035'),('canal','Could a chilled canal save skating?')]),
-('Health','health',[('health','Which number do you call?'),('water','The last of the fluoride'),('health','Flu is climbing')]),
+('Sports','sports',[('sports','First at Christmas. Guess who’s last.'),('arena','Wanted: neighbours for the new rink'),('canal','The canal used to be open by now')]),
+('Health','health',[('health','Which number do you call?'),('water','Nobody bid on the fluoride'),('health','Flu is climbing')]),
 ('Schools','schools',[('schools','Back on Monday, January 4'),('schools','Born in 2023? Kindergarten starts now')]),
 ('Help','help',[('crates','The food is free. Moving it is not.'),('help','Snow, food, and a warm place tonight'),('help','Got an hour? Give it')]),
 ('Guide and history','guide',[('guide','At five on Thursday, the museums are free'),('guide','Shawarma, by order of council'),('history','One letter settled it')])]
