@@ -43,3 +43,14 @@ A line is voiced once and reused. New text is limited to 5,000 characters a day;
 The headlines the radio reads are in `NEWS` in `bulletin.js`. Each has an end date and drops out on its own.
 
 The stories are samples drafted with AI from the public reports linked under each one. No editor has reviewed them.
+
+## The full paper (December 26)
+
+Twelve sections: City, Near you, What's on, Sports, Traffic, Health, Schools, Business, Help, Guide, History, Cases.
+
+- `week.js` holds the seven-day calendar: a dated list of events and a saved forecast, replaced by Environment Canada's live one when it answers. Past events drop off by date. Add an event as one line.
+- It also runs the small pickers: area (remembered in the reader's browser), phone numbers, birth year.
+- Standings, home games, school dates and flu figures were read on December 26 and do not update by themselves.
+- The city notices in "In brief" are rewritten from the city's own newsroom, each with its link.
+- `images/golf.jpg` and `images/crates.jpg` come from `tools/holes.py`. Every cover is labelled as an illustration.
+- Nothing here has been reviewed by an editor, and nobody has been interviewed.

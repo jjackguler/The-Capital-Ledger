@@ -30,7 +30,9 @@ const readSky=j=>{const p=j.properties,c=p.currentConditions||{},v=x=>x?.value?.
 const NEWS=[
  ['2027-01-27T00:00','Council wants to cut the monthly bus pass to ninety-five dollars. The draft budget arrives January 27.'],
  ['2027-01-10T00:00','The O-Train is being tested all the way to Trim. Passengers still get off at Blair.'],
- ['2026-12-25T00:00','No garbage pickup tomorrow, Christmas Day. Friday collection moves to Saturday.'],
+ ['2026-12-29T16:00','Five volunteer seats are open on the Ottawa library board. Applications close Tuesday at four.'],
+ ['2027-01-02T00:00','No garbage pickup on New Year\'s Day. Friday collection moves to Saturday.'],
+ ['2027-01-10T00:00','The city budget questionnaire closes January 10.'],
  ['2027-01-10T00:00','The Senators say they hope to open their LeBreton Flats arena in 2031 or 2032.']];   // each item is dropped after its date
 
 // Each line is [section, text, event id]. The clock is rounded to five minutes and the wording is fixed.
@@ -42,7 +44,7 @@ function script({now,events:list,weather:w,live=true}){
  o.push(['roads',inc.length?(inc.length===1?'The city is reporting one incident right now.':'The city is reporting several incidents right now.'):"The city's traffic map shows no collisions or emergency closures."]);
  inc.slice(0,6).forEach(e=>o.push(['roads',e.text,e.id]));
  if(work.length){o.push(['roads','Now the work zones that matter most.']);work.slice(0,4).forEach(e=>o.push(['roads',e.text+(e.end?` Until ${day(e.end,now)}.`:''),e.id]))}
- if(w){if(Number.isFinite(w.temp))o.push(['sky',`At the airport it's ${w.temp<0?'minus '+-w.temp:w.temp} degrees${w.sky?' with '+w.sky:''}.`]);
+ if(w){if(Number.isFinite(w.temp))o.push(['sky',`At the airport it's ${w.temp<0?'minus '+-w.temp:w.temp} degrees${w.sky?(/(cloudy|clear|sunny|overcast)$/.test(w.sky)?' and ':' with ')+w.sky:''}.`]);
   if(w.gust>=40)o.push(['sky',`Wind gusts are near ${Math.round(w.gust/10)*10} kilometres an hour.`]);
   if(w.warn.length)o.push(['sky',`Environment Canada has this in effect: ${w.warn.join(', ')}.`]);
   const f=w.next[0];if(f)o.push(['sky',`${f[0]}: ${f[1]}`.replace(/ mm\b/g,' millimetres').replace(/km\/h/g,'kilometres an hour')])}
