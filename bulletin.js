@@ -67,7 +67,7 @@ function script({now,events:list,weather:w,live=true}){
  const on=list.filter(e=>!e.soon),inc=on.filter(e=>e.type==='INCIDENT'),work=on.filter(e=>e.type!=='INCIDENT'),shut=work.filter(e=>read(e).kind==='closed'),slow=work.filter(e=>read(e).kind==='lanes');
  const count=n=>['no','one','two','three','four','five','six','seven','eight','nine','ten'][n]||n;
  o.push(['roads',`${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, Ottawa. This is Ledger Radio.`]);
- o.push(['roads',live?`It's ${clock(m)}. Here is what is slowing you down.`:`This is a recording from ${clock(now)} on ${day(now,now)}.`]);
+ o.push(['roads',live?`It's ${clock(m).replace(/\.$/,'')}. Here is what is slowing you down.`:`This is a recording from ${clock(now)} on ${day(now,now)}.`]);
  if(!inc.length)o.push(['roads',"No crashes on the city's map right now."]);
  inc.slice(0,6).forEach(e=>o.push(['roads',sayEvent(e,now),e.id]));
  const uniq=l=>l.filter((e,i)=>l.findIndex(x=>read(x).street===read(e).street)===i);
