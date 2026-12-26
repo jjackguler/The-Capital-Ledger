@@ -4,11 +4,14 @@ def ext(u,t): return f'<a href="{u}">{t}</a>'
 NEWS='https://ottawa.ca/en/city-hall/city-news/newsroom/'; OTT='https://ottawatourism.ca/en/event-calendar/'
 NOTE='Drafted with AI from the sources linked here; no editor has reviewed it.'
 NAV=[('city','City'),('near','Near you'),('whatson','What’s on'),('sports','Sports'),('traffic','Traffic'),('health','Health'),('schools','Schools'),('business','Business'),('help','Help'),('guide','Guide'),('history','History'),('cases','Cases')]
-BAR='<header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav></header>'
+def nav():
+    global BAR,FOOT
+    BAR='<header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav></header>'
+    FOOT='<nav class="fnav" aria-label="All sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav>'
+nav()
 VIEWS=dict(near='Near you',whatson='What’s on',sports='Sports',health='Health',schools='Schools',business='Business',help='Help',golf='New holes for the golf course',crates='The food is free',budget='Tell the city what to keep',canal='The canal used to be open by now') ; VIEWS.pop('canal')
 # which section a story sits in
-SEC=dict(shops='business',tenders='business',bigstore='business',golf='near',crates='help',train='near',coyotes='near',water='health',arena='sports',jobs='business',rent='city',recalls='health',robots='city',groceries='business')
-FOOT='<nav class="fnav" aria-label="All sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav>'
+SEC=dict(shops='business',tenders='business',bigstore='business',golf='near',crates='help',train='traffic',coyotes='near',water='health',arena='sports',jobs='money',rent='money',recalls='health',robots='politics',groceries='money',desks='politics',buspass='money',budget='city')
 
 WEEK='<section class="week" data-week><div class="wk-head"><h2>{h}</h2><label class="wk-free"><input type="checkbox"> Free only</label></div><div class="wk-days" role="group" aria-label="Pick a day"></div><div class="wk-day" aria-live="polite"></div><p class="hint wk-src"></p></section>'
 
@@ -203,11 +206,11 @@ def help_(bar):
 <div class="hands"><section class="get"><h1>Get a hand</h1><ul>{side(get)}</ul></section><section class="give"><h1>Give a hand</h1><ul>{side(give)}</ul></section></div>
 <p class="hint foot">Read from the agencies’ own pages on December 26. Hours change, so phone ahead. We take no money for a listing.</p></main>'''
 
-IDX=[('Questions','city',[('jobs','Why are more people out of work?'),('rent','Is rent in Ottawa coming down?'),('robots','What does the government ask AI to do?'),('groceries','Are groceries getting cheaper?')]),
+IDX=[('Politics','politics',[('politics','The chairs are empty until January 25'),('desks','Half the offices. Four days a week.'),('robots','What does the government ask AI to do?')]),('Money','money',[('money','Two steps up in two months'),('jobs','Why are more people out of work?'),('rent','Is rent in Ottawa coming down?'),('groceries','Are groceries getting cheaper?')]),
 ('Near you','near',[('golf','New holes for the golf course'),('train','The train to Orléans is running'),('coyotes','Three evenings about coyotes')]),
 ('City hall','city',[('budget','Tell the city what to keep'),('buspass','A bus pass for $95'),('flood','Below the stairs')]),
 ('Business','business',[('bigstore','Is the big store eating the small one?'),('shops','Who helps the shops?'),('tenders','Wanted: one two-horse carriage')]),
-('Sports','sports',[('sports','First at Christmas. Guess who’s last.'),('arena','Wanted: neighbours for the new rink'),('canal','The canal used to be open by now')]),
+('Sports','sports',[('sports','The Senators are first. The Leafs are last.'),('arena','Wanted: neighbours for the new rink'),('canal','The canal used to be open by now')]),
 ('Health','health',[('recalls','Is one of these under your tree?'),('health','Which number do you call?'),('water','Nobody bid on the fluoride'),('health','Flu is climbing')]),
 ('Schools','schools',[('schools','Back on Monday, January 4'),('schools','Born in 2023? Kindergarten starts now')]),
 ('Help','help',[('crates','The food is free. Moving it is not.'),('help','Snow, food, and a warm place tonight'),('help','Got an hour? Give it')]),

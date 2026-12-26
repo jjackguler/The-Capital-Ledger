@@ -30,7 +30,7 @@ const clip=async f=>{if(!blobs.has(f))blobs.set(f,fetch(STATION+f).then(r=>{if(!
 async function tune(){try{const p=await json(STATION+'playlist.json?t='+Math.floor(Date.now()/60000));cast=p.lines?.length&&Date.now()-p.started<50*60000?p:null}catch{cast=null}return cast}
 const note=t=>document.querySelectorAll('.air-note').forEach(n=>n.textContent=t);
 function ui(){document.body.classList.toggle('on-air',on);document.querySelectorAll('.listen').forEach(b=>{b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Stop':'Listen'});$('.player').hidden=!on}
-function mark(i){document.querySelectorAll('#script p').forEach((p,k)=>p.classList.toggle('now',k===i));const l=lines[i];$('.player p').textContent=l?l[1]:'';document.querySelectorAll('[data-e]').forEach(n=>n.classList.toggle('now',!!l?.[2]&&n.dataset.e==l[2]))}
+function mark(i){document.querySelectorAll('#script p').forEach((p,k)=>p.classList.toggle('now',k===i));const l=lines[i];$('.player p').textContent=l?l[1]:'';document.querySelectorAll('[data-e]').forEach(n=>n.classList.toggle('now',!!l?.[2]&&n.dataset.e==l[2]));dispatchEvent(new CustomEvent('ledger:line',{detail:l?{part:l[0],text:l[1],event:l[2]}:null}))}
 const play=(src,from)=>new Promise((ok,no)=>{au.src=src;au.onended=ok;au.onerror=()=>no(Error('audio'));au.onloadedmetadata=()=>{if(from>0)au.currentTime=Math.min(from,Math.max(0,au.duration-.05))};au.play().catch(no)});
 async function station(id){
  let p=cast; lines=p.lines.map(l=>[l.part,l.text,l.event]);paintScript();
@@ -43,15 +43,25 @@ async function station(id){
   if(i>=p.lines.length){i=0;const q=await tune();if(q){p=q;lines=p.lines.map(l=>[l.part,l.text,l.event]);if(on&&id===turn)paintScript()}}
  }
 }
+// No radio signal: the listener's own phone or computer reads the bulletin, line by line. Free, and always current.
+const TTS=globalThis.speechSynthesis;
+const voice=()=>{const v=TTS.getVoices().filter(x=>/^en/i.test(x.lang)),q=[/natural|neural|enhanced|premium/i,/google|siri|samantha/i];for(const l of ['en-CA','en-US','en-GB'])for(const r of [...q,/./]){const f=v.find(x=>x.lang.replace('_','-')===l&&r.test(x.name));if(f)return f}return v[0]};
+const say=t=>new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(t.replace(/\b(417|416|174)\b/g,m=>m[0]+' '+(m.slice(1)==='74'?'seventy-four':m.slice(1)==='17'?'seventeen':'sixteen')));const v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-CA';u.rate=1.02;const dead=setTimeout(()=>{TTS.cancel();no(Error('silent'))},4000);u.onstart=()=>clearTimeout(dead);u.onend=()=>{clearTimeout(dead);ok()};u.onerror=e=>{clearTimeout(dead);no(e)};TTS.speak(u)});
+async function device(id){
+ if(!TTS)return false;TTS.cancel();if(!TTS.getVoices().length)await Promise.race([new Promise(r=>TTS.addEventListener('voiceschanged',r,{once:true})),wait(700)]);
+ lines=script();paintScript();note('Read by your own device’s voice, from the bulletin below.');let i=0,any=false;
+ while(on&&id===turn){mark(i);try{await say(lines[i][1]);any=true}catch{if(!on||id!==turn)return true;if(!any){note('');mark(-1);return false}}await wait(260);if(!on||id!==turn)return true;if(++i>=lines.length){i=0;lines=script();paintScript();await wait(1200)}}
+ return true}
 async function start(){
  on=true;const id=++turn;note('');ui();$('.player p').textContent='Tuning in';
  au.muted=true;au.play().catch(()=>{});au.muted=false;            // lets phones play sound after the wait below
  if(await tune()){if(on&&id===turn)return station(id);return}
  if(!on||id!==turn)return;
+ if(await device(id))return; if(!on||id!==turn)return;
  $('.player p').textContent='A recorded bulletin from December 24, 2:20 a.m.';
  try{await play(RECORDED,0);if(id===turn)stop()}catch{if(id===turn){stop();note('Ledger Radio is not on air yet. The bulletin is written out on the traffic page.')}}
 }
-function stop(){on=false;turn++;au.pause();ui();mark(-1);paint()}
+function stop(){on=false;turn++;note('');au.pause();globalThis.speechSynthesis?.cancel();ui();mark(-1);paint()}
 document.addEventListener('click',e=>{const b=e.target.closest('.listen');if(b){e.preventDefault();on?stop():start()}});
 
 /* ---- drawing ---- */

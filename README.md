@@ -82,3 +82,12 @@ Twelve sections: City, Near you, What's on, Sports, Traffic, Health, Schools, Bu
 - The city notices in "In brief" are rewritten from the city's own newsroom, each with its link.
 - `images/golf.jpg` and `images/crates.jpg` come from `tools/holes.py`. Every cover is labelled as an illustration.
 - Nothing here has been reviewed by an editor, and nobody has been interviewed.
+
+## The inside pages (December 26, afternoon)
+
+- `tools/inner.py` and `tools/inner.css` build every section page: City, Politics, Money, Traffic, Sports, Health, Schools, Business, Near you, What's on, Guide and Help. Each is one white broadsheet page around one drawing, and prints its stories in full instead of sending the reader somewhere else.
+- `images/d-*.webp` are the drawings, made with Gemini in Google Flow and labelled "AI illustration". The athletes are nobody in particular and wear plain kit: the paper has no rights to photographs of real players, or to team logos.
+- `roads3d.js` is the traffic page: Ottawa's real roads, rivers and 402 tall buildings (`geo.js`) as a moving 3D model. three.js is in `vendor/` (MIT licence). The cars are decoration, not tracking. The cones and red beacons come from the city's live feed. If 3D is not available, the flat map is shown.
+- Map data is from OpenStreetMap contributors under the Open Database Licence. The credit on the map has to stay.
+- **Listen** tries Ledger Radio first. With no radio signal, the reader's own device reads the live bulletin aloud, at no cost, and the map flies to each place as it is named.
+- Scores, standings, House of Commons seats and votes, the policy rate and the exchange rate were read by hand on December 26. They do not update by themselves yet.

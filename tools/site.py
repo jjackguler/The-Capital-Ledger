@@ -22,6 +22,9 @@ GOV='https://www.canada.ca/en/'
 src=[('Government of Canada: on-site presence in the public service',GOV+'government/publicservice/on-site-presence-public-service.html'),('Procurement department: briefing for the Commons committee, March 12, 2026',GOV+'public-services-procurement/corporate/transparency/briefing-materials/standing-committee-government-operations-estimates/2026-03-12.html'),('National Defence: update on the four days',GOV+'department-national-defence/maple-leaf/defence/2026/05/dm-message-update-increased-on-site-presence.html')]
 ps=lambda a:''.join(f'<p>{x}</p>\n' for x in a)
 import sys as _s; _s.path.insert(0,'/home/claude/ledger'); import more as M, front as F, asked as Q
+M.NAV[:]=[('city','City'),('politics','Politics'),('money','Money'),('traffic','Traffic'),('sports','Sports'),('health','Health'),('schools','Schools'),('business','Business'),('near','Near you'),('whatson','What’s on'),('guide','Guide'),('history','History'),('help','Help'),('cases','Cases')]
+M.nav()
+import inner as N
 bar=M.BAR
 def srcs(l): return '<section class="src"><div class="wrap"><div><h2>Check it yourself</h2><p>This sample was drafted with AI from the reports listed here. No editor has reviewed it yet. In the live paper, a named editor signs every story.</p></div><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for t,u in l)+'</ul></div></section>'
 rows=lambda c,l,m,u:'<div class="rows">'+''.join(f'<div>{a}<span><i style="--v:{v/m:.3f};--c:{c}"></i>{v:,} {u}</span></div>' for a,v in l)+'</div>'
@@ -62,6 +65,8 @@ ST=[
  [('NCC: the Aqueduct District','https://ncc-ccn.gc.ca/projects/aqueduct-district'),('NCC: the call for interest, October 30','https://ncc-ccn.gc.ca/news/shape-the-future-of-an-important-development-project-in-the-heart-of-canadas-capital'),('NCC: the 99-year energy deal','https://ncc-ccn.gc.ca/news/the-national-capital-commission-partners-with-hydro-ottawa-on-landmark-99-year-sustainable-energy-initiative-for-lebreton-flats')]),
 ]
 ST.append(Q.GROC)
+for k,_,_,h,d,ps_,sr in ST: N.ST[k]=(h,d,ps_,sr)
+TRAFFIC=N.traffic(LISTEN)
 INK={'ink':'#130B08','cream':'#FFF6E9'}
 PAGES=''
 for i,(k,c,t,h,d,ps_,sr) in enumerate(ST):
@@ -77,7 +82,7 @@ rowsH=[('Garbage and recycling','Regular pickup','Regular pickup','No pickup. It
 HD=('Monday, December 28','Thursday, New Year’s Eve','Friday, New Year’s Day')
 HOLIDAY='<section class="holiday"><div class="wrap"><h2>Open, closed, and when the garbage goes</h2><div class="tbl t3"><div class="hd"><span></span>'+''.join(f'<b>{x}</b>' for x in HD)+'</div>'+''.join(f'<div><b>{r[0]}</b>'+''.join(f'<span data-l="{h.split(", ")[1]}">{x}</span>' for h,x in zip(HD,r[1:]))+'</div>' for r in rowsH)+'</div><p>Christmas trees go out on your regular collection day, bare and out of the bag. Kids 10 and under always ride free. Source: <a href="https://ottawa.ca/en/city-hall/city-news/newsroom/holiday-season-schedule-changes-0">City of Ottawa</a>.</p></div></section>'
 TRAFFIC_BAND=f'<section class="band"><img src="images/road.jpg" width="2000" height="1250" alt="Seen from above: a jammed highway of cream cars with one red one, and an overpass, on a yellow ground"><div><h2><a href="#traffic">Ottawa’s roads, out loud</a></h2><p>Traffic, weather and headlines, read to you while you drive.</p>{LISTEN}<p class="air-note" role="status"></p></div></section>'
-TRAFFIC=f'''<main class="view traffic" id="v-traffic" hidden>
+TRAFFIC_OLD=f'''<main class="view traffic" id="v-traffic" hidden>
 {bar}<div class="band big"><img src="images/road.jpg" width="2000" height="1250" alt=""><div><h1>Ottawa’s roads, out loud</h1><p><b class="when"></b><br><span class="sky-now"></span>. <span class="roads-now"></span>. <span class="work-now"></span>.</p>{LISTEN}<p class="air-note" role="status"></p></div></div>
 <section class="onair"><div><h2>The bulletin</h2><p class="hint">Written from the city’s road feed and the federal forecast, and read by a computer voice.</p><div id="script"></div></div>
 <div><h2>The map</h2><svg id="map" viewBox="0 0 1200 820" role="img" aria-label="Simplified map of Ottawa’s highways with work zones and incidents marked"></svg><p class="hint">Black is under way. Hollow is coming up. Red is an incident.</p></div></section>
@@ -168,7 +173,7 @@ html=f'''<!DOCTYPE html>
 {SHOPS}
 {PAGES}
 <div class="player" role="region" aria-label="Ledger Radio" hidden><b>Ledger Radio</b><p></p>{LISTEN}</div>
-<footer>{M.FOOT}<div class="wrap"><b>The Capital<br>Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The covers are illustrations made for this paper, in 3D software or with AI. None is a photograph.</p></div></footer>
+<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The covers are illustrations made for this paper, in 3D software or with AI. None is a photograph.</p></div></footer>
 
 <script src="bulletin.js"></script>
 <script src="snapshot.js"></script>
@@ -181,10 +186,11 @@ html=f'''<!DOCTYPE html>
 <script src="wire-rules.js"></script>
 <script src="now.js"></script>
 <script src="wire.js"></script>
+<script src="roads3d.js"></script>
 <script src="live.js"></script>
 <script>
 {{
-const views={{front:'The Capital Ledger',desks:'Half the offices, four days a week',canal:'The canal used to be open by now',flood:'Below the stairs',city:'The city',history:'History',guide:'Guide',traffic:'Live traffic',cases:'Open a case',shops:'Who helps the shops?',tenders:'Wanted: one two-horse carriage',bigstore:'Is the big store eating the small one?'{VIEWS}{''.join(f',{k}:{v!r}' for k,v in {**M.VIEWS,**Q.VIEWS}.items())}}};
+const views={{front:'The Capital Ledger',desks:'Half the offices, four days a week',canal:'The canal used to be open by now',flood:'Below the stairs',city:'The city',history:'History',guide:'Guide',traffic:'Live traffic',cases:'Open a case',shops:'Who helps the shops?',tenders:'Wanted: one two-horse carriage',bigstore:'Is the big store eating the small one?'{VIEWS}{''.join(f',{k}:{v!r}' for k,v in {**M.VIEWS,'politics':'Politics','money':'Money',**Q.VIEWS}.items())}}};
 const show=first=>{{
   const at=location.hash.slice(1), id=at==='today'?'city':at, v=Object.hasOwn(views,id)?id:'front';
   for(const k in views)document.getElementById('v-'+k).hidden=k!==v;
@@ -214,12 +220,12 @@ def V(name,w,h,label):
 def covers(h):
     h,n1=_re.subn(r'(<section class="hero">.*?)<img src="images/desks.jpg"[^>]*alt="([^"]*)">',lambda m:m.group(1)+V('desks',1440,1920,m.group(2)),h,count=1,flags=_re.S)
     h,n4=_re.subn(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),h)
-    assert (n1,n4)==(1,1),(n1,n4)
+    assert (n1,n4)==(1,0),(n1,n4)
     watch='<section class="watch"><div><h2>Ottawa, seen from above</h2><p>Our first film. Thirty-two seconds of animation, with the words on screen.</p></div><video controls playsinline preload="none" poster="video/film.jpg" width="720" height="1280" aria-label="Film: four views of Ottawa from above, ending on the name of the paper"><source src="video/film.mp4" type="video/mp4"></video></section>\n'
     SRC='<section class="wire"><div class="wrap"><div class="lead" id="brief"><figure><img src="tiles/weather.jpg" alt="A red umbrella left open on the ground, seen from above." width="760" height="760"></figure><h2>First the rain, then the ice</h2><p>On Christmas Eve, Environment Canada called for the rain to stop and the temperature to fall to minus 2 overnight. Three days earlier the city had told residents to expect more freezing rain and more freeze-and-thaw swings this winter. Its advice, in our words:</p><ul><li><b>Find your catch basin.</b> If it is safe, clear the snow and ice off the storm drain on your street so the next thaw has somewhere to go.</li><li><b>Test the sump pump.</b> Qualified owners can get city money toward a pump or a backwater valve through the Residential Protective Plumbing program.</li><li><b>Mind the pipes.</b> Keep rooms with water pipes above 8°C. If you suspect a frozen service pipe, call 3-1-1.</li><li><b>Knock next door.</b> Check on a neighbour who has trouble getting around on ice.</li></ul><p class="hint">Written by the Ledger from <a href="https://ottawa.ca/en/city-hall/city-news/newsroom/expect-unexpected-eight-ways-prepare-extreme-winter-weather">the city’s December 21 notice</a> and the federal forecast as read at 7:12 p.m., December 24. Sample; no editor has reviewed it.</p></div><div class="feed"><h3>Straight from the source</h3><p class="wnote">Official notices as they land, sorted onto a desk and given that desk’s picture by rule. The titles are the source’s own words; nobody here has rewritten them. <span id="wire-note"></span></p><h4 class="wsub" id="wire-now-head">Right now</h4><div class="wgrid now" id="wire-now"></div><h4 class="wsub">From city hall and the National Capital Commission</h4><div class="wgrid" id="wire-city"></div></div></div></section>\n'
     import sections as S, front as F
     import page1 as P1_
-    for a,b in (('@@PAGE1@@',P1_.page(M,F.NOW)),('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',F.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',S.history(bar)),('@@GUIDE@@',S.guide(bar)+S.tenders(bar)+S.big(bar)+M.pages(bar)+Q.pages(bar,srcs))):
+    for a,b in (('@@PAGE1@@',P1_.page(M,F.NOW)),('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',N.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',S.history(bar)),('@@GUIDE@@',N.guide(bar)+S.tenders(bar)+S.big(bar)+''.join(f(bar) for f in (M.golf,M.crates,M.budget))+N.pages(bar)+N.business(bar,'','')+Q.pages(bar,srcs))):
         assert h.count(a)==1,a; h=h.replace(a,b)
     js="""<script>
 {
@@ -228,7 +234,7 @@ const set=v=>{(!calm&&v._in&&!v.closest('.view').hidden)?v.play().catch(()=>{}):
 if(calm)vids.forEach(v=>v.removeAttribute('autoplay'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._in=e.isIntersecting;set(e.target)}),{rootMargin:'200px'});
 vids.forEach(v=>io.observe(v));addEventListener('hashchange',()=>setTimeout(()=>vids.forEach(set),60));
-}
+}"""+N.J+"""
 </script>
 </body>"""
     return h.replace('</body>',js,1)
@@ -236,6 +242,6 @@ html=covers(html)
 # every cover says what it is, on the picture itself
 ILL='<span class="ill">Illustration</span>'; AI_P='<span class="ill">AI image</span>'; AI_D='<span class="ill">AI illustration</span>'
 html,nv=_re.subn(r'(<video class="cover".*?</video>)',lambda m:m.group(1)+ILL,html,flags=_re.S)
-html,ni=_re.subn(r'(<img (?:class="chair" )?src="(?:images/|tiles/)[^"]+"[^>]*>)',lambda m:m.group(1)+(AI_D if 'skateway' in m.group(1) else AI_P if _re.search(r'/(moving|lunchroom|desk1857|till|mail|bus|tap|platform|tracks|lot|table)\.jpg|/o-',m.group(1)) else ILL),html)
+html,ni=_re.subn(r'(<img (?:class="chair" )?src="(?:images/|tiles/)[^"]+"[^>]*>)',lambda m:m.group(1)+(AI_D if _re.search(r'skateway|/d-',m.group(1)) else AI_P if _re.search(r'/(moving|lunchroom|desk1857|till|mail|bus|tap|platform|tracks|lot|table)\.jpg|/o-',m.group(1)) else ILL),html)
 print('labels:',nv,'videos,',ni,'pictures')
 open('/home/claude/the-capital-ledger/index.html','w').write(html)
