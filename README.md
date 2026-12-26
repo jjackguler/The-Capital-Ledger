@@ -30,8 +30,10 @@ To see it, open `index.html` in a browser. There is nothing to install.
 
 ## Pictures
 
-- Pictures are labelled on the picture itself: "Illustration". No exceptions, on every page and in every share image.
+- Pictures are labelled on the picture itself. No exceptions, on every page and in every share image.
 - Two kinds. 3D renders made by the scripts in `tools/`, for anything that has to be counted or measured (the mugs, the desks, the crates). And everyday scenes made with Google's Gemini image model, for stories about daily life: `moving.jpg`, `lunchroom.jpg`, `desk1857.jpg`, `till.jpg`, `mail.jpg`, `bus.jpg`, `tap.jpg`, `platform.jpg`, `tracks.jpg`, `lot.jpg`, `table.jpg`.
+- Objects and drawings from Google Flow: `skateway.webp` (a drawing) and `o-tap`, `o-printer`, `o-wax` (objects cut out by `tools/cut.py`). The text runs around them or inside them: see `tools/page1.py`.
+- The label says how a picture was made: "Illustration" for our 3D renders, "AI illustration" for a drawing, "AI image" for anything that could be taken for a photograph.
 - Everyday scenes look used: window light, wear, things left lying around. No coloured studio backdrops and no advertising gloss. Nobody is in them, and there is no real place, brand, sign or readable word.
 - New scenes are made in Google Flow, not on ElevenLabs.
 - We never make or alter a picture of a real event, place or person so that it can pass for a photograph.

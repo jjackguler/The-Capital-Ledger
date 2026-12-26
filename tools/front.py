@@ -41,12 +41,8 @@ NOW='<section class="rightnow"><div class="clk"><h2>Ottawa, right now</h2><b id=
 def front(M,V,traffic,caseband):
     import asked as Q
     return f'''<section class="lede"><p>{S["desks"][1]}{go("desks")}</p></section>
-{NOW}
-<section class="row">{s("rent","wide real",G["rent"])}</section>
-<section class="row uneven">{s("jobs","two real",G["jobs"])}{s("recalls","two low",Q.IM["recalls"])}</section>
 {M.FRONT_WEEK}
-<section class="row">{s("canal","two",V("ice",1080,1440,ICE))}{s("flood","two low",V("lawn",1080,1440,LAWN))}</section>
-<section class="row uneven rev">{s("groceries","two real",G["groceries"])}{s("robots","two real low",G["robots"])}</section>
+<section class="row">{s("flood","wide",V("lawn",1080,1440,LAWN))}</section>
 {traffic}
 <section class="row">{s("crates","two",im("images/crates.jpg","Seen from above: rows of full food crates, and one red crate that is empty."))}{s("guide","two low",im("images/plate.jpg","Seen from above: a plate laid out as a clock, with a knife and a fork for hands."))}</section>
 <section class="row uneven">{s("coyotes","two real",G["coyotes"])}{s("train","two real low",G["train"])}</section>
@@ -97,11 +93,11 @@ WARDS=[('Ward 8, College',2282),('Ward 7, Bay',1512),('Ward 9, Knoxdale-Merivale
 def canal(bar,srcs):
     assert sum(1 for y,m in OPENED.items() if y<1980 and day(m)<=-6)==7 and not any(day(m)<=-6 for y,m in OPENED.items() if y>=2000)
     return f'''<main class="view tale" id="v-canal" hidden>
-{cover("canal",bar,'<img src="images/ice.jpg" width="1500" height="2000" alt="'+ICE+'">','The canal used to be open by now',S["canal"][1])}
+{cover("canal",bar,'<img src="images/skateway.webp" width="1998" height="1126" alt="Drawing: an old black skate cuts across the white page. The cut opens into a canal at night, full of skaters in bright hats.">','The canal used to be open by now',S["canal"][1]," lived draw")}
 <article class="read"><p>On December 23 the National Capital Commission asked people to stay off the Rideau Canal. The ice is thin, it said, and the water under it is between one and 4.3 metres deep.</p>
 <p>There was a time when Ottawa would already have been skating. The commission has published the opening day of nearly every season since 1970. We lined them up.</p>
 <h2>Opening day, every winter</h2>{chart()}
-<p class="hint">Each dot is one season. Red opened on or before December 26. The number 30 in the picture is for December 30: half the winters of the 1990s had opened by then.</p>
+<p class="hint">Each dot is one season. Red opened on or before December 26. The drawing shows an imagined canal, not the Rideau.</p>
 <p>In the 1970s the middle of the pack opened around December 21. By the 2010s it was January 12. In the winter of 2022–23 the canal never opened at all.</p>
 <p>Last winter was a good one: it opened on New Year’s Eve, lasted 56 days and drew more than a million visits. The longest season on record, 90 days, was the second one.</p>
 <h2>What they are trying</h2>
@@ -127,7 +123,8 @@ def flood(bar,srcs,rows):
 {srcs([('City of Ottawa: memo on the July 1 storm',MEMO),('City of Ottawa: update to council, July 15',NEWS+'council-updated-extreme-weather-response-approves-additional-support-residents'),('Environment Canada: top weather stories of 2026','https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2026.html')])}
 <a class="next" href="#desks">Next: half the offices, four days a week</a></main>'''
 CSS='''/* front and city: words on white */
-.hero{height:auto;aspect-ratio:1440/1210}.hero .lead h1{max-width:9em}
+.hero h2{font-size:7.5vw;line-height:1.05;letter-spacing:-.012em;color:var(--cream)}.hero h2 a{text-decoration:none}#v-front>.hero{margin-top:clamp(56px,6vw,92px)}
+.hero .lead{top:5vw}.hero{height:auto;aspect-ratio:1440/1210}.hero .lead h1{max-width:9em}
 .lede{padding:44px max(20px,3.9vw) 0}.lede p{font-size:clamp(23px,2.5vw,38px);line-height:1.32;max-width:27em}
 .go{font:700 .86em/1.2 "Schibsted Grotesk",Arial,sans-serif;color:#B3260F;text-underline-offset:4px;white-space:nowrap;margin-left:.25em}.go:hover{color:var(--ink)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:64px max(32px,3.9vw);padding:clamp(72px,8vw,120px) max(20px,3.9vw) 0}
@@ -161,8 +158,8 @@ footer{margin-top:clamp(40px,5vw,72px)}
 /* colour bands are kept apart by white */
 .checks,.eat,.walk,.dig,.almanac,.cal,.allw,.flu,.kid,.finder,.dates,.src,.proof,.steps+.file,.opencases{margin-top:clamp(32px,4vw,60px)}
 .area{padding:0 max(20px,3.9vw);margin-bottom:clamp(56px,6vw,88px);background:none!important;color:var(--ink)!important;align-items:start}.area>h2{background:var(--c);color:var(--i);padding:22px 22px 60px}.near .chips{padding-bottom:48px}
-@media(min-width:1100px) and (max-width:1340px){.hero .lead{top:138px}}
-@media(max-width:1099px){.hero .lead{top:122px}.hero{aspect-ratio:1/1}}
+@media(min-width:1100px) and (max-width:1340px){.hero .lead{top:60px}}
+@media(max-width:1099px){.hero .lead{top:48px}.hero{aspect-ratio:1/1}}
 @media(max-width:900px){.row{grid-template-columns:1fr;gap:64px}.st.low{padding-top:0}.st.wide,.st.wide.flip{grid-template-columns:1fr}.st.wide.flip .pic{order:0}.lst>div{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.hero{aspect-ratio:auto;height:224vw}.hero .lead{top:96px}.hero .lead h1{font-size:12vw}.lede{padding-top:28px}.lst>div{grid-template-columns:1fr;gap:34px}.shead .pic{height:92vw}.split.green,.split.yellow{padding-bottom:104vw}.area>h2{padding:18px 18px 34px}.tale .rows>div{grid-template-columns:1fr;gap:4px}}
+@media(max-width:700px){.hero h2{font-size:12vw}.hero{aspect-ratio:auto;height:224vw}.hero .lead{top:40px}.hero .lead h1{font-size:12vw}.lede{padding-top:28px}.lst>div{grid-template-columns:1fr;gap:34px}.shead .pic{height:92vw}.split.green,.split.yellow{padding-bottom:104vw}.area>h2{padding:18px 18px 34px}.tale .rows>div{grid-template-columns:1fr;gap:4px}}
 '''

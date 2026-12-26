@@ -66,6 +66,9 @@ INK={'ink':'#130B08','cream':'#FFF6E9'}
 PAGES=''
 for i,(k,c,t,h,d,ps_,sr) in enumerate(ST):
     n=ST[(i+1)%len(ST)]
+    if k in ('groceries','water'):
+        import page1 as P1_
+        PAGES+=getattr(P1_,k)(bar,srcs,(h,d),ps_,sr,f'<a class="next" href="#{n[0]}">Next: {n[3]}</a>'); continue
     if k in F.G:
         PAGES+=f'<main class="view tale" id="v-{k}" hidden>{F.cover(k,bar,F.G[k].replace(' loading="lazy"',''),h,d,' lived')}<article class="read">{ps(ps_)}</article>{srcs(sr)}<a class="next" href="#{n[0]}">Next: {n[3]}</a></main>\n'; continue
     PAGES+=f'<main class="view story" id="v-{k}" hidden><div class="field" style="background:{c};color:{INK[t]}">{bar}<h1>{h}</h1><p>{d}</p><p class="dated">Saturday, December 26, 2026</p></div><article class="read">{ps(ps_)}</article>{srcs(sr)}<a class="next" href="#{n[0]}">Next: {n[3]}</a></main>\n'
@@ -138,10 +141,10 @@ html=f'''<!DOCTYPE html>
 <body>
 
 <main class="view" id="v-front">
-<a class="strip" href="#traffic"><b class="when">Traffic and weather</b><span class="sky-now"></span><span class="roads-now"></span><span class="work-now"></span></a>
-<section class="hero">{bar}
+@@PAGE1@@
+<section class="hero">
 <img src="images/desks.jpg" width="1500" height="2000" alt="Seen from above: ninety cream desks in rows on a red floor, and ten black chairs drifting with no desk">
-<div class="lead"><h1><a href="#desks">Half the offices.<br>Four days<br>a week.</a></h1></div>
+<div class="lead"><h2><a href="#desks">Half the offices.<br>Four days<br>a week.</a></h2></div>
 </section>
 @@FRONT@@
 </main>
@@ -215,7 +218,8 @@ def covers(h):
     watch='<section class="watch"><div><h2>Ottawa, seen from above</h2><p>Our first film. Thirty-two seconds of animation, with the words on screen.</p></div><video controls playsinline preload="none" poster="video/film.jpg" width="720" height="1280" aria-label="Film: four views of Ottawa from above, ending on the name of the paper"><source src="video/film.mp4" type="video/mp4"></video></section>\n'
     SRC='<section class="wire"><div class="wrap"><div class="lead" id="brief"><figure><img src="tiles/weather.jpg" alt="A red umbrella left open on the ground, seen from above." width="760" height="760"></figure><h2>First the rain, then the ice</h2><p>On Christmas Eve, Environment Canada called for the rain to stop and the temperature to fall to minus 2 overnight. Three days earlier the city had told residents to expect more freezing rain and more freeze-and-thaw swings this winter. Its advice, in our words:</p><ul><li><b>Find your catch basin.</b> If it is safe, clear the snow and ice off the storm drain on your street so the next thaw has somewhere to go.</li><li><b>Test the sump pump.</b> Qualified owners can get city money toward a pump or a backwater valve through the Residential Protective Plumbing program.</li><li><b>Mind the pipes.</b> Keep rooms with water pipes above 8°C. If you suspect a frozen service pipe, call 3-1-1.</li><li><b>Knock next door.</b> Check on a neighbour who has trouble getting around on ice.</li></ul><p class="hint">Written by the Ledger from <a href="https://ottawa.ca/en/city-hall/city-news/newsroom/expect-unexpected-eight-ways-prepare-extreme-winter-weather">the city’s December 21 notice</a> and the federal forecast as read at 7:12 p.m., December 24. Sample; no editor has reviewed it.</p></div><div class="feed"><h3>Straight from the source</h3><p class="wnote">Official notices as they land, sorted onto a desk and given that desk’s picture by rule. The titles are the source’s own words; nobody here has rewritten them. <span id="wire-note"></span></p><h4 class="wsub" id="wire-now-head">Right now</h4><div class="wgrid now" id="wire-now"></div><h4 class="wsub">From city hall and the National Capital Commission</h4><div class="wgrid" id="wire-city"></div></div></div></section>\n'
     import sections as S, front as F
-    for a,b in (('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',F.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',S.history(bar)),('@@GUIDE@@',S.guide(bar)+S.tenders(bar)+S.big(bar)+M.pages(bar)+Q.pages(bar,srcs))):
+    import page1 as P1_
+    for a,b in (('@@PAGE1@@',P1_.page(M,F.NOW)),('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',F.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',S.history(bar)),('@@GUIDE@@',S.guide(bar)+S.tenders(bar)+S.big(bar)+M.pages(bar)+Q.pages(bar,srcs))):
         assert h.count(a)==1,a; h=h.replace(a,b)
     js="""<script>
 {
@@ -230,8 +234,8 @@ vids.forEach(v=>io.observe(v));addEventListener('hashchange',()=>setTimeout(()=>
     return h.replace('</body>',js,1)
 html=covers(html)
 # every cover says what it is, on the picture itself
-ILL='<span class="ill">Illustration</span>'
+ILL='<span class="ill">Illustration</span>'; AI_P='<span class="ill">AI image</span>'; AI_D='<span class="ill">AI illustration</span>'
 html,nv=_re.subn(r'(<video class="cover".*?</video>)',lambda m:m.group(1)+ILL,html,flags=_re.S)
-html,ni=_re.subn(r'(<img (?:class="chair" )?src="(?:images/|tiles/)[^"]+"[^>]*>)',lambda m:m.group(1)+ILL,html)
+html,ni=_re.subn(r'(<img (?:class="chair" )?src="(?:images/|tiles/)[^"]+"[^>]*>)',lambda m:m.group(1)+(AI_D if 'skateway' in m.group(1) else AI_P if _re.search(r'/(moving|lunchroom|desk1857|till|mail|bus|tap|platform|tracks|lot|table)\.jpg|/o-',m.group(1)) else ILL),html)
 print('labels:',nv,'videos,',ni,'pictures')
 open('/home/claude/the-capital-ledger/index.html','w').write(html)
