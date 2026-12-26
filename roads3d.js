@@ -26,11 +26,11 @@ const base=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.MeshBasicMaterial({co
 const wet=new T.MeshBasicMaterial({color:'#CFE4EC',side:T.DoubleSide,depthWrite:false}),bank=new T.LineBasicMaterial({color:'#7FA6B8',transparent:true,opacity:.75});
 for(const p of parse(GEO.w)){const s=new T.Shape(p.map(q=>new T.Vector2(q[0],-q[1])));const m=new T.Mesh(new T.ShapeGeometry(s),wet);m.rotation.x=-Math.PI/2;m.position.y=.02;m.renderOrder=1;S.add(m);S.add(new T.Line(new T.BufferGeometry().setFromPoints(p.map(q=>new T.Vector3(q[0],.03,q[1]))),bank))}
 // roads: the ribbon is widened in the shader, so it reads from any height
-const U={k:{value:1}},ribbons=[];
+const U={k:{value:1},fa:{value:300},fb:{value:900}},ribbons=[];
 function ribbon(lines,w,col,dash,y,order){const P=[],N=[],D=[],I=[];let n=0;for(const p of lines){let d=0;for(let i=0;i<p.length;i++){const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],q=p[i];let dx=b[0]-a[0],dz=b[1]-a[1];const L=Math.hypot(dx,dz)||1;if(i)d+=Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]);for(const s of [-1,1]){P.push(q[0],y,q[1]);N.push(-dz/L*s,dx/L*s,s);D.push(d)}if(i<p.length-1)I.push(n,n+1,n+2,n+1,n+3,n+2);n+=2}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('nrm',new T.Float32BufferAttribute(N,3));g.setAttribute('d',new T.Float32BufferAttribute(D,1));g.setIndex(I);
- const m=new T.ShaderMaterial({side:T.DoubleSide,depthWrite:false,uniforms:{k:U.k,w:{value:w},c:{value:new T.Color(col)},fogc:{value:new T.Color(YEL)},dash:{value:dash?1:0}},
- vertexShader:'attribute vec3 nrm;attribute float d;uniform float k,w;varying float s,vd,f;void main(){s=nrm.z;vd=d;vec3 p=position;p.xz+=nrm.xy*w*k;vec4 m=modelViewMatrix*vec4(p,1.);f=clamp((-m.z-300.)/600.,0.,1.);gl_Position=projectionMatrix*m;}',
+ const m=new T.ShaderMaterial({side:T.DoubleSide,depthWrite:false,uniforms:{k:U.k,fa:U.fa,fb:U.fb,w:{value:w},c:{value:new T.Color(col)},fogc:{value:new T.Color(YEL)},dash:{value:dash?1:0}},
+ vertexShader:'attribute vec3 nrm;attribute float d;uniform float k,w,fa,fb;varying float s,vd,f;void main(){s=nrm.z;vd=d;vec3 p=position;p.xz+=nrm.xy*w*k;vec4 m=modelViewMatrix*vec4(p,1.);f=clamp((-m.z-fa)/(fb-fa),0.,1.);gl_Position=projectionMatrix*m;}',
  fragmentShader:'uniform vec3 c,fogc;uniform float dash,k;varying float s,vd,f;void main(){vec3 o=c;if(dash>.5){if(abs(s)<.09&&fract(vd/(3.2*k))<.52)o=vec3(1.,.96,.91);}gl_FragColor=vec4(mix(o,fogc,f),1.);}'});
  const M=new T.Mesh(g,m);M.renderOrder=order;M.frustumCulled=false;S.add(M);ribbons.push(M)}
 const hw=parse(GEO.m),tr=parse(GEO.t);
@@ -72,9 +72,9 @@ const up=e=>{if(drag&&e.type==='pointerup'&&Math.hypot(e.clientX-drag.sx,e.clien
 const size=()=>{W=box.clientWidth;H=box.clientHeight;if(!W||!H)return;R.setSize(W,H);C.aspect=W/H;C.updateProjectionMatrix()};new ResizeObserver(size).observe(box);size();
 const V3=new T.Vector3();let t0=0,seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
 function frame(t){const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
- if(!calm){if(!drag&&t-hands>4000&&!sel)goal.y+=dt*.018;const a=1-Math.exp(-dt*2.1);for(const k in now)now[k]+=(goal[k]-now[k])*a}
+ if(!calm){if(!drag&&t-hands>4000&&!sel)goal.y+=(Math.sin(t/11000)*.32-goal.y)*dt*.25;const a=1-Math.exp(-dt*2.1);for(const k in now)now[k]+=(goal[k]-now[k])*a}
  const d=now.d,cp=Math.cos(now.p),k=Math.max(.5,Math.pow(d/60,.78));U.k.value=k;
- C.position.set(now.x+Math.sin(now.y)*d*cp,Math.sin(now.p)*d,now.z+Math.cos(now.y)*d*cp);C.lookAt(now.x,0,now.z);S.fog.near=d*1.15;S.fog.far=d*3.1;ribbons.forEach(r=>r.material.uniforms.dash);
+ C.position.set(now.x+Math.sin(now.y)*d*cp,Math.sin(now.p)*d,now.z+Math.cos(now.y)*d*cp);C.lookAt(now.x,0,now.z);S.fog.near=d*1.15;S.fog.far=d*3.1;U.fa.value=d*1.25;U.fb.value=d*3.1;
  sun.position.set(now.x-d*.45,d*.8,now.z+d*.28);sun.target.position.set(now.x,0,now.z);const q=d*.75,sc=sun.shadow.camera;if(Math.abs(sc.right-q)>q*.04){sc.left=-q;sc.right=q;sc.top=q;sc.bottom=-q;sc.near=1;sc.far=d*3;sc.updateProjectionMatrix()}
  city.scale.y=1.7+Math.min(4.4,d/70);
  const cs=1.02*k*.92,off=.42*k*.82,spd=calm?0:dt*(1.6+d*.035);
