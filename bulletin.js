@@ -38,22 +38,48 @@ const NEWS=[
  ['2027-01-10T00:00','The city budget questionnaire closes January 10.'],
  ['2026-12-30T00:00','The Rideau Canal is not open for skating. The National Capital Commission asks everyone to stay off the ice.']];   // each item is dropped after its date
 
+// What a notice is about, in a driver's words: a crash, a closed road, fewer lanes, or night work on a highway.
+const KINDS={crash:['Crash','Crashes'],closed:['Road closed','Roads closed'],lanes:['Fewer lanes','Fewer lanes'],night:['Highway work','Highway work']};
+const ROAD=/^(?:Highway \d+|\d{3}|[^\s]+(?: (?:Boulevard|Street|Road|Avenue|Drive|Place|Crossing))?(?: and [A-Z][^\s]+)?)/;
+// the city drops "Street" and "Avenue"; people do not
+const FULL=Object.fromEntries('Innes Road|Byron Avenue|Riverside Drive|Bank Street|Booth Street|Bayswater Avenue|Hazeldean Road|Albert Street|George Street|Lett Street|Longpré Street|Laurier Avenue|Elgin Street|Carling Avenue|Rideau Street|Somerset Street|Gladstone Avenue|Wellington Street|Richmond Road|Merivale Road|Baseline Road|Hunt Club Road|Walkley Road|Montreal Road|Kent Street|Lyon Street|Metcalfe Street|Preston Street|Scott Street|Woodroffe Avenue|Greenbank Road|Fallowfield Road|Strandherd Drive|Prince of Wales Drive|King Edward Avenue|Sussex Drive|Queen Street|Slater Street|Catherine Street|Bronson Avenue|Main Street|Terry Fox Drive|March Road|Eagleson Road|Tenth Line Road|Trim Road|Blair Road|Ogilvie Road|Conroy Road|Heron Road|Smyth Road|Alta Vista Drive|Vanier Parkway|St. Patrick Street|Dalhousie Street|Murray Street|York Street|Colonel By Drive'.split('|').map(x=>[x.replace(/ (Road|Avenue|Drive|Street|Parkway)$/,''),x]));
+const read=e=>{
+ let t=e.text.replace(/\s*\([^)]*\)/g,'').replace(/\/CR \d+/,'').replace(/\s*\/\s*(?:[A-Z][^\s/.,]*|St\. ?\w+)(?: [A-Z][^\s/.,]*)?/g,'').trim();
+ const kind=e.type==='INCIDENT'?'crash':/^Highway \d+/.test(t)?'night':/\bclosed\b/.test(t)&&!/(lane|ramp)[^.]*\bclosed\b/i.test(t)?'closed':'lanes';
+ const street=(ROAD.exec(t)||[t])[0].replace(/:$/,'').replace(/^(\d{3})$/,'Highway $1').replace(/^[^\s]+$/,x=>FULL[x]||x),dir=(/\b(north|south|east|west)bound\b/i.exec(t.split(/ between | at /)[0])||[''])[0].toLowerCase();
+ let where=kind==='night'?(/bound, (.+?):/.exec(t)||['',''])[1].replace(/\s*\([^)]*\)/g,'').replace(/ to /,' to '):(/\b(between .+? and .+?|at .+?)(?=\.|,| due to| left-turn| in both|$)/.exec(t)||['',''])[1];
+ where=where.replace(/ \/ /g,' and ').replace(/\s+/g,' ');
+ if(where==='at the intersection')where='at the corner';
+ return {kind,label:kind==='crash'&&!/collision/i.test(t)?'Incident':KINDS[kind][0],street,dir,where,offpeak:/off-peak/i.test(t),ramp:/\bramp\b/.test(t)&&kind!=='night',one:/one lane\b/i.test(t),avoid:/avoid area/i.test(t),night:/night/i.test(t)}};
+// a closure that ends at midnight ends the day before
+const last=(t,now)=>day(t.slice(11,16)==='00:00'?new Date(Date.parse(t.slice(0,10)+'T12:00:00Z')-864e5).toISOString().slice(0,10)+'T12:00':t,now);
+// the same thing, as somebody would say it on the radio
+const join=a=>a.filter(Boolean).join(' ');
+const sayEvent=(e,now)=>{const r=read(e),on=join([r.street,r.dir&&', '+r.dir]).replace(' ,',','),till=e.end?` until ${last(e.end,now)}`:'';
+ if(r.kind==='crash')return `${r.label==='Crash'?'There is a crash':'There is an incident'} on ${join([r.street,r.dir&&r.dir+',',r.where])}. ${/lane/i.test(e.text)?'You have fewer lanes to get by.':'Expect delays.'}`;
+ if(r.kind==='closed')return `${join([r.street,'is closed',r.where])}${till}.${r.avoid?' Stay away from the area if you can.':''}`;
+ if(r.kind==='night')return `Night crews are on ${r.street}, from ${r.where}${e.soon?`, starting ${day(e.start,now)}`:''}.`;
+ if(r.ramp)return `The ${r.street.replace('Highway ','')} off-ramp ${r.where} loses its left-turn lane${r.offpeak?' outside rush hour':''}${till}.`;
+ return `${on}${on.includes(',')?',':''} is down to fewer lanes ${r.where}${r.offpeak?', outside rush hour':''}${till}.`};
 // Each line is [section, text, event id]. The clock is rounded to five minutes and the wording is fixed.
 function script({now,events:list,weather:w,live=true}){
  const m=now.slice(0,14)+String(Math.floor(+now.slice(14,16)/5)*5).padStart(2,'0'),h=+now.slice(11,13),o=[];
- const on=list.filter(e=>!e.soon),inc=on.filter(e=>e.type==='INCIDENT'),work=on.filter(e=>e.type!=='INCIDENT');
+ const on=list.filter(e=>!e.soon),inc=on.filter(e=>e.type==='INCIDENT'),work=on.filter(e=>e.type!=='INCIDENT'),shut=work.filter(e=>read(e).kind==='closed'),slow=work.filter(e=>read(e).kind==='lanes');
+ const count=n=>['no','one','two','three','four','five','six','seven','eight','nine','ten'][n]||n;
  o.push(['roads',`${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, Ottawa. This is Ledger Radio.`]);
- o.push(['roads',live?`It's ${clock(m)}`:`This bulletin was written at ${clock(now)}, ${day(now,now)}.`]);
- o.push(['roads',inc.length?(inc.length===1?'The city is reporting one incident right now.':'The city is reporting several incidents right now.'):"The city's traffic map shows no collisions or emergency closures."]);
- inc.slice(0,6).forEach(e=>o.push(['roads',e.text,e.id]));
- if(work.length){o.push(['roads','Now the work zones that matter most.']);work.slice(0,4).forEach(e=>o.push(['roads',e.text+(e.end?` Until ${day(e.end,now)}.`:''),e.id]))}
- if(w){if(Number.isFinite(w.temp))o.push(['sky',`At the airport it's ${w.temp<0?'minus '+-w.temp:w.temp} degrees${w.sky?(/(cloudy|clear|sunny|overcast)$/.test(w.sky)?' and ':' with ')+w.sky:''}.`]);
-  if(w.gust>=40)o.push(['sky',`Wind gusts are near ${Math.round(w.gust/10)*10} kilometres an hour.`]);
+ o.push(['roads',live?`It's ${clock(m)}. Here is what is slowing you down.`:`This is a recording from ${clock(now)} on ${day(now,now)}.`]);
+ if(!inc.length)o.push(['roads',"No crashes on the city's map right now."]);
+ inc.slice(0,6).forEach(e=>o.push(['roads',sayEvent(e,now),e.id]));
+ const uniq=l=>l.filter((e,i)=>l.findIndex(x=>read(x).street===read(e).street)===i);
+ if(shut.length){const u=uniq(shut);o.push(['roads',`${u.length===1?'One road is':count(u.length)[0].toUpperCase()+String(count(u.length)).slice(1)+' roads are'} closed.`]);u.slice(0,4).forEach(e=>o.push(['roads',sayEvent(e,now),e.id]))}
+ if(slow.length){o.push(['roads','And there is road work to get around.']);uniq(slow).slice(0,3).forEach(e=>o.push(['roads',sayEvent(e,now),e.id]))}
+ if(w){if(Number.isFinite(w.temp))o.push(['sky',`Now the weather. At the airport it's ${w.temp<0?'minus '+-w.temp:w.temp} degrees${w.sky?(/(cloudy|clear|sunny|overcast)$/.test(w.sky)?' and ':' with ')+w.sky:''}.`]);
+  if(w.gust>=40)o.push(['sky',`It's windy, with gusts near ${Math.round(w.gust/10)*10} kilometres an hour.`]);
   if(w.warn.length)o.push(['sky',`Environment Canada has this in effect: ${w.warn.join(', ')}.`]);
   const f=w.next[0];if(f)o.push(['sky',`${f[0]}: ${f[1]}`.replace(/ mm\b/g,' millimetres').replace(/km\/h/g,'kilometres an hour')])}
- NEWS.filter(x=>now<x[0]).forEach(x=>o.push(['news',x[1]]));
+ const news=NEWS.filter(x=>now<x[0]);if(news.length){o.push(['news','And in the news.']);news.slice(0,4).forEach(x=>o.push(['news',x[1]]))}
  o.push(['news',"That's the city for now. We'll be right here."]);
  return o;
 }
-return {localNow,clock,day,plain,make,events,readEvents,readSky,script};
+return {localNow,clock,day,plain,make,events,readEvents,readSky,script,read,sayEvent,last,KINDS};
 })();

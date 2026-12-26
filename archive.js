@@ -1,0 +1,81 @@
+// A photograph for the day. Edwin Lester Brittain of Ottawa wrote the date on his pictures; the Canadian Museum of History
+// put them on Wikimedia Commons under CC BY-SA 4.0. They are shown from there, whole and unretouched, with their credit.
+{
+const D=[["1908-01-01", "009.9.1-509", "6/67/Code_Brittain_on_snowshoes%2C_Ottawa_", 1024, 858, "New snowshoes", "It is New Year’s Day, and Code Brittain is seven. He has snowshoes on for the first time, in front of his own house at 233 Gilmour Street."],
+["1918-01-06", "006.2.3-765", "e/e4/Frances_Brittain_disguised_as_a_nurse%2C_Ottawa_", 734, 1024, "Frances plays nurse", "Canada is in the fourth year of a war. At 233 Gilmour Street, Frances Brittain dresses up as a nurse."],
+["1906-01-14", "003.39.3-425", "5/50/Code_and_Edwin_Lester_Brittain_on_the_verandah_of_the_house_on_Cooper_Street%2C_Ottawa_", 842, 1024, "A mild day in January", "Father and son on the verandah at 309 Cooper Street. The weather was worth a photograph, so he took one."],
+["1912-01-17", "010.54.1-95", "1/14/Scotch_Curlers_and_Rideau_Curling_Club_teams%2C_Ottawa_", 1024, 902, "The Scots come to curl", "Visiting curlers from Scotland played the Rideau club, then stayed for lunch at Rideau Hall. The governor general sits in the front row. So does the photographer, who was a skip."],
+["1900-01-19", "015.46.1-165", "a/a8/Canadian_Mounted_Rifles_on_Parliament_Hill%2C_Ottawa_", 1024, 757, "Cowboys on the Hill", "That was his word for them. They are the Canadian Mounted Rifles, on their way to the war in South Africa."],
+["1910-01-30", "010.66.6-590", "3/34/Louise_Brittain_in_front_of_her_house%2C_Ottawa_", 651, 1024, "Louise, behind the school", "Louise Brittain at home on Gilmour Street. Behind her is Elgin Street School."],
+["1916-02-04", "012.8.2-699", "9/9b/Parliament_building_after_the_1916_fire%2C_Ottawa%2C_", 1024, 930, "The morning after", "Parliament burned on the night of February 3. Seven people died. He took this the next day."],
+["1912-02-12", "004.12.1-623", "0/03/Ruins_of_Anglican_Church_of_St._John_the_Evangelist%2C_after_the_fire_of_1912%2C_Ottawa_", 1024, 831, "The church he had gone to since 1884", "Fire took St. John the Evangelist, at Mackenzie and Sussex. For the man behind the camera it was not a news picture. It was his church."],
+["1916-02-18", "012.11.2-705", "f/ff/Entrance_of_Library_of_Parliament%2C_destroyed_by_the_1916_fire%2C_Ottawa_", 1024, 810, "The way into the library", "Two weeks after the fire. The library of Parliament survived. Its entrance did not."],
+["1899-02-25", "015.17.2-62", "a/a4/Group_at_the_Ottawa_ferry_landing_with_Parliament_Hill_in_the_distance_", 1024, 789, "Three friends at the ferry landing", "Miss Drury, Miss Code and Sarah Louise Code on the Hull side, with Parliament Hill behind them. Sarah Louise later became Mrs. Brittain."],
+["1918-03-01", "006.3.1-769", "3/3c/Children_tobogganing_in_Rockliffe_Park%2C_Ottawa_", 1024, 856, "The hill at Rockcliffe", "Louise, Frances and Lester Brittain and their friend Ruth Burns, out with the toboggan in Rockcliffe."],
+["1900-03-08", "010.38.1-166a", "e/e0/Parliament_Hill%2C_Ottawa_", 1024, 781, "Flags for Strathcona’s Horse", "The regiment is drawn up in front of Parliament to receive its flags."],
+["1916-03-11", "012.16.2-717", "7/76/Louise_Brittain%27s_first_tumble_in_the_snow%2C_Britannia_", 1024, 893, "Louise’s first tumble", "She was on snowshoes, in front of the old cottage at Britannia. Her father had the camera ready."],
+["1902-03-17", "003.24.4-290", "1/16/View_of_Ottawa_River%2C_Alexandra_Bridge_and_Hull_", 1024, 828, "The bridge, almost new", "The Alexandra Bridge had been open about a year when he photographed it from Parliament Hill. Hull is on the far shore."],
+["1899-03-25", "015.20.1-73", "c/c2/Ottawa_Normal_School%2C_Ottawa_", 1024, 774, "Where teachers went to school", "The Ottawa Normal School trained them. The building still stands on Elgin Street and is now part of City Hall."],
+["1899-04-13", "015.27.1-89", "5/57/Rideau_River_from_Cummings_Bridge%2C_Ottawa_", 1024, 860, "The Rideau breaks up", "Ice is piled on the shore of the Rideau River and against a pier, just above Cummings Bridge."],
+["1911-04-20", "010.53.1-94", "9/97/Civil_servants_in_front_of_the_Parliament%2C_Ottawa_", 1024, 872, "The civil service, in rows", "Federal employees pose in front of Parliament. The man in front with his hat in his hand is Robert Coats, later the first Dominion Statistician. The photographer is in the picture too, in the third row."],
+["1919-04-27", "006.6.2-787f", "4/43/Soldiers_participating_at_a_commemoration_of_the_Battle_of_Vimy_Ridge%2C_Ottawa_", 1024, 964, "Two years after Vimy", "Soldiers march through Major’s Hill Park on the day of a service for the battle at Vimy Ridge, fought in April 1917."],
+["1918-05-04", "006.1.2-761", "1/18/New_Parliament_building%2C_Ottawa_", 1024, 756, "A new Parliament, nearly done", "Two years after the fire, the walls are up. The Peace Tower was still to come."],
+["1907-05-05", "009.4.2-478", "9/9c/Mrs._Brittain_at_the_cottage_after_snowstorm%2C_Britannia_", 1024, 894, "Yes, snow in May", "Mrs. Brittain on the cottage verandah at 11 in the morning, after a storm of snow and ice."],
+["1899-05-07", "015.34.3-111", "3/35/Flooded_road%2C_Britannia_", 1024, 758, "The road at Britannia", "Flood water crosses the road to the railway station."],
+["1916-05-10", "012.18.1-721", "e/ee/Brittain_family%27s_cottage_after_the_storm_of_1916%2C_Britannia_", 1024, 848, "The storm at the cottage", "The family’s old cottage at Britannia, after the storm of May 10."],
+["1910-05-19", "004.9.4-601", "1/1d/Soldiers_performing_manoeuvres%2C_Ottawa_", 1024, 823, "Soldiers on Parliament Hill", "Troops march onto the Hill and go through their manoeuvres."],
+["1917-06-02", "010.56.1-98", "a/a8/Construction_of_new_Parliament_building%2C_Ottawa_", 1024, 722, "Starting again", "Sixteen months after the fire, a new Parliament begins to rise on the old spot."],
+["1898-06-19", "015.5.1-13", "c/ca/Horses_at_Hodgin%27s_farm%2C_Hazeldean%2C_Ottawa%2C_Ontario_", 1024, 787, "When Hazeldean was a farm", "Horses at Hodgin’s farm, photographed on the way back from Stittsville."],
+["1911-06-22", "010.52.2-607", "8/8f/Parliament_Hill_decorated_for_George_V%27s_coronation%2C_Ottawa_", 1024, 844, "A crown on the Hill", "Parliament Hill is dressed up for the coronation of George V, which happened in London that day."],
+["1901-06-27", "003.10.1-228", "5/57/Samuel_L._Brittain_and_his_grandson%2C_Code%2C_asleep_in_hammock%2C_Britannia_", 1024, 901, "Two Brittains, asleep", "Samuel Brittain and his grandson Code, eleven months old, asleep in a hammock at Britannia. Samuel had come back from a trip to Chats Falls the day before."],
+["1898-07-01", "015.8.4-27", "5/5b/Group_on_yacht%2C_Rocky_Point%2C_Ottawa_", 1024, 797, "Dominion Day, by boat", "It was not called Canada Day yet. A party climbs aboard a yacht, bound for Britannia."],
+["1901-07-12", "003.11.4-235", "d/dd/Code_Brittain%27s_first_birthday_party%2C_Britannia_", 1024, 953, "Code turns one", "A first birthday party in the garden at Britannia. We know the day because his father wrote it down."],
+["1901-07-20", "003.14.1-245", "0/0d/War_Canoe_Race%2C_Britannia_", 1024, 815, "War canoes at Britannia", "Three crews are off the line, and Britannia is in front."],
+["1906-07-21", "003.42.1-446", "4/4e/Canoe_race%2C_from_Britannia_Boat_Club_towards_the_old_club_house%2C_Britannia_", 1024, 587, "Straight for the old clubhouse", "A singles canoe race leaves the new Britannia clubhouse and heads for the old one."],
+["1901-07-27", "003.14.5-249", "e/e6/Ottawa_Canoe_Club_Regatta%2C_Rockcliffe_", 1024, 838, "Regatta day at Rockcliffe", "The Ottawa Canoe Club’s regatta, looking up the river from the clubhouse."],
+["1909-07-31", "004.4.3-559", "0/0e/War_canoe_race%2C_Britannia_", 1024, 864, "From the pier", "A war canoe race at the Britannia regatta."],
+["1906-08-06", "003.43.3-534d", "e/e5/View_of_Britannia_and_stranded_yacht_Pioneer_after_the_tornado_", 1024, 464, "The day after the storm", "The view from the top of the new boathouse. The yacht Pioneer lies on the shore, where the wind put it for the last time."],
+["1902-08-16", "003.26.4-299", "3/3f/Regatta%2C_Britannia_", 1024, 782, "Everyone turns at once", "Yachts turn toward the far shore in a sailing race at Britannia that was free for all to enter."],
+["1905-08-18", "010.47.3-379", "d/d9/Sarah_Louise_Brittain_preparing_a_meal_by_the_fire_", 621, 1024, "Dinner over the fire", "Louise Brittain makes dinner over an open fire."],
+["1906-08-20", "003.43.4-458", "d/d5/Stranded_yacht_Pioneer_after_the_tornado%2C_Britannia_", 1024, 760, "The end of the Pioneer", "Two weeks after the storm, the yacht is broken up. The boy beside it is Code, who is six."],
+["1916-09-02", "012.28.2-738", "0/0a/Foundations_for_new_Parliament_building%2C_Ottawa_", 1024, 917, "Foundations", "Seven months after the fire. The library, which survived, is at the side."],
+["1901-09-20", "010.20.1-51", "6/68/Canadian_Pacific_Railway_Office%2C_Ottawa_", 1024, 884, "Sparks and Elgin, dressed up", "The Canadian Pacific Railway office is decorated for a royal visit. The guests that day were the Duke and Duchess of Cornwall, the future King George V and Queen Mary."],
+["1903-09-27", "003.33.2-338", "f/f7/Collision_between_Canadian_Pacific_Railway_train_and_freight_train%2C_near_Hurdman%27s_Bridge_", 1024, 649, "Two trains near Hurdman’s Bridge", "A passenger train ran into a freight train at one in the morning. This is the view as he walked up to the wreck."],
+["1917-10-09", "010.57.1-101", "4/48/Parliament_under_construction%2C_Ottawa_", 1024, 710, "The walls go up", "Twenty months after the fire, the new Parliament has a shape."],
+["1909-10-15", "004.6.3-583", "c/c8/Code_and_Ellen_Lousie_Brittain_at_the_corner_of_Gilmour_and_Elgin_streets%2C_Ottawa_", 1024, 872, "The corner of Gilmour and Elgin", "Code and Louise, across from the school."],
+["1897-10-31", "010.13.1-35", "b/ba/Iris_Lodge%2C_Britannia_", 1024, 873, "Halloween at Iris Lodge", "On the balcony of Iris Lodge are Professor E. Stone Wiggins and Mrs. Wiggins. The photographer is in front, with his bicycle."],
+["1917-11-01", "010.57.2-102", "0/0b/Parliament_building_under_construction._Ottawa_", 1024, 712, "One more floor", "Twenty-one months after the fire, and the walls keep rising."],
+["1900-11-03", "003.7.3-215", "f/f5/Soldier_walking_on_Wellington_Street%2C_Ottawa%2C_Ontario_", 1024, 837, "Back from the war", "One of the soldiers from the South African war, on Wellington Street after the governor general’s reception on the Hill."],
+["1907-11-04", "009.8.1-505", "b/bf/Code_Brittain_at_Elgin_Street_School%2C_Ottawa_", 727, 1024, "Code starts school", "He is seven. This is Elgin Street School, across the corner from his house, and he began there that day."],
+["1918-11-11", "006.8.3-790", "0/0e/Veterans_marching_in_a_street_on_day_of_armistice%2C_Ottawa_", 1024, 891, "The day it ended", "Returned soldiers march past the corner of Elgin and Somerset. The war had stopped that morning."],
+["1903-11-27", "003.34.1-343", "2/2f/Code_Brittain_and_Tiny_Turner_on_sled%2C_Ottawa_", 1024, 876, "Two on a sled", "Code, who is three, and Tiny Turner, in front of the house at 133 McLeod Street."],
+["1907-11-29", "009.7.3-502", "3/34/Boys_playing_outside_at_Elgin_Street_School%2C_Ottawa_", 1024, 899, "Recess", "The schoolyard at Elgin Street, across from Code’s front door."],
+["1915-12-19", "012.2.1-695", "e/e3/Lester_Brittain_standing_on_Col._Thompson%27s_walk%2C_Ottawa_", 755, 1024, "Lester on the colonel’s walk", "The walk ran beside the home of a neighbour, Colonel Thompson. Lester stands on it like it is his."],
+["1907-12-22", "009.8.3-507", "a/ad/Code%2C_Ellen_Louise_and_their_mother_at_their_home_in_Ottawa_", 1024, 858, "Three days before Christmas", "Code, Ellen Louise and their mother on the verandah at 233 Gilmour Street."],
+["1905-12-23", "003.39.2-420", "c/c6/Code_Brittain_pulling_a_suitcase_on_a_sled%2C_Ottawa_", 1024, 855, "His first quarter", "Code, five years old, sets out with a sled and a suitcase to be Santa Claus. He had spent his first quarter on toys for poor children."],
+["1898-12-25", "015.14.4-52", "9/9c/Code_siblings_throwing_snowballs_", 1024, 818, "Snowballs on the way home from church", "It is Christmas Day. A family of grown brothers and sisters walks from church to the rectory, and somebody throws first."],
+["1898-12-26", "015.16.2-58", "3/3d/Reverend_Walter_Henry_Stiles_with_his_horse_Trilby%2C_Kanata_", 1024, 838, "Monday morning, with Trilby", "The Reverend Walter Stiles is outside his rectory, in what is now Kanata. Trilby is the horse."]];
+const B=globalThis.Bulletin,M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const link=(h,x)=>{const a=el('a','',x);a.href=h;return a};
+const L=D.map(([date,id,f,w,h,head,text])=>{const n=`${f}%28PR2004-${id}%29.jpg`,file=n.split('/').pop();return{date,md:date.slice(5),y:date.slice(0,4),day:M[+date.slice(5,7)-1]+' '+ +date.slice(8),w,h,head,text,id,
+ src:'https://upload.wikimedia.org/wikipedia/commons/'+n,page:'https://commons.wikimedia.org/wiki/File:'+file,title:decodeURIComponent(f.split('/').pop()).replace(/_/g,' ').trim().replace(/,$/,'')}}).sort((a,b)=>a.md.localeCompare(b.md)||a.y-b.y);
+const by=id=>L.find(p=>p.id===id);
+function photo(p,eager){const f=el('div','ph'),i=el('img');i.width=p.w;i.height=p.h;i.alt='Archive photograph: '+p.title+'.';i.loading=eager?'eager':'lazy';i.decoding='async';i.referrerPolicy='no-referrer';f.style.aspectRatio=p.w+'/'+p.h;
+ i.onerror=()=>{f.classList.add('gone');const d=el('p');d.append('The photograph could not be loaded here. ',link(p.page,'See it at Wikimedia Commons'),'.');f.replaceChildren(d)};i.src=p.src;f.append(i);return f}
+function credit(p){const c=el('p','cr');c.append('Photograph: Edwin Lester Brittain, Canadian Museum of History, ',link(p.page,'PR2004-'+p.id),'. ',link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0'),'.');return c}
+const md=B.localNow().slice(5,10);let at=L.findIndex(p=>p.md===md);const exact=at>=0;
+if(!exact){at=L.findLastIndex(p=>p.md<md);if(at<0)at=L.length-1}
+const home=at,big=document.getElementById('day');
+function show(i,move){at=(i+L.length)%L.length;const p=L[at];
+ const t=el('div','dt');t.append(el('p','wh',at===home?(exact?'On this day':'The closest page to today'):p.md<md?'Earlier in the calendar':'Later in the calendar'),el('p','dd',p.day),el('p','yy',p.y),el('h2','',p.head),el('p','tx',p.text));
+ const n=el('div','nv');for(const [k,x] of [[-1,'Earlier day'],[1,'Later day']]){const b=el('button','',x);b.type='button';b.onclick=()=>show(at+k,1);n.append(b)}
+ if(at!==home){const b=el('button','','Back to today');b.type='button';b.onclick=()=>show(home,1);n.append(b)}
+ t.append(n);const f=el('figure');f.append(photo(p,true),credit(p));big.replaceChildren(f,t);big.dataset.o=p.w>p.h?'l':'p';if(move)big.classList.add('turn'),setTimeout(()=>big.classList.remove('turn'),30);
+ strip()}
+function strip(){const s=document.getElementById('days');if(!s)return;s.replaceChildren(...[1,2,3,4,5].map(k=>{const p=L[(at+k)%L.length],b=el('button');b.type='button';b.onclick=()=>{show(at+k,1);big.scrollIntoView({block:'start'})};b.append(photo(p),el('b','',p.day+', '+p.y),el('span','',p.head));return b}))}
+let done=false;const go=()=>{if(done)return;done=true;if(big)show(home);
+ document.querySelectorAll('[data-ph]').forEach(e=>{const p=by(e.dataset.ph);if(!p)return;const f=el('figure');const c=el('figcaption');c.append(el('b','',e.dataset.t||p.day+', '+p.y),el('span','',p.text));f.append(photo(p),c,credit(p));e.replaceChildren(f)})};
+const v=document.getElementById('v-history');if(v){if(!v.hidden)go();new MutationObserver(()=>v.hidden||go()).observe(v,{attributes:true,attributeFilter:['hidden']})}
+const f=document.getElementById('today-ph');if(f){const p=L[home],a=el('div','dt');a.append(el('p','wh',exact?'On this day in '+p.y:p.day+', '+p.y),el('h2','',p.head),el('p','tx',p.text),credit(p));const g=el('figure');g.append(photo(p));f.replaceChildren(g,a)}
+}

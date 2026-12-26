@@ -1,8 +1,11 @@
 name: Ledger Radio
-# Every 10 minutes from 5 a.m. to midnight in Ottawa (UTC times). Does nothing until ELEVENLABS_API_KEY is set.
+# Every 10 minutes from 5 a.m. to midnight in Ottawa (UTC times). The voice is a free, open model that runs right here: no key, no credits.
 on:
   schedule:
     - cron: '4-59/10 0-4,10-23 * * *'
+  push:
+    branches: [main]
+    paths: [radio/build.mjs, radio/voice.py, .github/workflows/radio.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,13 +13,23 @@ concurrency: {group: radio, cancel-in-progress: false}
 jobs:
   air:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}'}
+    timeout-minutes: 9
+    env:
+      RADIO_ENGINE: ${{ vars.RADIO_ENGINE }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      KOKORO_MODEL: /home/runner/kokoro/kokoro-v1.0.onnx
+      KOKORO_VOICES: /home/runner/kokoro/voices-v1.0.bin
     steps:
       - uses: actions/checkout@v4
-        if: env.ELEVENLABS_API_KEY != ''
-      - name: Voice the bulletin and publish it to the radio branch
-        if: env.ELEVENLABS_API_KEY != ''
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        id: voice
+        with: {path: /home/runner/kokoro, key: kokoro-1.0}
+      - if: steps.voice.outputs.cache-hit != 'true'
+        run: mkdir -p /home/runner/kokoro && cd /home/runner/kokoro && for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSfLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+      - run: pip install -q kokoro-onnx numpy && (which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg))
+      - name: Voice the bulletin and put it on the radio branch
         run: |
           git fetch --depth 1 origin radio && git worktree add radio-out FETCH_HEAD || mkdir -p radio-out
           node radio/build.mjs

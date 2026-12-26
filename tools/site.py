@@ -173,13 +173,15 @@ html=f'''<!DOCTYPE html>
 {SHOPS}
 {PAGES}
 <div class="player" role="region" aria-label="Ledger Radio" hidden><b>Ledger Radio</b><p></p>{LISTEN}</div>
-<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The covers are illustrations made for this paper, in 3D software or with AI. None is a photograph.</p></div></footer>
+<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The pictures are illustrations made for this paper, in 3D software or with AI. The only photographs are the old ones from the archives, on the History page and under “On this day”, and each carries its credit.</p></div></footer>
 
 <script src="bulletin.js"></script>
 <script src="snapshot.js"></script>
+<script src="radio/saved.js"></script>
 <script src="cases.js"></script>
 <script src="zones.js"></script>
 <script src="almanac.js"></script>
+<script src="archive.js"></script>
 <script src="tenders.js"></script>
 <script src="week.js"></script>
 <script type="module" src="hot.js"></script>
@@ -225,7 +227,7 @@ def covers(h):
     SRC='<section class="wire"><div class="wrap"><div class="lead" id="brief"><figure><img src="tiles/weather.jpg" alt="A red umbrella left open on the ground, seen from above." width="760" height="760"></figure><h2>First the rain, then the ice</h2><p>On Christmas Eve, Environment Canada called for the rain to stop and the temperature to fall to minus 2 overnight. Three days earlier the city had told residents to expect more freezing rain and more freeze-and-thaw swings this winter. Its advice, in our words:</p><ul><li><b>Find your catch basin.</b> If it is safe, clear the snow and ice off the storm drain on your street so the next thaw has somewhere to go.</li><li><b>Test the sump pump.</b> Qualified owners can get city money toward a pump or a backwater valve through the Residential Protective Plumbing program.</li><li><b>Mind the pipes.</b> Keep rooms with water pipes above 8°C. If you suspect a frozen service pipe, call 3-1-1.</li><li><b>Knock next door.</b> Check on a neighbour who has trouble getting around on ice.</li></ul><p class="hint">Written by the Ledger from <a href="https://ottawa.ca/en/city-hall/city-news/newsroom/expect-unexpected-eight-ways-prepare-extreme-winter-weather">the city’s December 21 notice</a> and the federal forecast as read at 7:12 p.m., December 24. Sample; no editor has reviewed it.</p></div><div class="feed"><h3>Straight from the source</h3><p class="wnote">Official notices as they land, sorted onto a desk and given that desk’s picture by rule. The titles are the source’s own words; nobody here has rewritten them. <span id="wire-note"></span></p><h4 class="wsub" id="wire-now-head">Right now</h4><div class="wgrid now" id="wire-now"></div><h4 class="wsub">From city hall and the National Capital Commission</h4><div class="wgrid" id="wire-city"></div></div></div></section>\n'
     import sections as S, front as F
     import page1 as P1_
-    for a,b in (('@@PAGE1@@',P1_.page(M,F.NOW)),('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',N.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',S.history(bar)),('@@GUIDE@@',N.guide(bar)+S.tenders(bar)+S.big(bar)+''.join(f(bar) for f in (M.golf,M.crates,M.budget))+N.pages(bar)+N.business(bar,'','')+Q.pages(bar,srcs))):
+    for a,b in (('@@PAGE1@@',P1_.page(M,F.NOW)),('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',N.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',N.history(bar)),('@@GUIDE@@',N.guide(bar)+S.tenders(bar)+S.big(bar)+''.join(f(bar) for f in (M.golf,M.crates,M.budget))+N.pages(bar)+N.business(bar,'','')+Q.pages(bar,srcs))):
         assert h.count(a)==1,a; h=h.replace(a,b)
     js="""<script>
 {
@@ -239,6 +241,8 @@ vids.forEach(v=>io.observe(v));addEventListener('hashchange',()=>setTimeout(()=>
 </body>"""
     return h.replace('</body>',js,1)
 html=covers(html)
+_i=html.index('<section class="index">'); html=html[:_i]+'<section class="tdy-w"><div class="tdy" id="today-ph"></div></section>\n'+html[_i:]
+import archive; archive.build('archive-paths.txt','archive-captions.txt','/home/claude/the-capital-ledger/archive.js')
 # every cover says what it is, on the picture itself
 ILL='<span class="ill">Illustration</span>'; AI_P='<span class="ill">AI image</span>'; AI_D='<span class="ill">AI illustration</span>'
 html,nv=_re.subn(r'(<video class="cover".*?</video>)',lambda m:m.group(1)+ILL,html,flags=_re.S)

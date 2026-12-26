@@ -23,7 +23,7 @@ const script=()=>B.script({now:state.now,events:state.events,weather:state.weath
 /* ---- Ledger Radio ----
    radio/build.mjs voices the bulletin and publishes a playlist with a start time and the length of every line.
    Everyone joins at the same point, as with any radio station. With no fresh playlist we play the last recording. */
-const STATION='https://raw.githubusercontent.com/jjackguler/The-Capital-Ledger/radio/', RECORDED='radio/recorded.mp3';
+const STATION='https://raw.githubusercontent.com/jjackguler/The-Capital-Ledger/radio/';
 let on=false,turn=0,lines=[],shown=[],cast=null,au=new Audio();
 const blobs=new Map(),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clip=async f=>{if(!blobs.has(f))blobs.set(f,fetch(STATION+f).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))));try{return await blobs.get(f)}catch(e){blobs.delete(f);throw e}};
@@ -43,25 +43,19 @@ async function station(id){
   if(i>=p.lines.length){i=0;const q=await tune();if(q){p=q;lines=p.lines.map(l=>[l.part,l.text,l.event]);if(on&&id===turn)paintScript()}}
  }
 }
-// No radio signal: the listener's own phone or computer reads the bulletin, line by line. Free, and always current.
-const TTS=globalThis.speechSynthesis;
-const voice=()=>{const v=TTS.getVoices().filter(x=>/^en/i.test(x.lang)),q=[/natural|neural|enhanced|premium/i,/google|siri|samantha/i];for(const l of ['en-CA','en-US','en-GB'])for(const r of [...q,/./]){const f=v.find(x=>x.lang.replace('_','-')===l&&r.test(x.name));if(f)return f}return v[0]};
-const say=t=>new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(t.replace(/\b(417|416|174)\b/g,m=>m[0]+' '+(m.slice(1)==='74'?'seventy-four':m.slice(1)==='17'?'seventeen':'sixteen')));const v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-CA';u.rate=1.02;const dead=setTimeout(()=>{TTS.cancel();no(Error('silent'))},4000);u.onstart=()=>clearTimeout(dead);u.onend=()=>{clearTimeout(dead);ok()};u.onerror=e=>{clearTimeout(dead);no(e)};TTS.speak(u)});
-async function device(id){
- if(!TTS)return false;TTS.cancel();if(!TTS.getVoices().length)await Promise.race([new Promise(r=>TTS.addEventListener('voiceschanged',r,{once:true})),wait(700)]);
- lines=script();paintScript();note('Read by your own device’s voice, from the bulletin below.');let i=0,any=false;
- while(on&&id===turn){mark(i);try{await say(lines[i][1]);any=true}catch{if(!on||id!==turn)return true;if(!any){note('');mark(-1);return false}}await wait(260);if(!on||id!==turn)return true;if(++i>=lines.length){i=0;lines=script();paintScript();await wait(1200)}}
+// No radio signal: play the recording that ships with the paper, line by line, so the map can follow it.
+async function saved(id){const L=globalThis.SAVED_RADIO;if(!L)return false;lines=L.map(l=>[l.part,l.text,l.event]);paintScript();note('You are hearing a recording from December 26, 12:01 p.m. The live station is out of reach.');
+ for(let i=0;i<L.length;i++){mark(i);if(L[i+1])new Audio(L[i+1].file).preload='auto';try{await play(L[i].file,0)}catch{if(!on||id!==turn)return true;if(!i){note('');mark(-1);return false}}if(!on||id!==turn)return true;await wait(300)}
  return true}
 async function start(){
  on=true;const id=++turn;note('');ui();$('.player p').textContent='Tuning in';
  au.muted=true;au.play().catch(()=>{});au.muted=false;            // lets phones play sound after the wait below
  if(await tune()){if(on&&id===turn)return station(id);return}
  if(!on||id!==turn)return;
- if(await device(id))return; if(!on||id!==turn)return;
- $('.player p').textContent='A recorded bulletin from December 24, 2:20 a.m.';
- try{await play(RECORDED,0);if(id===turn)stop()}catch{if(id===turn){stop();note('Ledger Radio is not on air yet. The bulletin is written out on the traffic page.')}}
+ if(await saved(id)){if(id===turn)stop();return}
+ if(id===turn){stop();note('The sound will not play here. The bulletin is written out below.')}
 }
-function stop(){on=false;turn++;note('');au.pause();globalThis.speechSynthesis?.cancel();ui();mark(-1);paint()}
+function stop(){on=false;turn++;note('');au.pause();ui();mark(-1);paint()}
 document.addEventListener('click',e=>{const b=e.target.closest('.listen');if(b){e.preventDefault();on?stop():start()}});
 
 /* ---- drawing ---- */
@@ -87,10 +81,25 @@ function paint(){
  document.querySelectorAll('.roads-now').forEach(n=>n.textContent=inc.length?`${inc.length} incident${inc.length>1?'s':''} on the roads`:'No incidents on the roads');
  document.querySelectorAll('.work-now').forEach(n=>n.textContent=(k=>`${k} work zone${k===1?'':'s and events'}`)(act.length-inc.length));
  if(w)document.querySelectorAll('.sky-now').forEach(n=>n.textContent=`${String(w.temp).replace('-','−')}° ${w.sky}`);else document.querySelectorAll('.sky-now').forEach(n=>n.textContent='Weather unavailable');
- const u=$('#events');if(u)u.replaceChildren(...state.events.map(e=>{const l=el('li',e.type==='INCIDENT'?'inc':'');l.dataset.e=e.id;l.append(el('p','',e.text));const d=e.soon?`Starts ${day(e.start)}`:e.end?`Until ${day(e.end)}`:'No end date given';l.append(el('small','',e.type==='INCIDENT'?'Incident. '+d:d));return l}));
+ board();
  if(!on){lines=script();paintScript()} paintMap();
  dispatchEvent(new CustomEvent('ledger:live',{detail:{live:state.live,now:state.now,events:state.events,weather:state.weather}}));
 }
+// the list under the map: four kinds of trouble, one row to a street
+const GL={crash:'<circle cx="12" cy="12" r="10" fill="none" stroke="#C81E0B" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="#C81E0B"/>',closed:'<path d="M5 9v12M19 9v12" stroke="#130B08" stroke-width="2.4"/><rect x="1" y="5" width="22" height="7" fill="#fff" stroke="#130B08"/><path d="M4 12l4-7h4l-4 7zM12 12l4-7h4l-4 7z" fill="#D8230F"/>',lanes:'<path d="M12 2l6 17H6z" fill="#EC5B14"/><path d="M9.7 9h4.6l1.3 4H8.4z" fill="#fff"/><rect x="2" y="19" width="20" height="3" fill="#EC5B14"/>',night:'<path d="M15 2a10 10 0 1 0 7 15A9 9 0 0 1 15 2z" fill="#0B2A3B"/>'};
+const ORDER=['crash','closed','lanes','night'];
+const TXT={crash:['Crashes','Something has just happened here.'],closed:['Roads closed','You can’t get through. Take another way.'],lanes:['Fewer lanes','Road work. You can pass, slowly.'],night:['Night work on Highway 417','Crews close one lane at a time, mostly overnight.']};
+let only='';
+function board(){
+ const by=Object.fromEntries(ORDER.map(k=>[k,[]]));state.events.forEach(e=>by[B.read(e).kind].push(e));
+ const num=n=>new Set(by[n].map(e=>{const r=B.read(e);return n==='night'?r.where+r.dir:r.street})).size;
+ const k=$('#kinds');if(k)k.replaceChildren(...ORDER.filter(n=>by[n].length).map(n=>{const b=el('button');b.type='button';b.dataset.k=n;b.setAttribute('aria-pressed',only===n);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${GL[n]}</svg>`;b.append(el('b','',num(n)),el('span','',num(n)===1?B.KINDS[n][0].toLowerCase():B.KINDS[n][1].toLowerCase()));return b}));
+ const u=$('#events');if(!u)return;
+ u.replaceChildren(...ORDER.map(n=>{const s=el('section','k-'+n),h=el('header'),i=el('img');i.src=`images/d-${n==='night'?'night2':n}.webp`;i.alt='';const d=el('div');d.append(el('h3','',TXT[n][0]),el('p','',by[n].length?TXT[n][1]:'None right now.'));h.append(i,d);const l=el('ul'),st=new Map();
+  by[n].forEach(e=>{const r=B.read(e);if(!st.has(r.street))st.set(r.street,[]);const a=st.get(r.street);if(!a.some(x=>x[1].where===r.where&&x[1].dir===r.dir))a.push([e,r])});
+  for(const [name,a] of st){const li=el('li');if(n!=='night')li.append(el('b','',name));a.forEach(([e,r])=>{const b=el('button');b.type='button';b.dataset.e=e.id;b.append(el('span','',(r.where||'In all directions').replace(/^./,c=>c.toUpperCase())+(r.dir?', '+r.dir:'')+(r.offpeak?', outside rush hour':'')),el('small','',e.soon?'Starts '+B.day(e.start,state.now):e.end?'Until '+B.last(e.end,state.now):n==='crash'?'Reported by the city':'No end date given'));li.append(b)});l.append(li)}
+  s.append(h,l);return s}))}
+document.addEventListener('click',e=>{const b=e.target.closest('#kinds button');if(!b)return;only=only===b.dataset.k?'':b.dataset.k;document.querySelectorAll('#kinds button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===only));dispatchEvent(new CustomEvent('ledger:filter',{detail:only}))});
 const CAMS=[[118,'417 at Kanata Avenue'],[158,'417 near Pinecrest'],[161,'417 near Carling'],[162,'417, Holland to Parkdale'],[164,'417 near Lees'],[167,'417 at the 174 split'],[85,'174 at Trim'],[64,'Rideau at Sussex']];
 function cams(){const b=$('#cams');if(!b||!state.live)return;$('#cam-wrap').hidden=false;if(!b.children.length)CAMS.forEach(([id,n])=>{const f=el('figure'),i=el('img');i.alt='Traffic camera: '+n;i.width=640;i.height=480;i.dataset.id=id;f.append(i,el('figcaption','',n));b.append(f)});
  if(document.hidden||$('#v-traffic').hidden)return;b.querySelectorAll('img').forEach(i=>{const n=new Image();n.onload=()=>i.src=n.src;n.src=`https://traffic.ottawa.ca/camera?id=${i.dataset.id}&t=${Date.now()}`})}

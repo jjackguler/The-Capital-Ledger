@@ -40,11 +40,11 @@ To see it, open `index.html` in a browser. There is nothing to install.
 
 ## Ledger Radio
 
-Every 10 minutes from 5 a.m. to midnight, `.github/workflows/radio.yml` runs `radio/build.mjs`. It reads the live data, writes the bulletin, voices new lines with ElevenLabs and puts the result on the `radio` branch. The website plays it, and every listener hears the same line at the same moment.
+Every 10 minutes from 5 a.m. to midnight, `.github/workflows/radio.yml` runs `radio/build.mjs`. It reads the live data, writes the bulletin, voices new lines and puts the result on the `radio` branch.
 
-To go on air, add the ElevenLabs key as a repository secret named `ELEVENLABS_API_KEY` (Settings, Secrets and variables, Actions). Until then the schedule does nothing and spends nothing. Never put the key in a file.
+The voice is Kokoro, a free open model (Apache 2.0) that runs on the GitHub machine itself through `radio/voice.py`. It needs no key and spends no credits. If the live station cannot be reached, the page plays the recording in `radio/saved/`, line by line, and says when it was made. The page never uses the voice built into the listener’s phone.
 
-A line is voiced once and reused. New text is limited to 5,000 characters a day; change `RADIO_DAILY_CHARS` to move the limit. Reports can be 10 to 20 minutes old, because GitHub does not promise exact times.
+A line is voiced once and reused. Reports can be 10 to 20 minutes old, because GitHub does not promise exact times. To use ElevenLabs instead, set the repository variable `RADIO_ENGINE` to `elevenlabs` and add the secret `ELEVENLABS_API_KEY`; `RADIO_DAILY_CHARS` then limits the spending. Never put a key in a file.
 
 The headlines the radio reads are in `NEWS` in `bulletin.js`. Each has an end date and drops out on its own.
 
@@ -91,3 +91,11 @@ Twelve sections: City, Near you, What's on, Sports, Traffic, Health, Schools, Bu
 - Map data is from OpenStreetMap contributors under the Open Database Licence. The credit on the map has to stay.
 - **Listen** tries Ledger Radio first. With no radio signal, the reader's own device reads the live bulletin aloud, at no cost, and the map flies to each place as it is named.
 - Scores, standings, House of Commons seats and votes, the policy rate and the exchange rate were read by hand on December 26. They do not update by themselves yet.
+
+## The inside pages, block by block
+
+Every section page is built from `tb()` blocks in `tools/inner.py`: the topic and one plain sentence about it on the left, then a headline, the story and one picture. The most important block comes first. "On this page" lists them.
+
+## On this day
+
+`archive.js` opens a dated photograph for today, or the closest date before it. The 54 photographs are by Edwin Lester Brittain of Ottawa (Canadian Museum of History, CC BY-SA 4.0). They are loaded from Wikimedia Commons, whole and unretouched, with the credit, record number and licence under each. To add one, add a line to `tools/archive-captions.txt` and `tools/archive-paths.txt`. Captions are in our own words, from the photographer's notes.
