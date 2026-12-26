@@ -1,0 +1,29 @@
+name: Photographs
+# Copies the freely licensed photographs named in photos/list.tsv from Wikimedia Commons into the paper. Runs only when that list changes.
+on:
+  push:
+    branches: [main]
+    paths: [photos/list.tsv]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: which convert || (sudo apt-get update -q && sudo apt-get install -yq imagemagick)
+      - name: Copy what is missing, one at a time
+        run: |
+          while IFS=$'\t' read -r file url; do
+            [ -z "$file" ] || [ -s "$file" ] && continue
+            mkdir -p "$(dirname "$file")"
+            if curl -sSfL --retry 4 --retry-delay 8 -A "CapitalLedger/1.0 (https://github.com/${{ github.repository }})" -o /tmp/p "$url"; then
+              case "$file" in archive/*) convert /tmp/p -auto-orient -strip -quality 86 "$file";; *) convert /tmp/p -auto-orient -strip -resize '1800x1800>' -quality 82 "$file";; esac
+            else echo "MISSED $file"; fi
+            sleep 1
+          done < photos/list.tsv
+          ls archive photos | wc -l
+          git add archive photos
+          git -c user.name='Ledger Photographs' -c user.email='photos@users.noreply.github.com' commit -qm "Copy photographs from Wikimedia Commons" && git pull -q --rebase && git push -q || echo "Nothing new"
