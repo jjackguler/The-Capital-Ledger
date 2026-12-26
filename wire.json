@@ -1,0 +1,405 @@
+{
+ "built": "2026-12-26T20:56:40.094Z",
+ "source": [
+  "https://ottawa.ca/en/news.rss",
+  "https://ncc-ccn.gc.ca/news",
+  "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofhealth&sort=publishedDate&orderBy=desc&pick=12&format=atom&atomtitle=x",
+  "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=publichealthagencyofcanada&sort=publishedDate&orderBy=desc&pick=12&format=atom&atomtitle=x",
+  "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofindustry&sort=publishedDate&orderBy=desc&pick=12&format=atom&atomtitle=x",
+  "https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom"
+ ],
+ "items": [
+  {
+   "title": "Do not go onto the Rideau Canal ice surface",
+   "link": "https://ncc-ccn.gc.ca/news/do-not-go-onto-the-rideau-canal-ice-surface",
+   "date": "2026-12-23",
+   "desk": "weather",
+   "urgent": true,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "Canada advances to next phase of Quantum Champions Program to strengthen sovereign computing capabilities",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-advances-to-next-phase-of-quantum-champions-program-to-strengthen-sovereign-computing-capabilities.html",
+   "date": "2026-12-21",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Expect the unexpected: Eight ways to prepare for extreme winter weather",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/expect-unexpected-eight-ways-prepare-extreme-winter-weather",
+   "date": "2026-12-21",
+   "desk": "weather",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Government of Canada appoints Isabelle T. Jacques as Commissioner of Competition",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-appoints-isabelle-t-jacques-as-commissioner-of-competition.html",
+   "date": "2026-12-21",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Minister Joly announces appointment of new Chief Statistician of Canada and reappointments to Canadian Statistics Advisory Council",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-joly-announces-appointment-of-new-chief-statistician-of-canada-and-reappointments-to-canadian-statistics-advisory-council.html",
+   "date": "2026-12-21",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Canada invests in the future of green steel and strengthens its leadership in critical minerals processing",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-invests-in-the-future-of-green-steel-and-strengthens-its-leadership-in-critical-minerals-processing.html",
+   "date": "2026-12-18",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Government of Canada launches first national strategy to prevent and eliminate tuberculosis",
+   "link": "https://www.canada.ca/en/public-health/news/2026/12/government-of-canada-launches-first-national-strategy-to-prevent-and-eliminate-tuberculosis.html",
+   "date": "2026-12-18",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Ottawa’s generosity shines at 42nd OC Transpo / Loblaw Annual Holiday Food Drive",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/ottawas-generosity-shines-42nd-oc-transpo-loblaw-annual-holiday-food-drive",
+   "date": "2026-12-18",
+   "desk": "community",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Retail trade, October 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261218/dq261218a-eng.htm",
+   "date": "2026-12-18",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Discover local sounds on the 2026 #ottmusic Winter City Sounds Playlist",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/discover-local-sounds-2026-ottmusic-winter-city-sounds-playlist",
+   "date": "2026-12-17",
+   "desk": "arts",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Holiday season schedule changes",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/holiday-season-schedule-changes-0",
+   "date": "2026-12-17",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Canada's population estimates, third quarter 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261216/dq261216a-eng.htm",
+   "date": "2026-12-16",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Government of Canada highlights launch of free AI literacy course for Canadians",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-highlights-launch-of-free-ai-literacy-course-for-canadians.html",
+   "date": "2026-12-16",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Government of Canada highlights more than $142 million to grow Canada’s food processing sector",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-highlights-more-than-142-million-to-grow-canadas-food-processing-sector0.html",
+   "date": "2026-12-16",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Government of Canada highlights more than $142 million to grow Canada’s food processing sector",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-highlights-more-than-142-million-to-grow-canadas-food-processing-sector.html",
+   "date": "2026-12-16",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Modernizing dental services for children in the Yukon",
+   "link": "https://www.canada.ca/en/health-canada/news/2026/12/modernizing-dental-services-for-children-in-the-yukon.html",
+   "date": "2026-12-16",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "OC Transpo winter service improvements begin Sunday, December 20",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/oc-transpo-winter-service-improvements-begin-sunday-december-20",
+   "date": "2026-12-16",
+   "desk": "roads",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Protect yourself from job posting scams",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/protect-yourself-job-posting-scams",
+   "date": "2026-12-16",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Quarterly rent statistics, third quarter 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261216/dq261216c-eng.htm",
+   "date": "2026-12-16",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Don’t let a holiday fire set your festivities ablaze",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/dont-let-holiday-fire-set-your-festivities-ablaze",
+   "date": "2026-12-15",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Government of Canada invests $45 million to advance innovation in the mining sector",
+   "link": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-invests-45-million-to-advance-innovation-in-the-mining-sector.html",
+   "date": "2026-12-15",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Job vacancies, third quarter 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261215/dq261215a-eng.htm",
+   "date": "2026-12-15",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Be it resolved that you join this board or committee",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/be-it-resolved-you-join-board-or-committee",
+   "date": "2026-12-14",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Consumer Price Index, November 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261214/dq261214a-eng.htm",
+   "date": "2026-12-14",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Government of Canada strengthens mental health supports for young Canadians",
+   "link": "https://www.canada.ca/en/public-health/news/2026/12/government-of-canada-strengthens-mental-health-supports-for-young-canadians.html",
+   "date": "2026-12-14",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Government of Canada supports positive mental among children and youth",
+   "link": "https://www.canada.ca/en/public-health/news/2026/12/government-of-canada-supports-positive-mental-among-children-and-youth.html",
+   "date": "2026-12-14",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "City of Ottawa lowers flags to half-mast in honour of former Prime Minister Paul Martin",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/city-ottawa-lowers-flags-half-mast-honour-former-prime-minister-paul-martin",
+   "date": "2026-12-13",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "City outlines winter services response for people experiencing homelessness",
+   "link": "https://ottawa.ca/en/city-hall/city-news/newsroom/city-outlines-winter-services-response-people-experiencing-homelessness",
+   "date": "2026-12-11",
+   "desk": "community",
+   "urgent": false,
+   "first": "2026-12-25T01:43:05.857Z"
+  },
+  {
+   "title": "Government of Canada strengthens access to oral health care in Saskatchewan",
+   "link": "https://www.canada.ca/en/health-canada/news/2026/12/government-of-canada-strengthens-access-to-oral-health-care-in-saskatchewan.html",
+   "date": "2026-12-04",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Improving access to treatments for drug-resistant infections in Canada",
+   "link": "https://www.canada.ca/en/public-health/news/2026/12/improving-access-to-treatments-for-drug-resistant-infections-in-canada.html",
+   "date": "2026-12-04",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Labour Force Survey, November 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261204/dq261204a-eng.htm",
+   "date": "2026-12-04",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "New initiatives to prevent and address child maltreatment in Canada",
+   "link": "https://www.canada.ca/en/public-health/news/2026/11/new-initiatives-to-prevent-and-address-child-maltreatment-in-canada.html",
+   "date": "2026-11-25",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Retail trade, September 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261120/dq261120a-eng.htm",
+   "date": "2026-11-20",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Season 13 of the NCC Urbanism Lab launches on November 25",
+   "link": "https://ncc-ccn.gc.ca/news/season-13-of-the-ncc-urbanism-lab-launches-on-november-25-2",
+   "date": "2026-11-20",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "Consumer Price Index, October 2026",
+   "link": "https://www.statcan.gc.ca/daily-quotidien/261116/dq261116a-eng.htm",
+   "date": "2026-11-16",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Minister Michel highlights Government of Canada’s investments from Budget 2026: Masters of our destiny",
+   "link": "https://www.canada.ca/en/health-canada/news/2026/11/minister-michel-highlights-government-of-canadas-investments-from-budget-2026-masters-of-our-destiny0.html",
+   "date": "2026-11-15",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Parliamentary Secretary Chi highlights Government of Canada’s investments from Budget 2026: Masters of our destiny",
+   "link": "https://www.canada.ca/en/health-canada/news/2026/11/parliamentary-secretary-chi-highlights-government-of-canadas-investments-from-budget-2026-masters-of-our-destiny0.html",
+   "date": "2026-11-15",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Floating Sauna & Cold Plunge Experience SAUN°A opens at the NCC River House",
+   "link": "https://ncc-ccn.gc.ca/news/floating-sauna-cold-plunge-experience-saun-a-opens-at-the-ncc-river-house",
+   "date": "2026-11-10",
+   "desk": "water",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "The National Capital Commission welcomes a new food and event operator at the Mackenzie King Estate",
+   "link": "https://ncc-ccn.gc.ca/news/the-national-capital-commission-welcomes-a-new-food-and-event-operator-at-the-mackenzie-king-estate",
+   "date": "2026-11-02",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "Shape the future of an important development project in the heart of Canada’s Capital",
+   "link": "https://ncc-ccn.gc.ca/news/shape-the-future-of-an-important-development-project-in-the-heart-of-canadas-capital",
+   "date": "2026-10-30",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "Backgrounder: Health Canada announces new supports to improve the health of Black Canadians",
+   "link": "https://www.canada.ca/en/health-canada/news/2026/10/backgrounder-health-canada-announces-new-supports-to-improve-the-health-of-black-canadians.html",
+   "date": "2026-10-20",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Health Canada announces new supports to improve the health of Black Canadians",
+   "link": "https://www.canada.ca/en/health-canada/news/2026/10/health-canada-announces-new-supports-to-improve-the-health-of-black-canadians.html",
+   "date": "2026-10-20",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Multi-jurisdictional Measles Outbreak is Over",
+   "link": "https://www.canada.ca/en/public-health/news/2026/10/multi-jurisdictional-measles-outbreak-is-over.html",
+   "date": "2026-10-19",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Notice of Privacy Breach",
+   "link": "https://ncc-ccn.gc.ca/news/notice-of-privacy-breach",
+   "date": "2026-09-21",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "Progress update on the Vaccine Impact Assistance Program",
+   "link": "https://www.canada.ca/en/public-health/news/2026/09/progress-update-on-the-vaccine-impact-assistance-program.html",
+   "date": "2026-09-18",
+   "desk": "safety",
+   "urgent": false,
+   "first": "2026-12-26T18:12:44.634Z"
+  },
+  {
+   "title": "Rediscover Your Capital on September 12 !",
+   "link": "https://ncc-ccn.gc.ca/news/rediscover-your-capital-on-september-12",
+   "date": "2026-09-08",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "The National Capital Commission and Kruger Products open Confluence Park in Gatineau",
+   "link": "https://ncc-ccn.gc.ca/news/the-national-capital-commission-and-kruger-products-open-confluence-park-in-gatineau",
+   "date": "2026-08-20",
+   "desk": "community",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "The National Capital Commission partners with Hydro Ottawa on landmark 99-year sustainable energy initiative for LeBreton Flats",
+   "link": "https://ncc-ccn.gc.ca/news/the-national-capital-commission-partners-with-hydro-ottawa-on-landmark-99-year-sustainable-energy-initiative-for-lebreton-flats",
+   "date": "2026-07-31",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  },
+  {
+   "title": "NCC Public Archaeology Digs Are Back on August 4",
+   "link": "https://ncc-ccn.gc.ca/news/ncc-public-archaeology-digs-are-back-on-august-4",
+   "date": "2026-07-27",
+   "desk": "cityhall",
+   "urgent": false,
+   "first": "2026-12-26T17:14:25.385Z"
+  }
+ ]
+}
