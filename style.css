@@ -329,3 +329,7 @@ footer p{max-width:440px}
  .almanac{grid-template-columns:1fr}.almanac .day{min-height:430px;padding-top:48px}.years{padding:44px 20px 52px}
  .mus>div{grid-template-columns:1fr;gap:4px}.eat{grid-template-columns:1fr}.eat article{min-height:0}.dig,.free,.walk{padding-top:52px;padding-bottom:56px}
 }
+/* every cover is labelled */
+.ill{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--ink);color:var(--cream);padding:5px 9px;font:600 13px/1.25 "Schibsted Grotesk",Arial,sans-serif}
+.s-desks .top,.wire figure{position:relative}
+.pair .c1 h2{bottom:46px}.s-ice .photo h1,.s-ice h1{margin-bottom:34px}

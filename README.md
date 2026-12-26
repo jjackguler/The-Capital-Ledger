@@ -27,6 +27,11 @@ To see it, open `index.html` in a browser. There is nothing to install.
 - The almanac (`almanac.js`): one line per event, each with its source. Facts in our own words.
 - Other news outlets are tips only. We do not take their wording, headlines or pictures.
 
+## Pictures
+
+- Pictures are labelled on the picture itself: "Illustration, not a photo". No exceptions, on every page and in every share image.
+- We never make or alter a picture of a real event, place or person so that it can pass for a photograph.
+
 ## Ledger Radio
 
 Every 10 minutes from 5 a.m. to midnight, `.github/workflows/radio.yml` runs `radio/build.mjs`. It reads the live data, writes the bulletin, voices new lines with ElevenLabs and puts the result on the `radio` branch. The website plays it, and every listener hears the same line at the same moment.
