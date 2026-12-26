@@ -98,7 +98,7 @@ def robots(bar,srcs):
 {srcs([('Treasury Board: the federal AI register',REG),('Government of Canada: the national strategy, AI for All','https://ised-isde.canada.ca/site/ised/en/canadas-national-artificial-intelligence-strategy-ai-all'),('The free course','https://canadians.ailiteracyforall.ca/')])}
 <a class="next" href="#jobs">Next: why are more people out of work?</a></main>'''
 GROC=('groceries','#0B2A3B','cream',*F.S['groceries'],
- ['Fresh or frozen chicken cost 1.2 per cent less in November than a year before, according to Statistics Canada. Pork was down 0.6 per cent. Those are the good news.',
+ ['Fresh or frozen chicken cost 1.2 per cent less in November than a year before, according to Statistics Canada. Pork was down 0.6 per cent. That is the good news.',
   'Beef was up 5.1 per cent, though its climb has slowed for five months in a row. Tomatoes jumped 20.3 per cent. The agency blames poor growing weather in the countries that sell them to us.',
   'Put it all in one cart and the bill was 1.5 per cent higher than last November. In October the rise was 2 per cent. Slower is not the same as cheaper: the price still went up, just by less.',
   'That is why the number on the news and the number on your receipt can disagree. Since November 2020, the agency says, grocery prices have risen by 33 per cent. A slow year does not give that back.',

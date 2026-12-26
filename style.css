@@ -455,6 +455,7 @@ footer p{max-width:440px}
 footer{margin-top:clamp(40px,5vw,72px)}
 .cityv .briefs{padding-top:clamp(72px,8vw,120px)}.cityv .wire,.cityv .holiday,.cityv .figs,.cityv .caseband{margin-top:clamp(40px,5vw,72px)}
 /* story heads */
+#v-groceries .shead .pic img{object-position:50% 40%}
 .shead .pic{position:relative;margin-top:22px;height:min(76vh,58vw);overflow:hidden}.shead .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .shead .hd1{padding:40px max(20px,3.9vw) 0;max-width:1240px}.shead h1{font-size:clamp(42px,6.8vw,104px);line-height:1.05}.shead .hd1 p{margin-top:18px;font-size:clamp(21px,2vw,30px);line-height:1.36;max-width:29em}.shead .hd1 .dated{font:600 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}
 .open{display:block;width:100%;height:auto;margin:8px 0 18px}.open text{font:600 17px "Schibsted Grotesk",Arial,sans-serif;fill:#4A403A}.open .g{stroke:#E1D8CF;stroke-width:1.5}.open .now{stroke:#B3260F;stroke-width:2;stroke-dasharray:5 5}.open .nowt{fill:#B3260F}.open .in{fill:#EC432B}.open .out{fill:#0B2A3B}.open .never{fill:#0B2A3B}

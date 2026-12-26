@@ -24,6 +24,11 @@ bigstore=('Is the big store eating the small one?','It looks that way from the p
 tenders=('Wanted: one two-horse carriage','The federal government is shopping in Ottawa. We read the list, and you can search it.'))
 SHORT=dict(shops='We counted every work zone on the city’s map. Half are scheduled to outlast six months.')
 def s(k,cls,pic=''): return st(k,cls,S[k][0],SHORT.get(k,S[k][1]) if cls=='txt' or cls.startswith('two') else S[k][1],pic)
+# pictures made with Gemini, for stories that had none
+MAIL='Seen from above: a heap of sealed envelopes, a slim black mechanical arm holding one open envelope, and a neat row of letters, on a red ground.'
+TILL='Seen from above: a long blank till receipt winding like a road past a raw chicken, a steak and a tomato, on a navy ground.'
+BUS='Seen from above: a red toy bus on a road of blank silver coins that stops short, on a yellow ground.'
+G=dict(robots=im('images/mail.jpg',MAIL),groceries=im('images/till.jpg',TILL),buspass=im('images/bus.jpg',BUS))
 ICE='Seen from above: a skater in red carves the number 30 into canal ice.'
 LAWN='Seen from above: the contents of a basement laid out in rows on a green lawn.'
 def front(M,V,traffic,caseband):
@@ -33,10 +38,11 @@ def front(M,V,traffic,caseband):
 <section class="row">{s("jobs","two",Q.IM["jobs"])}{s("rent","two low",Q.IM["rent"])}</section>
 {M.FRONT_WEEK}
 <section class="row">{s("canal","two",V("ice",1080,1440,ICE))}{s("flood","two low",V("lawn",1080,1440,LAWN))}</section>
-<section class="row">{s("crates","two",im("images/crates.jpg","Seen from above: rows of full food crates, and one red crate that is empty."))}{s("guide","two low",im("images/plate.jpg","Seen from above: a plate laid out as a clock, with a knife and a fork for hands."))}</section>
+<section class="row">{s("robots","two",G["robots"])}{s("groceries","two low",G["groceries"])}</section>
 {traffic}
+<section class="row">{s("crates","two",im("images/crates.jpg","Seen from above: rows of full food crates, and one red crate that is empty."))}{s("guide","two low",im("images/plate.jpg","Seen from above: a plate laid out as a clock, with a knife and a fork for hands."))}</section>
 <section class="row">{s("history","wide flip",im("images/letters.jpg","Seen from above: five envelopes. Only the middle one has a red wax seal."))}</section>
-<section class="lst"><h2>Also today</h2><div>{"".join(s(k,"txt") for k in ("robots","groceries","budget","golf","water","shops","train","tenders","bigstore"))}</div></section>
+<section class="lst"><h2>Also today</h2><div>{"".join(s(k,"txt") for k in ("budget","golf","water","shops","train","tenders"))}</div></section>
 {M.INDEX}
 {caseband}'''
 def city(bar,M,wire,holiday):
@@ -45,7 +51,8 @@ def city(bar,M,wire,holiday):
 <div class="pagehead"><h1>The city</h1><p>Written from public records: city notices, council memos and open data.</p></div>
 <section class="row">{s("shops","wide lead",im("tiles/roads.jpg","A traffic cone on a yellow ground, seen from above.",760,760))}</section>
 <section class="row">{s("water","two",im("tiles/water.jpg","Water, seen from above.",760,760))}{s("budget","two low",im("tiles/cityhall.jpg","A red gavel on a cream ground, seen from above.",760,760))}</section>
-<section class="lst"><h2>More from the city</h2><div>{"".join(s(k,"txt") for k in ("robots","rent","buspass","train","coyotes","arena","canal","flood","golf","crates","desks"))}</div></section>
+<section class="row">{s("buspass","wide flip",G["buspass"])}</section>
+<section class="lst"><h2>More from the city</h2><div>{"".join(s(k,"txt") for k in ("robots","rent","train","coyotes","arena","canal","flood","golf","crates","desks"))}</div></section>
 {M.briefs()}
 {wire}
 {holiday}
@@ -126,6 +133,7 @@ CSS='''/* front and city: words on white */
 footer{margin-top:clamp(40px,5vw,72px)}
 .cityv .briefs{padding-top:clamp(72px,8vw,120px)}.cityv .wire,.cityv .holiday,.cityv .figs,.cityv .caseband{margin-top:clamp(40px,5vw,72px)}
 /* story heads */
+#v-groceries .shead .pic img{object-position:50% 40%}
 .shead .pic{position:relative;margin-top:22px;height:min(76vh,58vw);overflow:hidden}.shead .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .shead .hd1{padding:40px max(20px,3.9vw) 0;max-width:1240px}.shead h1{font-size:clamp(42px,6.8vw,104px);line-height:1.03}.shead .hd1 p{margin-top:18px;font-size:clamp(21px,2vw,30px);line-height:1.36;max-width:29em}.shead .hd1 .dated{font:600 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}
 .open{display:block;width:100%;height:auto;margin:8px 0 18px}.open text{font:600 17px "Schibsted Grotesk",Arial,sans-serif;fill:#4A403A}.open .g{stroke:#E1D8CF;stroke-width:1.5}.open .now{stroke:#B3260F;stroke-width:2;stroke-dasharray:5 5}.open .nowt{fill:#B3260F}.open .in{fill:#EC432B}.open .out{fill:#0B2A3B}.open .never{fill:#0B2A3B}

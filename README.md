@@ -30,6 +30,7 @@ To see it, open `index.html` in a browser. There is nothing to install.
 ## Pictures
 
 - Pictures are labelled on the picture itself: "Illustration". No exceptions, on every page and in every share image.
+- Most covers are 3D renders made by the scripts in `tools/`. `till.jpg`, `mail.jpg` and `bus.jpg` were generated with Google's Gemini image model (Nano Banana 3). Generated pictures are studio still lifes of objects on a plain ground: no people, no real places, no brands, no lettering. If a picture has to be counted or measured, it is built in 3D.
 - We never make or alter a picture of a real event, place or person so that it can pass for a photograph.
 
 ## Ledger Radio
