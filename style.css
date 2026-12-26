@@ -339,6 +339,19 @@ footer p{max-width:440px}
 .receipt li{display:grid;grid-template-columns:30px 1fr auto;gap:0 8px;padding:10px 0}.receipt li b{font-weight:700;font-size:18px}.receipt li em{grid-column:2;font-style:normal;color:#5A5450}.receipt li i{grid-column:3;grid-row:1;font-style:normal}
 .receipt .total b{font:400 54px/1 Gloock,Georgia,serif}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr;gap:28px}}
+/* the checked story */
+.asphalt{background:#413832;color:var(--cream)}.split .dated{font:600 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}
+.checks{display:grid}.chk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px 48px;padding:44px max(20px,3.9vw);align-items:start}
+.chk>b{font:400 clamp(58px,8.4vw,136px)/.86 Gloock,Georgia,serif;letter-spacing:-.03em}.chk h2{font-size:clamp(29px,3vw,48px);line-height:1.03;letter-spacing:-.018em;margin-bottom:12px}.chk p{max-width:34em;font-size:clamp(18px,1.5vw,23px);line-height:1.42}
+.chk.y{background:var(--green)}.chk.y+.y{border-top:2px solid var(--ink)}.chk.p{background:#F6B81F}.chk.n{background:var(--ice)}
+@media(max-width:700px){.split.asphalt{padding-bottom:104vw}.chk{grid-template-columns:1fr;padding:32px 20px}}
+/* find a call */
+.finder{background:var(--ice);padding:64px max(20px,3.9vw) 76px}.finder h2{font-size:clamp(34px,4.4vw,66px);line-height:1;letter-spacing:-.02em}.finder>p{max-width:36em;margin:14px 0 24px}
+.fbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px}.fbar input{flex:1 1 280px;min-height:52px;padding:0 16px;border:2px solid var(--deep);border-radius:8px;background:#fff;color:var(--ink);font:400 19px/1.3 Newsreader,Georgia,serif}
+.fbar button,.fmore{min-height:52px;padding:0 20px;border:2px solid var(--deep);border-radius:26px;background:none;color:var(--deep);font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif;cursor:pointer}.fbar button[aria-pressed=true]{background:var(--deep);color:var(--cream)}
+.fbar input:focus-visible{outline:3px solid var(--red);outline-offset:2px}#f-count{font:600 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}
+#f-list{list-style:none;margin:14px 0 22px;padding:0}#f-list li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid #8FA9B4}#f-list b{font:400 25px/1.1 Gloock,Georgia,serif}#f-list b small{display:block;font:500 14px/1.4 "Schibsted Grotesk",Arial,sans-serif}#f-list a{font-size:20px;line-height:1.28;overflow-wrap:anywhere}#f-list span{display:block;font:500 15px/1.4 "Schibsted Grotesk",Arial,sans-serif;color:#44545C;margin-top:4px}
+@media(max-width:480px){#f-list li{grid-template-columns:82px minmax(0,1fr);gap:4px 14px}}
 /* every cover is labelled */
 .ill{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--ink);color:var(--cream);padding:5px 9px;font:600 13px/1.25 "Schibsted Grotesk",Arial,sans-serif}
 .s-desks .top,.wire figure{position:relative}
