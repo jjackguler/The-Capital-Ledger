@@ -7,6 +7,8 @@ How official notices reach the site. One system, so nothing arrives as a bare li
 | Source | What we take | Rights |
 |---|---|---|
 | City of Ottawa news feed, `ottawa.ca/en/news.rss` | Title, date, link | Not open data. We show the city's title as its own words and link to its page. |
+| National Capital Commission news page | Title, date, link | Read once an hour by our record. We link to its page. |
+| Health Canada, Public Health Agency, Innovation Canada (home of the AI ministry), Statistics Canada feeds | Title, date, link | Read once an hour by our record. At most three of the eight cards. Announcements of coming announcements are left out, and only the Statistics Canada releases a household feels are kept. |
 | Environment Canada city page | Name of each alert, time issued, link | Free with credit. Alert wording is never changed; we link to it. |
 | City of Ottawa traffic feed | Each incident's text | Open data, free with credit. |
 
@@ -24,7 +26,7 @@ when the title gives no clue. It is never stored and never shown.
 
 - It does not write, shorten or reword a notice. A Ledger story is written by a person and attached by hand
   (the `OURS` list in `wire.js`), and then the card shows "Read our version".
-- It does not show a notice from anywhere but `https://ottawa.ca/`.
+- It does not show a notice from anywhere but the official addresses listed in `wire-rules.js`.
 - It does not guess. A notice it can't place goes to City hall.
 
 ## The eight desks

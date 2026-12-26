@@ -7,7 +7,7 @@ NAV=[('city','City'),('near','Near you'),('whatson','What’s on'),('sports','Sp
 BAR='<header class="bar"><a class="name" href="#front">The Capital Ledger</a><nav aria-label="Sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav></header>'
 VIEWS=dict(near='Near you',whatson='What’s on',sports='Sports',health='Health',schools='Schools',business='Business',help='Help',golf='New holes for the golf course',crates='The food is free',budget='Tell the city what to keep',canal='The canal used to be open by now') ; VIEWS.pop('canal')
 # which section a story sits in
-SEC=dict(shops='business',tenders='business',bigstore='business',golf='near',crates='help',train='near',coyotes='near',water='health',arena='sports')
+SEC=dict(shops='business',tenders='business',bigstore='business',golf='near',crates='help',train='near',coyotes='near',water='health',arena='sports',jobs='business',rent='city',recalls='health',robots='city',groceries='business')
 FOOT='<nav class="fnav" aria-label="All sections">'+''.join(f'<a href="#{k}">{t}</a>' for k,t in NAV)+'</nav>'
 
 WEEK='<section class="week" data-week><div class="wk-head"><h2>{h}</h2><label class="wk-free"><input type="checkbox"> Free only</label></div><div class="wk-days" role="group" aria-label="Pick a day"></div><div class="wk-day" aria-live="polite"></div><p class="hint wk-src"></p></section>'
@@ -151,11 +151,13 @@ NUM=[('911','danger','Someone’s life is at risk, or there is a fire or a crime
 ('211','short','I can’t cover food, rent or heat','A person who knows which local program can help, from food banks to warm places to sleep.','https://211easternontario.ca/'),
 ('311','city','The plow missed us, the garbage is still here, a pipe froze','The City of Ottawa’s own line.','https://ottawa.ca/en/3-1-1')]
 def health(bar):
+    import front as F, asked
     return f'''<main class="view health" id="v-health" hidden>
 <section class="numbers">{bar}<h1>Which number do you call?</h1><p class="ask">Tap what is happening.</p>
 <div class="nq">{''.join(f'<button type="button" data-n="{n}" aria-pressed="{"true" if i==0 else "false"}">{q}</button>' for i,(n,k,q,a,u) in enumerate(NUM))}</div>
 <div class="na" aria-live="polite">{''.join(f'<div data-n="{n}"{"" if i==0 else " hidden"}><a class="big" href="tel:{n}">{n}</a><p>{a} {ext(u,"More") if u else ""}</p></div>' for i,(n,k,q,a,u) in enumerate(NUM))}</div>
 <p class="poison">Swallowed something it shouldn’t have? Ontario Poison Centre: <a href="tel:18002689017">1-800-268-9017</a></p></section>
+<section class="row">{F.s("recalls","wide",F.im("images/gifts.jpg","Seen from above: twenty-five wrapped boxes in rows. One of them is red."))}</section>
 <section class="flu"><div><h2>Flu is climbing</h2><p>Forty-one people were newly admitted to Ottawa hospitals with flu in the week that ended December 19. That makes 176 since the season began at the end of August.</p><p>It is not only flu. COVID-19 brought in 46 people that week, and RSV eight. Flu and RSV were both rising in the city’s sewage, at levels the health unit calls very high.</p><p class="hint">{ext('https://www.ottawapublichealth.ca/statistics-and-reports/infectious-diseases-and-outbreaks/respiratory-and-enteric-surveillance-dashboard/','Ottawa Public Health dashboard')}, read December 26. The next update comes after the holidays. {NOTE}</p></div>
 <div class="d135" role="img" aria-label="One hundred and seventy-six dots, one for each person admitted with flu this season. Forty-one are red: the latest week.">{'<i></i>'*135}{'<i class="r"></i>'*41}<p>Each dot is one person admitted with flu this season. Red is the latest week.</p></div></section>
 <section class="hrow"><article><h2>No family doctor?</h2><p>Ontario keeps a list, called Health Care Connect. You sign up online or by calling 811, and a care connector looks for a doctor or nurse practitioner taking patients near you. Moving, or unhappy where you are? You can stay with your current doctor while you wait.</p>{ext('https://www.ontario.ca/page/health-care-connect-find-family-doctor-or-nurse-practitioner','Sign up with the province')}</article>
@@ -201,11 +203,12 @@ def help_(bar):
 <div class="hands"><section class="get"><h1>Get a hand</h1><ul>{side(get)}</ul></section><section class="give"><h1>Give a hand</h1><ul>{side(give)}</ul></section></div>
 <p class="hint foot">Read from the agencies’ own pages on December 26. Hours change, so phone ahead. We take no money for a listing.</p></main>'''
 
-IDX=[('Near you','near',[('golf','New holes for the golf course'),('train','The train to Orléans is running'),('coyotes','Three evenings about coyotes')]),
+IDX=[('Questions','city',[('jobs','Why are more people out of work?'),('rent','Is rent in Ottawa coming down?'),('robots','What does the government ask AI to do?'),('groceries','Are groceries getting cheaper?')]),
+('Near you','near',[('golf','New holes for the golf course'),('train','The train to Orléans is running'),('coyotes','Three evenings about coyotes')]),
 ('City hall','city',[('budget','Tell the city what to keep'),('buspass','A bus pass for $95'),('flood','Below the stairs')]),
 ('Business','business',[('bigstore','Is the big store eating the small one?'),('shops','Who helps the shops?'),('tenders','Wanted: one two-horse carriage')]),
 ('Sports','sports',[('sports','First at Christmas. Guess who’s last.'),('arena','Wanted: neighbours for the new rink'),('canal','The canal used to be open by now')]),
-('Health','health',[('health','Which number do you call?'),('water','Nobody bid on the fluoride'),('health','Flu is climbing')]),
+('Health','health',[('recalls','Is one of these under your tree?'),('health','Which number do you call?'),('water','Nobody bid on the fluoride'),('health','Flu is climbing')]),
 ('Schools','schools',[('schools','Back on Monday, January 4'),('schools','Born in 2023? Kindergarten starts now')]),
 ('Help','help',[('crates','The food is free. Moving it is not.'),('help','Snow, food, and a warm place tonight'),('help','Got an hour? Give it')]),
 ('Guide and history','guide',[('guide','At five on Thursday, the museums are free'),('guide','Shawarma, by order of council'),('history','One letter settled it')])]

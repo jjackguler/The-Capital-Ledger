@@ -52,3 +52,9 @@ SNAPSHOT.city=[
 SNAPSHOT.ncc=[
 ['2026-12-23','safety','Do not go onto the Rideau Canal ice surface','do-not-go-onto-the-rideau-canal-ice-surface',1],
 ['2026-11-20','cityhall','Season 13 of the NCC Urbanism Lab launches on November 25','season-13-of-the-ncc-urbanism-lab-launches-on-november-25-2']];
+
+// Federal departments, saved the same day: date, desk, title, address.
+SNAPSHOT.federal=[
+['2026-12-18','safety','Government of Canada launches first national strategy to prevent and eliminate tuberculosis','https://www.canada.ca/en/public-health/news/2026/12/government-of-canada-launches-first-national-strategy-to-prevent-and-eliminate-tuberculosis.html'],
+['2026-12-16','cityhall','Quarterly rent statistics, third quarter 2026','https://www.statcan.gc.ca/daily-quotidien/261216/dq261216c-eng.htm'],
+['2026-12-14','cityhall','Consumer Price Index, November 2026','https://www.statcan.gc.ca/daily-quotidien/261214/dq261214a-eng.htm']];

@@ -1,0 +1,26 @@
+name: The drafting desk
+# Twice each weekday: turn up to three new official notices into draft stories on the drafts branch.
+# Does nothing and spends nothing until ANTHROPIC_API_KEY is set. Never changes the website.
+on:
+  schedule:
+    - cron: '41 14,20 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: drafts, cancel-in-progress: false}
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}'}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.ANTHROPIC_API_KEY != ''
+      - name: Draft and keep the result on the drafts branch
+        if: env.ANTHROPIC_API_KEY != ''
+        run: |
+          git fetch --depth 1 origin drafts && git worktree add drafts-out FETCH_HEAD || mkdir -p drafts-out
+          node drafts/build.mjs
+          rm -rf drafts-out/.git && cd drafts-out && git init -q -b drafts && git add -A
+          git -c user.name='The drafting desk' -c user.email='drafts@users.noreply.github.com' commit -qm "Drafts $(date -u +%FT%RZ)" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" drafts

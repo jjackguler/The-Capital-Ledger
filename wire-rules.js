@@ -61,10 +61,27 @@ const readNCC=html=>{
   if(title&&!isNaN(d))out.push({title,link:m[1],date:d.toISOString().slice(0,10),desk:desk(title),urgent:urgent(title)||/^do not\b/i.test(title)})}
  return out;
 };
-const from=link=>link.startsWith('https://ncc-ccn.gc.ca/')?'National Capital Commission':'City of Ottawa';
-const valid=i=>i&&typeof i.title==='string'&&/^\d{4}-\d\d-\d\d$/.test(i.date)&&/^https:\/\/(ottawa\.ca|ncc-ccn\.gc\.ca\/news)\/[\w\-./%]+$/.test(i.link)&&DESKS[i.desk];
+// Federal departments: official feeds, title and date and link only. Announcements of announcements are left out.
+const GC=d=>`https://api.io.canada.ca/io-server/gc/news/en/v2?dept=${d}&sort=publishedDate&orderBy=desc&pick=12&format=atom&atomtitle=x`;
+const FEDERAL=[['safety',GC('departmentofhealth')],['safety',GC('publichealthagencyofcanada')],['cityhall',GC('departmentofindustry')],['cityhall','https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom']];
+const SKIP=/\bto (announce|make an announcement|highlight|hold)\b|^(joint |ministerial )?(statement|message|readout|media advisory)\b/i;
+// Statistics Canada publishes every working day. These are the releases a household feels.
+const DATA=/^(Labour Force Survey|Consumer Price Index|Quarterly rent statistics|Job vacancies|Canada's population estimates, |Retail trade)/i;
+const PLACES=[['https://ncc-ccn.gc.ca/news/','National Capital Commission'],['https://www.canada.ca/en/health-canada/','Health Canada'],['https://www.canada.ca/en/public-health/','Public Health Agency of Canada'],['https://www.canada.ca/en/innovation-science-economic-development/','Innovation, Science and Economic Development Canada'],['https://www.statcan.gc.ca/daily-quotidien/','Statistics Canada'],['https://ottawa.ca/','City of Ottawa']];
+const readFederal=(xml,kind)=>{
+ const out=[];
+ for(const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)){
+  const title=decode(tag(m[1],'title').replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim(),link=decode((m[1].match(/<link[^>]*href="([^"]+)"/)||[])[1]||''),date=isoDay(tag(m[1],'updated')),who=from(link);
+  if(!title||!date||!who||SKIP.test(title)||(who==='Statistics Canada'&&!DATA.test(title)))continue;
+  out.push({title,link,date,desk:kind,urgent:false});
+ }
+ return out;
+};
+const from=link=>(PLACES.find(p=>link.startsWith(p[0]))||[])[1];
+const federal=i=>/^https:\/\/www\./.test(i.link);
+const valid=i=>i&&typeof i.title==='string'&&/^\d{4}-\d\d-\d\d$/.test(i.date)&&/^https:\/\/[\w\-./%]+$/.test(i.link)&&!!from(i.link)&&DESKS[i.desk];
 // What leads: an urgent notice from the last two days, then the newest.
 const rank=(items,today)=>{const age=d=>Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(d+'T12:00:00Z'))/864e5);
  return items.filter(valid).map(i=>({...i,age:age(i.date),hot:!!i.urgent&&age(i.date)<=2})).sort((a,b)=>b.hot-a.hot||b.date.localeCompare(a.date))};
-return {FEED,NCC,DESKS,desk,urgent,readFeed,readNCC,from,valid,rank};
+return {FEED,NCC,FEDERAL,readFederal,federal,DESKS,desk,urgent,readFeed,readNCC,from,valid,rank};
 })();

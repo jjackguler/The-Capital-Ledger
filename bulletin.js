@@ -28,6 +28,9 @@ const readSky=j=>{const p=j.properties,c=p.currentConditions||{},v=x=>x?.value?.
   alerts:(p.warnings||[]).filter(w=>!/ended/i.test(w.type?.en||'')&&w.description?.en).map(w=>{const n=w.description.en.toLowerCase();return {name:n[0].toUpperCase()+n.slice(1),url:/^https:\/\/weather\.gc\.ca\//.test(w.url?.en||'')?w.url.en:'',issued:w.eventIssue?.en||''}}),
   next:(p.forecastGroup?.forecasts||[]).slice(0,3).map(f=>[f.period?.textForecastName?.en||'',f.textSummary?.en||''])}};
 const NEWS=[
+ ['2027-01-08T00:00','Ottawa gained eighteen thousand five hundred jobs in a year, and still has more people out of work, according to Statistics Canada.'],
+ ['2027-01-04T00:00','Health Canada has recalled several toys this month. The Ledger has a list of what to look for.'],
+ ['2027-01-15T00:00','The advertised rent for two bedrooms in Ottawa has edged up since the winter, Statistics Canada says, to two thousand three hundred and eighty dollars.'],
  ['2027-01-27T00:00','Council wants to cut the monthly bus pass to ninety-five dollars. The draft budget arrives January 27.'],
  ['2027-01-10T00:00','The O-Train is being tested all the way to Trim. Passengers still get off at Blair.'],
  ['2026-12-29T16:00','Five volunteer seats are open on the Ottawa library board. Applications close Tuesday at four.'],

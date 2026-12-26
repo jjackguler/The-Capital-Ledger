@@ -27,14 +27,16 @@ def s(k,cls,pic=''): return st(k,cls,S[k][0],SHORT.get(k,S[k][1]) if cls=='txt' 
 ICE='Seen from above: a skater in red carves the number 30 into canal ice.'
 LAWN='Seen from above: the contents of a basement laid out in rows on a green lawn.'
 def front(M,V,traffic,caseband):
+    import asked as Q
     return f'''<section class="lede"><p>{S["desks"][1]}{go("desks")}</p></section>
-<section class="row">{s("canal","two",V("ice",1080,1440,ICE))}{s("flood","two low",V("lawn",1080,1440,LAWN))}</section>
+<section class="row">{s("recalls","wide",Q.IM["recalls"])}</section>
+<section class="row">{s("jobs","two",Q.IM["jobs"])}{s("rent","two low",Q.IM["rent"])}</section>
 {M.FRONT_WEEK}
-<section class="row">{s("golf","wide",im("images/golf.jpg","Seen from above: a green with one flag and dozens of freshly dug holes."))}</section>
+<section class="row">{s("canal","two",V("ice",1080,1440,ICE))}{s("flood","two low",V("lawn",1080,1440,LAWN))}</section>
 <section class="row">{s("crates","two",im("images/crates.jpg","Seen from above: rows of full food crates, and one red crate that is empty."))}{s("guide","two low",im("images/plate.jpg","Seen from above: a plate laid out as a clock, with a knife and a fork for hands."))}</section>
 {traffic}
 <section class="row">{s("history","wide flip",im("images/letters.jpg","Seen from above: five envelopes. Only the middle one has a red wax seal."))}</section>
-<section class="lst"><h2>Also today</h2><div>{"".join(s(k,"txt") for k in ("budget","water","shops","train","tenders","bigstore"))}</div></section>
+<section class="lst"><h2>Also today</h2><div>{"".join(s(k,"txt") for k in ("robots","groceries","budget","golf","water","shops","train","tenders","bigstore"))}</div></section>
 {M.INDEX}
 {caseband}'''
 def city(bar,M,wire,holiday):
@@ -43,17 +45,19 @@ def city(bar,M,wire,holiday):
 <div class="pagehead"><h1>The city</h1><p>Written from public records: city notices, council memos and open data.</p></div>
 <section class="row">{s("shops","wide lead",im("tiles/roads.jpg","A traffic cone on a yellow ground, seen from above.",760,760))}</section>
 <section class="row">{s("water","two",im("tiles/water.jpg","Water, seen from above.",760,760))}{s("budget","two low",im("tiles/cityhall.jpg","A red gavel on a cream ground, seen from above.",760,760))}</section>
-<section class="lst"><h2>More from the city</h2><div>{"".join(s(k,"txt") for k in ("buspass","train","coyotes","arena","canal","flood","golf","crates","desks"))}</div></section>
+<section class="lst"><h2>More from the city</h2><div>{"".join(s(k,"txt") for k in ("robots","rent","buspass","train","coyotes","arena","canal","flood","golf","crates","desks"))}</div></section>
 {M.briefs()}
 {wire}
 {holiday}
 </main>
 '''
 def business(bar,caseband,figs):
+    import asked as Q
     return f'''<main class="view cityv" id="v-business" hidden>
 {bar}<div class="pagehead"><h1>Business</h1><p>For the people who unlock the door in the morning.</p></div>
 <section class="row">{s("bigstore","wide lead",im("images/lots.jpg","Seen from above: a full car park beside an empty one."))}</section>
-<section class="row">{s("shops","two",im("tiles/roads.jpg","A traffic cone on a yellow ground, seen from above.",760,760))}{s("tenders","two low")}</section>
+<section class="row">{s("jobs","two",Q.IM["jobs"])}{s("shops","two low",im("tiles/roads.jpg","A traffic cone on a yellow ground, seen from above.",760,760))}</section>
+<section class="lst"><h2>More for business</h2><div>{"".join(s(k,"txt") for k in ("groceries","tenders","robots"))}</div></section>
 {figs}{caseband}</main>'''
 def cover(k,bar,img,h1,deck): return f'<section class="shead">{bar}<div class="pic">{img}</div><div class="hd1"><h1>{h1}</h1><p>{deck}</p><p class="dated">Saturday, December 26, 2026</p></div></section>'
 

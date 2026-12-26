@@ -29,7 +29,7 @@ To see it, open `index.html` in a browser. There is nothing to install.
 
 ## Pictures
 
-- Pictures are labelled on the picture itself: "Illustration, not a photo". No exceptions, on every page and in every share image.
+- Pictures are labelled on the picture itself: "Illustration". No exceptions, on every page and in every share image.
 - We never make or alter a picture of a real event, place or person so that it can pass for a photograph.
 
 ## Ledger Radio
@@ -50,6 +50,21 @@ Only public and official sources: city notices, council memos and minutes, the N
 
 - `front.py` (in `tools/`) builds the front page and the City page: pictures keep their colour, words stand on white, and every story ends in "Read".
 - Headlines are set in Source Serif 4 bold, chosen for open, legible figures.
+
+## Stories that start with a question
+
+`tools/asked.py` holds stories made from Statistics Canada, Health Canada and the federal AI register. The headline is a question a reader would ask. Every figure names its source inside the sentence, the way a newspaper does, and every story says how sure the source is and what is missing. The links are at the end.
+
+- The mugs in `images/cups.jpg` are counted: 47 in all, 10 empty, 500 people to a mug (`tools/gifts.py`). If the figures change, the picture has to change.
+- City unemployment rates are three-month averages with a wide margin. Never set one beside a national monthly rate without saying so.
+
+## The drafting desk
+
+`drafts/build.mjs` can turn a new official notice into a draft story. It is off. To turn it on, add an AI key as a repository secret named `ANTHROPIC_API_KEY` (Settings, Secrets and variables, Actions). It then runs twice each weekday, drafts at most three stories a run, and is billed to that key.
+
+- Drafts go to the `drafts` branch. The website never reads that branch, so nothing appears until a person puts it there. The repository is public, so anyone can open the branch.
+- Each draft is checked by rule: figures that are not in the notice, eight or more words copied in a row, a missing source, direct quotes. The findings are listed at the top.
+- The checks do not find a wrong idea stated with a right number. A person has to read the source.
 
 ## The full paper (December 26)
 

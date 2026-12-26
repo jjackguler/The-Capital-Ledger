@@ -21,7 +21,7 @@ P2=['Not every team could move at once. National Defence said it would phase in 
 GOV='https://www.canada.ca/en/'
 src=[('Government of Canada: on-site presence in the public service',GOV+'government/publicservice/on-site-presence-public-service.html'),('Procurement department: briefing for the Commons committee, March 12, 2026',GOV+'public-services-procurement/corporate/transparency/briefing-materials/standing-committee-government-operations-estimates/2026-03-12.html'),('National Defence: update on the four days',GOV+'department-national-defence/maple-leaf/defence/2026/05/dm-message-update-increased-on-site-presence.html')]
 ps=lambda a:''.join(f'<p>{x}</p>\n' for x in a)
-import sys as _s; _s.path.insert(0,'/home/claude/ledger'); import more as M
+import sys as _s; _s.path.insert(0,'/home/claude/ledger'); import more as M, front as F, asked as Q
 bar=M.BAR
 def srcs(l): return '<section class="src"><div class="wrap"><div><h2>Check it yourself</h2><p>This sample was drafted with AI from the reports listed here. No editor has reviewed it yet. In the live paper, a named editor signs every story.</p></div><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for t,u in l)+'</ul></div></section>'
 rows=lambda c,l,m,u:'<div class="rows">'+''.join(f'<div>{a}<span><i style="--v:{v/m:.3f};--c:{c}"></i>{v:,} {u}</span></div>' for a,v in l)+'</div>'
@@ -61,6 +61,7 @@ ST=[
   'What the commission’s page does not give is an opening day for the arena.'],
  [('NCC: the Aqueduct District','https://ncc-ccn.gc.ca/projects/aqueduct-district'),('NCC: the call for interest, October 30','https://ncc-ccn.gc.ca/news/shape-the-future-of-an-important-development-project-in-the-heart-of-canadas-capital'),('NCC: the 99-year energy deal','https://ncc-ccn.gc.ca/news/the-national-capital-commission-partners-with-hydro-ottawa-on-landmark-99-year-sustainable-energy-initiative-for-lebreton-flats')]),
 ]
+ST.append(Q.GROC)
 INK={'ink':'#130B08','cream':'#FFF6E9'}
 PAGES=''
 for i,(k,c,t,h,d,ps_,sr) in enumerate(ST):
@@ -177,7 +178,7 @@ html=f'''<!DOCTYPE html>
 <script src="live.js"></script>
 <script>
 {{
-const views={{front:'The Capital Ledger',desks:'Half the offices, four days a week',canal:'The canal used to be open by now',flood:'Below the stairs',city:'The city',history:'History',guide:'Guide',traffic:'Live traffic',cases:'Open a case',shops:'Who helps the shops?',tenders:'Wanted: one two-horse carriage',bigstore:'Is the big store eating the small one?'{VIEWS}{''.join(f',{k}:{v!r}' for k,v in M.VIEWS.items())}}};
+const views={{front:'The Capital Ledger',desks:'Half the offices, four days a week',canal:'The canal used to be open by now',flood:'Below the stairs',city:'The city',history:'History',guide:'Guide',traffic:'Live traffic',cases:'Open a case',shops:'Who helps the shops?',tenders:'Wanted: one two-horse carriage',bigstore:'Is the big store eating the small one?'{VIEWS}{''.join(f',{k}:{v!r}' for k,v in {**M.VIEWS,**Q.VIEWS}.items())}}};
 const show=first=>{{
   const at=location.hash.slice(1), id=at==='today'?'city':at, v=Object.hasOwn(views,id)?id:'front';
   for(const k in views)document.getElementById('v-'+k).hidden=k!==v;
@@ -211,7 +212,7 @@ def covers(h):
     watch='<section class="watch"><div><h2>Ottawa, seen from above</h2><p>Our first film. Thirty-two seconds of animation, with the words on screen.</p></div><video controls playsinline preload="none" poster="video/film.jpg" width="720" height="1280" aria-label="Film: four views of Ottawa from above, ending on the name of the paper"><source src="video/film.mp4" type="video/mp4"></video></section>\n'
     SRC='<section class="wire"><div class="wrap"><div class="lead" id="brief"><figure><img src="tiles/weather.jpg" alt="A red umbrella left open on the ground, seen from above." width="760" height="760"></figure><h2>First the rain, then the ice</h2><p>On Christmas Eve, Environment Canada called for the rain to stop and the temperature to fall to minus 2 overnight. Three days earlier the city had told residents to expect more freezing rain and more freeze-and-thaw swings this winter. Its advice, in our words:</p><ul><li><b>Find your catch basin.</b> If it is safe, clear the snow and ice off the storm drain on your street so the next thaw has somewhere to go.</li><li><b>Test the sump pump.</b> Qualified owners can get city money toward a pump or a backwater valve through the Residential Protective Plumbing program.</li><li><b>Mind the pipes.</b> Keep rooms with water pipes above 8°C. If you suspect a frozen service pipe, call 3-1-1.</li><li><b>Knock next door.</b> Check on a neighbour who has trouble getting around on ice.</li></ul><p class="hint">Written by the Ledger from <a href="https://ottawa.ca/en/city-hall/city-news/newsroom/expect-unexpected-eight-ways-prepare-extreme-winter-weather">the city’s December 21 notice</a> and the federal forecast as read at 7:12 p.m., December 24. Sample; no editor has reviewed it.</p></div><div class="feed"><h3>Straight from the source</h3><p class="wnote">Official notices as they land, sorted onto a desk and given that desk’s picture by rule. The titles are the source’s own words; nobody here has rewritten them. <span id="wire-note"></span></p><h4 class="wsub" id="wire-now-head">Right now</h4><div class="wgrid now" id="wire-now"></div><h4 class="wsub">From city hall and the National Capital Commission</h4><div class="wgrid" id="wire-city"></div></div></div></section>\n'
     import sections as S, front as F
-    for a,b in (('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',F.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',S.history(bar)),('@@GUIDE@@',S.guide(bar)+S.tenders(bar)+S.big(bar)+M.pages(bar))):
+    for a,b in (('@@FRONT@@',F.front(M,V,_re.sub(r'<img src="images/road.jpg"[^>]*alt="([^"]*)">',lambda m:V('road',1920,1200,m.group(1)),TRAFFIC_BAND),CASEBAND)),('@@CANAL@@',F.canal(bar,srcs)+F.flood(bar,srcs,rows)),('@@CITY@@',F.city(bar,M,SRC,HOLIDAY)),('@@HISTORY@@',S.history(bar)),('@@GUIDE@@',S.guide(bar)+S.tenders(bar)+S.big(bar)+M.pages(bar)+Q.pages(bar,srcs))):
         assert h.count(a)==1,a; h=h.replace(a,b)
     js="""<script>
 {
