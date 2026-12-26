@@ -329,6 +329,16 @@ footer p{max-width:440px}
  .almanac{grid-template-columns:1fr}.almanac .day{min-height:430px;padding-top:48px}.years{padding:44px 20px 52px}
  .mus>div{grid-template-columns:1fr;gap:4px}.eat{grid-template-columns:1fr}.eat article{min-height:0}.dig,.free,.walk{padding-top:52px;padding-bottom:56px}
 }
+/* tenders */
+
+.story .field .tgrid h1{padding:0;font-size:clamp(48px,7.4vw,118px)}.story .field .tgrid>div>p{padding:18px 0 0;font-size:clamp(20px,2vw,30px);line-height:1.34;font-weight:500}.story .field .tgrid .dated{font:600 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}.story .field .tgrid{padding:clamp(40px,5vw,80px) max(20px,3.9vw) 0}.story .field .tgrid .receipt p{padding:0;font:500 16px/1.4 "Schibsted Grotesk",Arial,sans-serif}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start}
+.receipt{background:#FFFDF8;color:var(--ink);padding:30px 26px 44px;font:500 16px/1.4 "Schibsted Grotesk",Arial,sans-serif;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),95% 100%,90% calc(100% - 14px),85% 100%,80% calc(100% - 14px),75% 100%,70% calc(100% - 14px),65% 100%,60% calc(100% - 14px),55% 100%,50% calc(100% - 14px),45% 100%,40% calc(100% - 14px),35% 100%,30% calc(100% - 14px),25% 100%,20% calc(100% - 14px),15% 100%,10% calc(100% - 14px),5% 100%,0 calc(100% - 14px))}
+.receipt h2{font-size:30px;line-height:1.05;text-align:center}.receipt p,.story .field .receipt p{padding:0;margin:4px 0 0;font:inherit;text-align:center;max-width:none}
+.receipt ol{list-style:none;margin:20px 0;padding:0;border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink)}
+.receipt li{display:grid;grid-template-columns:30px 1fr auto;gap:0 8px;padding:10px 0}.receipt li b{font-weight:700;font-size:18px}.receipt li em{grid-column:2;font-style:normal;color:#5A5450}.receipt li i{grid-column:3;grid-row:1;font-style:normal}
+.receipt .total b{font:400 54px/1 Gloock,Georgia,serif}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr;gap:28px}}
 /* every cover is labelled */
 .ill{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--ink);color:var(--cream);padding:5px 9px;font:600 13px/1.25 "Schibsted Grotesk",Arial,sans-serif}
 .s-desks .top,.wire figure{position:relative}
