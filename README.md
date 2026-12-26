@@ -22,6 +22,9 @@ To see it, open `index.html` in a browser. There is nothing to install.
 - Environment Canada data: free to reuse with the credit "Data Source: Environment and Climate Change Canada". Weather alerts are shown as issued and never reworded.
 - City news releases and web pages are not open data. We read them, report the facts in our own words, and link to the original. We do not copy their text or photos.
 - City news feed: `https://ottawa.ca/en/news.rss`. The wire shows its titles and dates with links to the city's pages. The feed also carries the full text of each notice; we never show or store it. The rules are in `WIRE.md`.
+- Ottawa Tourism photos and video: not used. They are free only for non-commercial promotion of the city, with credit, and may not be altered or changed with AI. A news site that carries ads needs written permission first.
+- Archive photographs: the City of Ottawa Archives treats photographs taken before 1949 as public domain. Check each record's rights line and credit the archive.
+- The almanac (`almanac.js`): one line per event, each with its source. Facts in our own words.
 - Other news outlets are tips only. We do not take their wording, headlines or pictures.
 
 ## Ledger Radio
