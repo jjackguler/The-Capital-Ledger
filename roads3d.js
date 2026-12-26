@@ -74,7 +74,7 @@ const V3=new T.Vector3();let t0=0,seen=true;new IntersectionObserver(e=>{seen=e[
 function frame(t){const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
  if(!calm){if(!drag&&t-hands>4000&&!sel)goal.y+=(Math.sin(t/11000)*.32-goal.y)*dt*.25;const a=1-Math.exp(-dt*2.1);for(const k in now)now[k]+=(goal[k]-now[k])*a}
  const d=now.d,cp=Math.cos(now.p),k=Math.max(.5,Math.pow(d/60,.78));U.k.value=k;
- C.position.set(now.x+Math.sin(now.y)*d*cp,Math.sin(now.p)*d,now.z+Math.cos(now.y)*d*cp);C.lookAt(now.x,0,now.z);S.fog.near=d*1.15;S.fog.far=d*3.1;U.fa.value=d*1.25;U.fb.value=d*3.1;
+ C.position.set(now.x+Math.sin(now.y)*d*cp,Math.sin(now.p)*d,now.z+Math.cos(now.y)*d*cp);C.lookAt(now.x,0,now.z);C.near=d*.2;C.far=d*7;C.updateProjectionMatrix();S.fog.near=d*1.15;S.fog.far=d*3.1;U.fa.value=d*1.25;U.fb.value=d*3.1;
  sun.position.set(now.x-d*.45,d*.8,now.z+d*.28);sun.target.position.set(now.x,0,now.z);const q=d*.75,sc=sun.shadow.camera;if(Math.abs(sc.right-q)>q*.04){sc.left=-q;sc.right=q;sc.top=q;sc.bottom=-q;sc.near=1;sc.far=d*3;sc.updateProjectionMatrix()}
  city.scale.y=1.7+Math.min(4.4,d/70);
  const cs=1.02*k*.92,off=.42*k*.82,spd=calm?0:dt*(1.6+d*.035);
