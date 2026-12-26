@@ -25,6 +25,7 @@ function card({desk,title,href,meta,ours,urgent,outside}){
 
 let items=[],origin='saved',stamp='';
 function paintCity(){
+ dispatchEvent(new CustomEvent('ledger:wire',{detail:W.rank(items,today())}));
  const box=$('#wire-city'),note=$('#wire-note');if(!box)return;
  // the city first: at most three of the eight cards are federal
  let fed=0;const list=W.rank(items,today()).filter(i=>!W.federal(i)||++fed<=3).slice(0,8);

@@ -8,6 +8,7 @@ To see it, open `index.html` in a browser. There is nothing to install.
 - `style.css`: layout, colour and type
 - `live.js`: live roads, weather, map, cameras and the radio player
 - `bulletin.js`: turns the live data into plain spoken lines
+- `now.js`: "Ottawa, right now" on the front page: the clock, sunrise and sunset, live roads and weather, the newest official notices, tonight's events and the next deadlines (`DUE`, one line each)
 - `snapshot.js`: saved data, shown only when the live feeds cannot be reached
 - `images/`: 3D illustrations made for this paper
 
@@ -30,7 +31,9 @@ To see it, open `index.html` in a browser. There is nothing to install.
 ## Pictures
 
 - Pictures are labelled on the picture itself: "Illustration". No exceptions, on every page and in every share image.
-- Most covers are 3D renders made by the scripts in `tools/`. `till.jpg`, `mail.jpg` and `bus.jpg` were generated with Google's Gemini image model (Nano Banana 3). Generated pictures are studio still lifes of objects on a plain ground: no people, no real places, no brands, no lettering. If a picture has to be counted or measured, it is built in 3D.
+- Two kinds. 3D renders made by the scripts in `tools/`, for anything that has to be counted or measured (the mugs, the desks, the crates). And everyday scenes made with Google's Gemini image model, for stories about daily life: `moving.jpg`, `lunchroom.jpg`, `desk1857.jpg`, `till.jpg`, `mail.jpg`, `bus.jpg`.
+- Everyday scenes look used: window light, wear, things left lying around. No coloured studio backdrops and no advertising gloss. Nobody is in them, and there is no real place, brand, sign or readable word.
+- New scenes are made in Google Flow, not on ElevenLabs.
 - We never make or alter a picture of a real event, place or person so that it can pass for a photograph.
 
 ## Ledger Radio

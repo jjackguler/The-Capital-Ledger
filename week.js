@@ -37,6 +37,7 @@ const EV=[
 ['2026-12-26','2027-01-02','','Magic of Lights','Wesley Clover Parks, by car','',0,T+'magic-of-lights'],
 ['2026-12-26','2027-01-03','','Winter Wonders','Canada Science and Technology Museum','',0,'https://ingenium.ca/']];
 const SAVED=[['2026-12-26','Cloudy','High plus 4','Cloudy. Wind southwest 30 km/h gusting to 50. High plus 4.'],['2026-12-27','Sun and cloud','High plus 4','A mix of sun and cloud. High plus 4.'],['2026-12-28','Chance of snow','High plus 3','Cloudy with 40 percent chance of snow. High plus 3.'],['2026-12-29','Snow likely','High plus 1','Cloudy with 60 percent chance of snow. High plus 1.'],['2026-12-30','Sun and cloud','High minus 5','A mix of sun and cloud. High minus 5.'],['2026-12-31','Chance of flurries','High minus 5','A mix of sun and cloud with 40 percent chance of flurries. High minus 5.'],['2027-01-01','Chance of flurries','High minus 5','A mix of sun and cloud with 40 percent chance of flurries. High minus 5.']];
+globalThis.Week={EV};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const today=Bulletin.localNow().slice(0,10),at=d=>new Date(d+'T12:00:00Z'),plus=(d,n)=>{const x=at(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};

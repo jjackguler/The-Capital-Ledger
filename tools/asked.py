@@ -17,11 +17,12 @@ def rows(c,l,m,f): return '<div class="rows">'+''.join(f'<div>{a}<span><i style=
 def jobs(bar,srcs):
     assert (37+10)*500==23500 and round(684.1-18.5,1)==665.6
     return f'''<main class="view tale" id="v-jobs" hidden>
-{F.cover('jobs',bar,im('cups',CUPS),*F.S['jobs'])}
-<article class="read"><p>Count the mugs. Together they are the people Ottawa’s workforce gained in a year, 500 to a mug. The 37 full ones match the jobs the area added. The ten empty ones match the rise in people looking for work and not finding it.</p>
-<p>That is the story inside a table Statistics Canada released on December 4. On the Ontario side of the Ottawa–Gatineau area, about 684,100 people were working in November, or 18,500 more than a year earlier. But the labour force grew by 23,600. About 57,200 people were out of work and looking, up by 5,000.</p>
+{F.cover('jobs',bar,F.G['jobs'],*F.S['jobs'],' lived')}
+<article class="read"><p>The explanation sits in a table Statistics Canada released on December 4. On the Ontario side of the Ottawa–Gatineau area, about 684,100 people were working in November, or 18,500 more than a year earlier. But the labour force grew by 23,600. About 57,200 people were out of work and looking, up by 5,000.</p>
 <p>The result is an unemployment rate of 7.7 per cent, according to the agency. It was 7.3 per cent a month before and a year before.</p>
-<h2>Isn’t it getting better?</h2>
+</article>
+<figure class="count"><div class="pic"><img src="images/cups.jpg" width="1120" height="1120" alt="{CUPS}" loading="lazy"></div><figcaption><h2>Count the mugs</h2><p>Together they are the people Ottawa’s workforce gained in a year, 500 to a mug. The 37 full ones match the jobs the area added. The ten empty ones match the rise in people looking for work and not finding it.</p></figcaption></figure>
+<article class="read"><h2>Isn’t it getting better?</h2>
 <p>Across Canada, yes. The national rate fell to 6.4 per cent in November. The agency gives an unhappy reason for part of the drop: fewer people were searching. In Ontario the rate hardly moved, at 7.2 per cent.</p>
 <h2>Out of work, by city</h2>
 {rows('#1B7354',[('Hamilton',8.3),('Ottawa, Ontario side',7.7),('Toronto',7.4),('Montréal',6.9),('Calgary',6.9),('Gatineau, Quebec side',6.4),('Québec City',3.7)],8.3,lambda v:f'{v}%')}
@@ -37,7 +38,7 @@ def rent(bar,srcs):
     assert 2380-1730==650 and 650*12==7800
     d=lambda v:f'${v:,}'
     return f'''<main class="view tale" id="v-rent" hidden>
-{F.cover('rent',bar,im('keys',KEYS),*F.S['rent'])}
+{F.cover('rent',bar,F.G['rent'],*F.S['rent'],' lived')}
 <article class="read"><p>Early in 2025, a two-bedroom apartment in Ottawa was advertised for $2,490 a month on average. A year later it was $2,350, a drop of 5.6 per cent, according to Statistics Canada.</p>
 <p>Then it turned. The spring figure was $2,360. The latest, for July to September, is $2,380.</p>
 <h2>What the listings ask in Ottawa</h2>
@@ -107,6 +108,7 @@ GROC=('groceries','#0B2A3B','cream',*F.S['groceries'],
  [('Statistics Canada: Consumer Price Index, November 2026',SC+'261214/dq261214a-eng.htm')])
 def pages(bar,srcs): return '\n'.join(f(bar,srcs) for f in (jobs,rent,recalls,robots))
 CSS='''/* questions put to public numbers */
+.count{margin:0;padding:clamp(20px,3vw,48px) max(20px,3.9vw) 0;display:grid;grid-template-columns:1.2fr 1fr;gap:28px max(32px,3.9vw);align-items:end;max-width:1240px}.count .pic{position:relative}.count img{display:block;width:100%;height:auto}.count h2{font-size:clamp(30px,3vw,46px)}.count p{margin-top:12px;font-size:clamp(19px,1.6vw,23px);line-height:1.45}@media(max-width:700px){.count{grid-template-columns:1fr}}
 .rec{list-style:none;margin:0;padding:clamp(28px,3vw,48px) max(20px,3.9vw) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px max(28px,2.6vw)}
 .rec li{border-top:3px solid #B3260F;padding-top:14px;display:flex;flex-direction:column}.rec h3{font-size:27px;line-height:1.14}.rec .by{font:600 16px/1.4 "Schibsted Grotesk",Arial,sans-serif;margin-top:6px;color:#4A403A}
 .rec dl{margin:14px 0 14px;font-size:18px;line-height:1.4}.rec dt{font:700 16px/1.3 "Schibsted Grotesk",Arial,sans-serif;margin-top:10px}.rec dd{margin:2px 0 0;overflow-wrap:anywhere}.rec a{margin-top:auto;font:700 17px/1.3 "Schibsted Grotesk",Arial,sans-serif;color:#B3260F;text-underline-offset:4px}

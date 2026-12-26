@@ -20,12 +20,12 @@ def city(bar,stories,wire,holiday):
 '''
 
 def history(bar):
+    import front as F
     dig=[('City of Ottawa Archives','https://ottawa.ca/en/arts-heritage-and-events/city-ottawa-archives/collections-and-research','Photographs, council records and maps. The archives treat photographs taken before 1949 as public domain.'),
          ('Historical Society of Ottawa','https://www.historicalsocietyottawa.ca/','Articles on the city’s past, many by James Powell, who also writes the blog Today in Ottawa’s History.'),
          ('Library and Archives Canada','https://library-archives.canada.ca/eng','The national collection, including William Topley’s photographs of the young capital.')]
     return f'''<main class="view history" id="v-history" hidden>
-<section class="split navy">{bar}<img src="images/letters.jpg" width="1400" height="1400" alt="Seen from above: five cream envelopes on a navy ground. Only the middle one carries a red wax seal.">
-<div><h1>Five cities made their case. One letter settled it.</h1><p>The Queen’s answer came in a letter dated December 31, 1857. She had picked the town almost nobody voted for.</p></div></section>
+<section class="shead lived">{bar}<div class="pic">{F.G['history'].replace(' loading="lazy"','')}</div><div class="hd1"><h1>Five cities made their case. One letter settled it.</h1><p>The Queen’s answer came in a letter dated December 31, 1857. She had picked the town almost nobody voted for.</p></div></section>
 <article class="read">
 <p>Canada’s politicians could not agree on where to put themselves. Kingston had been the capital, then Montreal, until a mob burned the Parliament there. After that the government shuttled between Toronto and Quebec City.</p>
 <p>In 1857 they gave up and asked Queen Victoria. The governor general, Sir Edmund Head, invited five mayors to send in their arguments.</p>

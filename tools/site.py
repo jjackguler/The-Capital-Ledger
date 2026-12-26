@@ -67,7 +67,7 @@ PAGES=''
 for i,(k,c,t,h,d,ps_,sr) in enumerate(ST):
     n=ST[(i+1)%len(ST)]
     if k in F.G:
-        PAGES+=f'<main class="view tale" id="v-{k}" hidden>{F.cover(k,bar,F.G[k].replace(' loading="lazy"',''),h,d)}<article class="read">{ps(ps_)}</article>{srcs(sr)}<a class="next" href="#{n[0]}">Next: {n[3]}</a></main>\n'; continue
+        PAGES+=f'<main class="view tale" id="v-{k}" hidden>{F.cover(k,bar,F.G[k].replace(' loading="lazy"',''),h,d,' lived')}<article class="read">{ps(ps_)}</article>{srcs(sr)}<a class="next" href="#{n[0]}">Next: {n[3]}</a></main>\n'; continue
     PAGES+=f'<main class="view story" id="v-{k}" hidden><div class="field" style="background:{c};color:{INK[t]}">{bar}<h1>{h}</h1><p>{d}</p><p class="dated">Saturday, December 26, 2026</p></div><article class="read">{ps(ps_)}</article>{srcs(sr)}<a class="next" href="#{n[0]}">Next: {n[3]}</a></main>\n'
 VIEWS=''.join(f",{k}:{h!r}" for k,_,_,h,_,_,_ in ST)
 rowsH=[('Garbage and recycling','Regular pickup','Regular pickup','No pickup. It happens Saturday'),('Buses and O-Train','Holiday service','Free after 6 p.m. Line 1 runs to 2 a.m., then night buses','Holiday service'),('City-run museums','Closed','Not on the city’s closed list','Closed'),('ServiceOttawa counters','Closed','Not on the city’s closed list','Closed'),('3-1-1','Urgent matters only','Not on the city’s list of changes','Urgent matters only'),('Free parking','None','City Hall and Dalhousie garage, from 4 p.m.','Until 7 a.m.')]
@@ -176,6 +176,7 @@ html=f'''<!DOCTYPE html>
 <script src="week.js"></script>
 <script type="module" src="hot.js"></script>
 <script src="wire-rules.js"></script>
+<script src="now.js"></script>
 <script src="wire.js"></script>
 <script src="live.js"></script>
 <script>
