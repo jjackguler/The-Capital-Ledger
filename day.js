@@ -13,6 +13,7 @@ const N=['no','one','two','three','four','five','six','seven','eight','nine','te
 const ORD=['first','second','third','fourth','fifth','sixth','seventh','last'],money=v=>'$'+v.toFixed(2);
 
 function hockey(h){
+ if(!['OTT','TOR'].every(c=>h.table?.some(t=>t.code===c))||!h.games||!h.next)throw Error('part of the record is missing');
  const T=h.table,o=T.findIndex(t=>t.code==='OTT'),l=T.findIndex(t=>t.code==='TOR'),O=T[o],L=T[l];
  const lead=`The Senators are ${ORD[o]}. The Leafs are ${ORD[l]}.`;
  put('.op-sports h1',lead);put('a[data-day=lead]',lead);

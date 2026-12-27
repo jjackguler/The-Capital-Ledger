@@ -17,6 +17,11 @@ To see it, open `index.html` in a browser. There is nothing to install.
 - Roads and cameras: City of Ottawa, https://traffic.ottawa.ca/en/opendata, no key needed. The city asks developers who use camera images to register.
 - Weather: Environment and Climate Change Canada, https://api.weather.gc.ca
 
+- The morning figures: Senators scores, Atlantic standings and next games from the NHL's public feed, the policy rate and the US dollar from the Bank of Canada. `.github/workflows/day.yml` runs `day/build.mjs` three times each morning, because GitHub may start late, and keeps `day.json` on the `day` branch. `day.js` draws the Sports and Money pages from it. Headlines follow the numbers. If a source fails, the last good figures stay with their own date and the run shows as failed.
+- Still typed by hand: the Charge and 67's tables (their leagues' feeds need a key), and the event list in `week.js`.
+- `saved.js`, `day/saved.js` and `radio/saved/` are copies for when the live sources cannot be reached, as in a private preview. `node tools/save.mjs` refreshes them from the `day`, `radio` and `wire` branches.
+- A sentence about a coming date can carry `data-until="2027-01-27"`; it leaves the page the day after.
+
 ## Sources and rights
 
 - City road data and other City of Ottawa open data: free to reuse, also commercially, with credit, under the city's Open Data Licence.
@@ -30,10 +35,11 @@ To see it, open `index.html` in a browser. There is nothing to install.
 
 ## Pictures
 
-- Pictures are labelled on the picture itself. No exceptions, on every page and in every share image.
+- Every picture is labelled with a small grey line directly underneath it. No exceptions, on every page and in every share image.
 - Two kinds. 3D renders made by the scripts in `tools/`, for anything that has to be counted or measured (the mugs, the desks, the crates). And everyday scenes made with Google's Gemini image model, for stories about daily life: `moving.jpg`, `lunchroom.jpg`, `desk1857.jpg`, `till.jpg`, `mail.jpg`, `bus.jpg`, `tap.jpg`, `platform.jpg`, `tracks.jpg`, `lot.jpg`, `table.jpg`.
 - Objects and drawings from Google Flow: `skateway.webp` (a drawing) and `o-tap`, `o-printer`, `o-wax` (objects cut out by `tools/cut.py`). The text runs around them or inside them: see `tools/page1.py`.
-- The label says how a picture was made: "Illustration" for our 3D renders, "AI illustration" for a drawing, "AI image" for anything that could be taken for a photograph.
+- The label says how a picture was made: "Illustration: The Capital Ledger, made with AI" for anything from an image model, "Illustration: The Capital Ledger" for our 3D renders. Never "stock": a reader would take it for a real photograph.
+- The footer tells readers how AI pictures are used. Keep it true: change it together with the pictures.
 - Everyday scenes look used: window light, wear, things left lying around. No coloured studio backdrops and no advertising gloss. Nobody is in them, and there is no real place, brand, sign or readable word.
 - New scenes are made in Google Flow, not on ElevenLabs.
 - We never make or alter a picture of a real event, place or person so that it can pass for a photograph.
@@ -44,7 +50,7 @@ Every 10 minutes from 5 a.m. to midnight, `.github/workflows/radio.yml` runs `ra
 
 The voice is Kokoro, a free open model (Apache 2.0) that runs on the GitHub machine itself through `radio/voice.py`. It needs no key and spends no credits. If the live station cannot be reached, the page plays the recording in `radio/saved/`, line by line, and says when it was made. The page never uses the voice built into the listener’s phone.
 
-A line is voiced once and reused. Reports can be 10 to 20 minutes old, because GitHub does not promise exact times. To use ElevenLabs instead, set the repository variable `RADIO_ENGINE` to `elevenlabs` and add the secret `ELEVENLABS_API_KEY`; `RADIO_DAILY_CHARS` then limits the spending. Never put a key in a file.
+A line is voiced once and reused. GitHub does not promise exact times: in December 2026 the job really ran every three to five hours. A bulletin up to 14 hours old is played with the time it was read; under 50 minutes it counts as on air. To use ElevenLabs instead, set the repository variable `RADIO_ENGINE` to `elevenlabs` and add the secret `ELEVENLABS_API_KEY`; `RADIO_DAILY_CHARS` then limits the spending. Never put a key in a file.
 
 The headlines the radio reads are in `NEWS` in `bulletin.js`. Each has an end date and drops out on its own.
 

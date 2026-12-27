@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '4-59/10 0-4,10-23 * * *'
   push:
-    branches: [main, claude/daily-figures]
+    branches: [main]
     paths: [bulletin.js, radio/build.mjs, radio/voice.py, .github/workflows/radio.yml]
   workflow_dispatch:
 permissions:

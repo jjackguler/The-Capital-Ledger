@@ -175,7 +175,7 @@ html=f'''<!DOCTYPE html>
 {SHOPS}
 {PAGES}
 <div class="player" role="region" aria-label="Ledger Radio" hidden><b>Ledger Radio</b><p></p>{LISTEN}</div>
-<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The drawings and scenes were made for this paper, in 3D software or with AI, and each says so. The photographs are real. They were shared under free licences, and each carries its photographer’s name.</p>@@PHOTOS@@</div></footer>
+<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The photographs are real. They were shared under free licences, and each carries its photographer’s name.</p><h2 id="ai-pictures">How we use AI pictures</h2><p>We use AI pictures where another paper would buy a stock photo: a tap, an empty lunchroom, a snowplow. Each one says so underneath. We never use AI to make a picture of a real person, or to show a real event as if we had been there. Anyone you see in a drawing is invented. Scenes that count something, such as rows of mugs or crates, are built in 3D software.</p>@@PHOTOS@@</div></footer>
 
 <script src="bulletin.js"></script>
 <script src="snapshot.js"></script>
@@ -250,7 +250,7 @@ html=html.replace('@@PHOTOS@@','<details class="pcs"><summary>Photo credits</sum
 _i=html.index('<section class="index">'); html=html[:_i]+'<section class="tdy-w"><div class="tdy" id="today-ph"></div></section>\n'+html[_i:]
 import archive; archive.build('archive-paths.txt','archive-captions.txt','/home/claude/the-capital-ledger/archive.js')
 # every cover says what it is, on the picture itself
-ILL='<span class="ill">Illustration</span>'; AI_P='<span class="ill">AI image</span>'; AI_D='<span class="ill">AI illustration</span>'
+ILL='<span class="ill">Illustration: The Capital Ledger</span>'; AI_P='<span class="ill">Illustration: The Capital Ledger, made with AI</span>'; AI_D='<span class="ill">Illustration: The Capital Ledger, made with AI</span>'
 html,nv=_re.subn(r'(<video class="cover".*?</video>)',lambda m:m.group(1)+ILL,html,flags=_re.S)
 html,ni=_re.subn(r'(<img (?:class="chair" )?src="(?:images/|tiles/)[^"]+"[^>]*>)',lambda m:m.group(1)+(AI_D if _re.search(r'skateway|/d-',m.group(1)) else AI_P if _re.search(r'/(moving|lunchroom|desk1857|till|mail|bus|tap|platform|tracks|lot|table)\.jpg|/o-',m.group(1)) else ILL),html)
 print('labels:',nv,'videos,',ni,'pictures')
