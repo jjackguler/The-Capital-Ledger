@@ -22,6 +22,10 @@ To see it, open `index.html` in a browser. There is nothing to install.
 - `saved.js`, `day/saved.js` and `radio/saved/` are copies for when the live sources cannot be reached, as in a private preview. `node tools/save.mjs` refreshes them from the `day`, `radio` and `wire` branches.
 - A sentence about a coming date can carry `data-until="2027-01-27"`; it leaves the page the day after.
 
+## The private address
+
+https://the-capital-ledger-git-live-jjackgulers-projects.vercel.app opens only for the owner, signed in to Vercel (Vercel Authentication on every deployment). It shows the `live` branch. The Vercel project is not linked to this repository, so a push does not deploy by itself: push to `live`, then create a preview deployment from that branch. Do not create a production deployment or turn the protection off without the owner's word.
+
 ## Sources and rights
 
 - City road data and other City of Ottawa open data: free to reuse, also commercially, with credit, under the city's Open Data Licence.
