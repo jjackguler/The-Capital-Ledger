@@ -715,3 +715,7 @@ footer{padding:34px max(20px,3.9vw) 40px;background:#fff;color:var(--ink);margin
 .chair+.ill{position:absolute;top:106vw;left:50vw;z-index:1}
 @media(max-width:700px){.chair+.ill{top:auto;bottom:calc(-14vw - 26px);left:12vw}}
 footer .aip{max-width:440px}footer .aip h2{font-size:22px;line-height:1.2;margin:0 0 6px}footer .wrap{align-items:flex-start}footer .wrap>details{flex-basis:100%}
+/* Sports opens with the puck alone: headline on the left, the hole in the page on the right. */
+.op-sports{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 3vw;align-items:start}.op-sports .hh,.op-sports .dk{position:static;width:auto}.op-sports .dk{max-width:24em}
+.op-sports .art{height:auto}.op-sports .art>img.hole{position:static;display:block;width:100%;height:auto;max-width:681px;margin:0 auto}.op-sports .hole+.ill{display:block;position:static}
+@media(max-width:700px){.op-sports{display:block}.op-sports .art{height:auto!important}.op-sports .art .hole{width:84%!important}}
