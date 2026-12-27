@@ -175,7 +175,7 @@ html=f'''<!DOCTYPE html>
 {SHOPS}
 {PAGES}
 <div class="player" role="region" aria-label="Ledger Radio" hidden><b>Ledger Radio</b><p></p>{LISTEN}</div>
-<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The photographs are real. They were shared under free licences, and each carries its photographer’s name.</p><h2 id="ai-pictures">How we use AI pictures</h2><p>We use AI pictures where another paper would buy a stock photo: a tap, an empty lunchroom, a snowplow. Each one says so underneath. We never use AI to make a picture of a real person, or to show a real event as if we had been there. Anyone you see in a drawing is invented. Scenes that count something, such as rows of mugs or crates, are built in 3D software.</p>@@PHOTOS@@</div></footer>
+<footer>{M.FOOT}<div class="wrap"><b>The Capital Ledger</b><p>Design sample. The stories were drafted with AI from public reports and no editor has reviewed them. The photographs are real. They were shared under free licences, and each carries its photographer’s name.</p><div class="aip"><h2 id="ai-pictures">How we use AI pictures</h2><p>We use AI pictures where another paper would buy a stock photo: a tap, an empty lunchroom, a snowplow. Each one says so underneath. We never use AI to make a picture of a real person, or to show a real event as if we had been there. Anyone you see in a drawing is invented. Scenes that count something, such as rows of mugs or crates, are built in 3D software.</p></div>@@PHOTOS@@</div></footer>
 
 <script src="bulletin.js"></script>
 <script src="snapshot.js"></script>

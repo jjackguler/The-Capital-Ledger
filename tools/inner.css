@@ -188,8 +188,11 @@ footer{padding:34px max(20px,3.9vw) 40px;background:#fff;color:var(--ink);margin
 .trio .fig{flex-direction:column}
 @media(max-width:700px){.op .ill,.top1 .ill{padding-right:20px;font-size:12px}}
 .top1 .ill{padding-bottom:0}@media(min-width:701px){.top1{padding-bottom:26px}.top1 .art{position:static}.top1 .ill{position:absolute;right:0;bottom:0}}
-.shead .pic .ill{padding-left:max(20px,3.9vw)}.shead.lived .pic .ill{padding-left:0}.s-desks>.ill{position:absolute;right:20px;bottom:10px}
+.shead .pic .ill{padding-left:max(20px,3.9vw)}.shead.lived .pic .ill{padding-left:0}
 .op-sports .art .shooter{bottom:24px}.op-sports .ill{position:absolute;right:0;bottom:0}
 .trio .fig{align-items:flex-start;justify-content:flex-end;height:auto;min-height:calc(13vw + 44px)}.trio .fig img{max-height:13vw}.trio .fig .ill{text-align:left;min-height:41px}
 @media(max-width:700px){.trio .fig{min-height:0}.trio .fig img{max-height:170px}.trio .fig .ill{min-height:0}}
 @media(max-width:700px){.shead.lived .pic .ill{padding-left:20px}}
+.chair+.ill{position:absolute;top:106vw;left:50vw;z-index:1}
+@media(max-width:700px){.chair+.ill{top:auto;bottom:calc(-14vw - 26px);left:12vw}}
+footer .aip{max-width:440px}footer .aip h2{font-size:22px;line-height:1.2;margin:0 0 6px}footer .wrap{align-items:flex-start}footer .wrap>details{flex-basis:100%}
