@@ -1,0 +1,30 @@
+name: The morning figures
+# Before breakfast in Ottawa: scores, standings, the Bank of Canada's rate and the US dollar, kept on the day branch.
+# GitHub starts scheduled jobs late or skips them, so there are three tries. Each one reads everything again.
+on:
+  schedule:
+    - cron: '11 9 * * *'
+    - cron: '41 10 * * *'
+    - cron: '11 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, claude/daily-figures]
+    paths: ['day/build.mjs', '.github/workflows/day.yml']
+permissions:
+  contents: write
+concurrency: {group: day, cancel-in-progress: false}
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the figures and publish them to the day branch
+        run: |
+          git fetch --depth 1 origin day && git worktree add day-out FETCH_HEAD || mkdir -p day-out
+          node day/build.mjs
+          rm -rf day-out/.git && cd day-out && git init -q -b day && git add -A
+          git -c user.name='The morning figures' -c user.email='day@users.noreply.github.com' commit -qm "Figures read $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" day
+      - name: Say so if a source failed
+        run: test ! -f day-errors.txt || { cat day-errors.txt; exit 1; }
