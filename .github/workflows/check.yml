@@ -4,17 +4,7 @@ permissions: {contents: read}
 jobs:
   c:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          (python3 -m http.server 8123 --bind 127.0.0.1 >/dev/null 2>&1 &)
-          npm i --silent --prefix /tmp/x playwright-core
-          cat > /tmp/x/a.js <<'J'
-          const {chromium}=require('playwright-core');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({viewport:{width:390,height:844}});const bad=[];p.on('requestfailed',r=>{if(!/127\.0/.test(r.url()))bad.push(r.url().slice(0,90)+' '+r.failure().errorText)});p.on('pageerror',e=>bad.push('ERR '+e.message));
-          await p.goto('http://127.0.0.1:8123/');await p.waitForTimeout(9000);
-          const t=s=>p.evaluate(s=>[...document.querySelectorAll(s)].slice(0,3).map(n=>n.textContent.trim().slice(0,170)),s);
-          for(const s of ['.when','.sky-now','.roads-now','#wire-note','.wk-src','[data-day=nhl]','[data-day=bank]','#wire-now-head','#now li'])console.log('LIVE',s,JSON.stringify(await t(s)));
-          await p.evaluate(()=>{HTMLMediaElement.prototype.play=function(){return new Promise(()=>{})};document.querySelector('.listen').click()});await p.waitForTimeout(3000);console.log('LIVE radio',JSON.stringify(await t('.air-note')),JSON.stringify(await t('.player p')));console.log('LIVE bad',JSON.stringify(bad));await b.close()})()
-          J
-          cd /tmp/x && timeout 60 node a.js
+          for h in the-capital-ledger the-capital-ledger-jjackgulers-projects the-capital-ledger-git-live-jjackgulers-projects the-capital-ledger-kdw3fiap9-jjackgulers-projects; do for p in / /day.js /images/o-tap.webp; do echo "RESULT $h $p $(curl -s -o b.txt -w '%{http_code}' https://$h.vercel.app$p) ledger=$(grep -aci 'capital ledger' b.txt)"; done; done
