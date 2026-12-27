@@ -1,0 +1,9 @@
+tools
+drafts
+film
+wire
+day/build.mjs
+radio/build.mjs
+radio/voice.py
+*.md
+.github
