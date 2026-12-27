@@ -8,7 +8,7 @@ on:
     - cron: '11 12 * * *'
   workflow_dispatch:
   push:
-    branches: [main, claude/daily-figures]
+    branches: [main]
     paths: ['day/build.mjs', '.github/workflows/day.yml']
 permissions:
   contents: write

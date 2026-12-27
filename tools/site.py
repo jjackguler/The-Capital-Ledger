@@ -179,6 +179,7 @@ html=f'''<!DOCTYPE html>
 
 <script src="bulletin.js"></script>
 <script src="snapshot.js"></script>
+<script src="saved.js"></script>
 <script src="radio/saved.js"></script>
 <script src="cases.js"></script>
 <script src="zones.js"></script>
@@ -188,6 +189,8 @@ html=f'''<!DOCTYPE html>
 <script src="week.js"></script>
 <script type="module" src="hot.js"></script>
 <script src="wire-rules.js"></script>
+<script src="day/saved.js"></script>
+<script src="day.js"></script>
 <script src="now.js"></script>
 <script src="wire.js"></script>
 <script src="roads3d.js"></script>

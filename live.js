@@ -16,35 +16,40 @@ async function roads(){
 async function sky(){
  state.weather=B.readSky(await json(SKY));state.skyLive=true;
 }
+// out of reach of the city: the copy the radio job made, if it is newer than the one that ships with the paper
+async function latest(){try{const s=await json(STATION+'snapshot.json?t='+Math.floor(Date.now()/3e5));if(s.at>SNAPSHOT.at&&s.events)Object.assign(SNAPSHOT,s,{weather:s.weather||SNAPSHOT.weather})}catch{}}
 function useSnapshot(){state.now=SNAPSHOT.at;settle(SNAPSHOT.events.map(a=>make(...a)));state.weather=SNAPSHOT.weather}
 
 const script=()=>B.script({now:state.now,events:state.events,weather:state.weather,live:state.live});
 
 /* ---- Ledger Radio ----
    radio/build.mjs voices the bulletin and publishes a playlist with a start time and the length of every line.
-   Everyone joins at the same point, as with any radio station. With no fresh playlist we play the last recording. */
+   GitHub starts the job when it likes, often hours apart. A playlist under 50 minutes old is on air: everyone joins at the same point.
+   An older one from the same half day is played from the top, with the time it was read. Beyond that we play the recording that ships with the paper. */
 const STATION='https://raw.githubusercontent.com/jjackguler/The-Capital-Ledger/radio/';
 let on=false,turn=0,lines=[],shown=[],cast=null,au=new Audio();
 const blobs=new Map(),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clip=async f=>{if(!blobs.has(f))blobs.set(f,fetch(STATION+f).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))));try{return await blobs.get(f)}catch(e){blobs.delete(f);throw e}};
-async function tune(){try{const p=await json(STATION+'playlist.json?t='+Math.floor(Date.now()/60000));cast=p.lines?.length&&Date.now()-p.started<50*60000?p:null}catch{cast=null}return cast}
+async function tune(){try{const p=await json(STATION+'playlist.json?t='+Math.floor(Date.now()/60000));const age=(Date.now()-p.started)/6e4;p.late=age>50;cast=p.lines?.length&&age<14*60?p:null}catch{cast=null}return cast}
 const note=t=>document.querySelectorAll('.air-note').forEach(n=>n.textContent=t);
 function ui(){document.body.classList.toggle('on-air',on);document.querySelectorAll('.listen').forEach(b=>{b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Stop':'Listen'});$('.player').hidden=!on}
 function mark(i){document.querySelectorAll('#script p').forEach((p,k)=>p.classList.toggle('now',k===i));const l=lines[i];$('.player p').textContent=l?l[1]:'';document.querySelectorAll('[data-e]').forEach(n=>n.classList.toggle('now',!!l?.[2]&&n.dataset.e==l[2]));dispatchEvent(new CustomEvent('ledger:line',{detail:l?{part:l[0],text:l[1],event:l[2]}:null}))}
 const play=(src,from)=>new Promise((ok,no)=>{au.src=src;au.onended=ok;au.onerror=()=>no(Error('audio'));au.onloadedmetadata=()=>{if(from>0)au.currentTime=Math.min(from,Math.max(0,au.duration-.05))};au.play().catch(no)});
+const aged=p=>note(p.late?`This bulletin was read ${when(p.at)}. The roads may have changed since; the list on the Traffic page is newer.`.replace('..','.'):'');
+const when=t=>(t.slice(0,10)===localNow().slice(0,10)?'today':B.day(t,localNow()))+' at '+clock(t);
 async function station(id){
  let p=cast; lines=p.lines.map(l=>[l.part,l.text,l.event]);paintScript();
- const total=p.lines.reduce((n,l)=>n+l.secs+.45,0); let at=((Date.now()-p.started)/1000)%total,i=0;
+ const total=p.lines.reduce((n,l)=>n+l.secs+.45,0); let at=p.late?0:((Date.now()-p.started)/1000)%total,i=0; aged(p);
  while(at>p.lines[i].secs+.45&&i<p.lines.length-1){at-=p.lines[i].secs+.45;i++}
  while(on&&id===turn){
   mark(i); clip(p.lines[(i+1)%p.lines.length].file).catch(()=>{});
   try{await play(await clip(p.lines[i].file),at)}catch{if(!on||id!==turn)return;await wait(400)}
   at=0; await wait(450); i++;
-  if(i>=p.lines.length){i=0;const q=await tune();if(q){p=q;lines=p.lines.map(l=>[l.part,l.text,l.event]);if(on&&id===turn)paintScript()}}
+  if(i>=p.lines.length){i=0;const q=await tune();if(q){p=q;aged(p);lines=p.lines.map(l=>[l.part,l.text,l.event]);if(on&&id===turn)paintScript()}}
  }
 }
 // No radio signal: play the recording that ships with the paper, line by line, so the map can follow it.
-async function saved(id){const L=globalThis.SAVED_RADIO;if(!L)return false;lines=L.map(l=>[l.part,l.text,l.event]);paintScript();note('You are hearing a recording from December 26, 12:01 p.m. The live station is out of reach.');
+async function saved(id){const S=globalThis.SAVED_RADIO,L=S?.lines;if(!L)return false;lines=L.map(l=>[l.part,l.text,l.event]);paintScript();note(`You are hearing the bulletin read ${when(S.at)}. The live station is out of reach from here.`.replace('..','.'));
  for(let i=0;i<L.length;i++){mark(i);if(L[i+1])new Audio(L[i+1].file).preload='auto';try{await play(L[i].file,0)}catch{if(!on||id!==turn)return true;if(!i){note('');mark(-1);return false}}if(!on||id!==turn)return true;await wait(300)}
  return true}
 async function start(){
@@ -103,7 +108,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#kinds button');
 const CAMS=[[118,'417 at Kanata Avenue'],[158,'417 near Pinecrest'],[161,'417 near Carling'],[162,'417, Holland to Parkdale'],[164,'417 near Lees'],[167,'417 at the 174 split'],[85,'174 at Trim'],[64,'Rideau at Sussex']];
 function cams(){const b=$('#cams');if(!b||!state.live)return;$('#cam-wrap').hidden=false;if(!b.children.length)CAMS.forEach(([id,n])=>{const f=el('figure'),i=el('img');i.alt='Traffic camera: '+n;i.width=640;i.height=480;i.dataset.id=id;f.append(i,el('figcaption','',n));b.append(f)});
  if(document.hidden||$('#v-traffic').hidden)return;b.querySelectorAll('img').forEach(i=>{const n=new Image();n.onload=()=>i.src=n.src;n.src=`https://traffic.ottawa.ca/camera?id=${i.dataset.id}&t=${Date.now()}`})}
-async function refresh(){const [a]=await Promise.allSettled([roads(),sky()]);if(a.status==='rejected'&&!state.live)useSnapshot();paint();cams()}
+async function refresh(){const [a]=await Promise.allSettled([roads(),sky()]);if(a.status==='rejected'&&!state.live){await latest();const w=state.skyLive&&state.weather;useSnapshot();if(w)state.weather=w}paint();cams()}
 useSnapshot();paint();
 refresh().then(async()=>{if(state.live)try{state.cams=(await json(CITY+'camera')).cameras;paintMap()}catch{}});
 setInterval(()=>{if(state.live&&(!document.hidden||on))refresh()},60000);

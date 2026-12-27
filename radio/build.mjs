@@ -17,8 +17,9 @@ const old=async(f,d)=>{try{return JSON.parse(await readFile(`${OUT}/${f}`,'utf8'
 await mkdir(`${OUT}/clips`,{recursive:true});
 const now=B.localNow(), today=now.slice(0,10);
 // no road data, no bulletin: an old one would mislead drivers
-const events=B.events(B.readEvents(await get('https://traffic.ottawa.ca/map/service/events?accept-language=en')),now);
-const weather=await get('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-118?f=json&lang=en').then(B.readSky).catch(e=>(console.log('Weather skipped:',e.message),null));
+const city=B.rows(await get('https://traffic.ottawa.ca/map/service/events?accept-language=en')), events=B.events(city.map(a=>B.make(...a)),now);
+const sky=await get('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-118?f=json&lang=en').catch(e=>(console.log('Weather skipped:',e.message),null)), weather=sky&&B.readSky(sky);
+const forecast=(sky?.properties?.forecastGroup?.forecasts||[]).map(f=>[f.period?.textForecastName?.en||'',f.textSummary?.en||'']);
 const spend=await old('spend.json',{}); if(spend.day!==today)Object.assign(spend,{day:today,chars:0});
 const have=new Set(await readdir(`${OUT}/clips`)), lines=[], name=t=>createHash('sha1').update(`${VOICE}|${MODEL}|${t}`).digest('hex').slice(0,16)+'.mp3', said=B.script({now,events,weather});
 if(!PAID){const todo=said.filter(l=>!have.has(name(l[1]))).map(([part,text])=>({part,text,file:`${OUT}/clips/${name(text)}`}));
@@ -40,4 +41,5 @@ const seen=await old('seen.json',{}), t=Date.now(); lines.forEach(l=>seen[l.file
 for(const f of have)if(t-(seen[f]||0)>3*864e5){await unlink(`${OUT}/clips/${f}`).catch(()=>{});delete seen[f]}
 await writeFile(`${OUT}/seen.json`,JSON.stringify(seen)); await writeFile(`${OUT}/spend.json`,JSON.stringify(spend));
 await writeFile(`${OUT}/playlist.json`,JSON.stringify({started:t,at:now,lines}));
+await writeFile(`${OUT}/snapshot.json`,JSON.stringify({at:now,weather,forecast,events:city}));   // for a browser that cannot reach the city or the weather office
 console.log(`On air at ${now}: ${lines.length} lines, ${spend.chars} new characters today.`);

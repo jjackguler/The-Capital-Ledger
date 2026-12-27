@@ -1,6 +1,7 @@
 // Seven days: the forecast and what is on. Also the small pickers on Near you, Health and Schools.
 // Events were gathered on December 26, 2026. A day that has passed drops off by itself.
 {
+const B=globalThis.Bulletin;
 const T='https://ottawatourism.ca/en/event-calendar/',MK='https://www.ottawachristmasmarket.com/';
 // first day, last day, time, title, place, price, free, link
 const EV=[
@@ -36,12 +37,11 @@ const EV=[
 ['2026-12-26','2027-04-04','9 a.m.','Skating at the Rink of Dreams','City Hall, to 11 p.m., ice permitting','Free',1,T+'rink-of-dreams'],
 ['2026-12-26','2027-01-02','','Magic of Lights','Wesley Clover Parks, by car','',0,T+'magic-of-lights'],
 ['2026-12-26','2027-01-03','','Winter Wonders','Canada Science and Technology Museum','',0,'https://ingenium.ca/']];
-const SAVED=[['2026-12-26','Cloudy','High plus 4','Cloudy. Wind southwest 30 km/h gusting to 50. High plus 4.'],['2026-12-27','Sun and cloud','High plus 4','A mix of sun and cloud. High plus 4.'],['2026-12-28','Chance of snow','High plus 3','Cloudy with 40 percent chance of snow. High plus 3.'],['2026-12-29','Snow likely','High plus 1','Cloudy with 60 percent chance of snow. High plus 1.'],['2026-12-30','Sun and cloud','High minus 5','A mix of sun and cloud. High minus 5.'],['2026-12-31','Chance of flurries','High minus 5','A mix of sun and cloud with 40 percent chance of flurries. High minus 5.'],['2027-01-01','Chance of flurries','High minus 5','A mix of sun and cloud with 40 percent chance of flurries. High minus 5.']];
 globalThis.Week={EV};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const today=Bulletin.localNow().slice(0,10),at=d=>new Date(d+'T12:00:00Z'),plus=(d,n)=>{const x=at(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
-const days=[...Array(7)].map((_,i)=>plus(today,i)); let sky=Object.fromEntries(SAVED.map(([d,...r])=>[d,r])),live=false,pick=today,free=false;
+const days=[...Array(7)].map((_,i)=>plus(today,i)); let sky={},live=false,pick=today,free=false;
 const deg=s=>{const m=/(plus|minus|zero)\s*(\d+)?/i.exec(s||'');return m?(/zero/i.test(m[1])?'0':(/minus/i.test(m[1])?'−':'')+(m[2]||''))+'°':''};
 const word=s=>/thunder/i.test(s)?'Thunderstorms':/freezing/i.test(s)?'Freezing rain':/snow/i.test(s)?(/[1-5]0 percent/.test(s)?'Chance of snow':'Snow likely'):/flurr/i.test(s)?(/[1-5]0 percent/.test(s)?'Chance of flurries':'Flurries'):/rain|shower|drizzle/i.test(s)?(/[1-5]0 percent/.test(s)?'Chance of rain':'Rain'):/mix of sun|partly/i.test(s)?'Sun and cloud':/sunny|clear/i.test(s)?'Sunny':'Cloudy';
 const on=d=>EV.filter(e=>e[0]<=d&&d<=e[1]&&(!free||e[6]));
@@ -53,12 +53,14 @@ function paint(){document.querySelectorAll('[data-week]').forEach(w=>{
  const u=el('ul'),l=on(pick);l.forEach(e=>{const i=el('li'),a=el('a','',e[3]);a.href=e[7];i.append(el('small','',[e[2],e[5]].filter(Boolean).join(', ')||(e[0]===e[1]?'Time on the event page':'All week')),a,el('span','',e[4]));u.append(i)});
  P.replaceChildren(h,l.length?u:el('p','',free?'Nothing free on our list for this day yet.':'Nothing on our list for this day yet.'));
  w.querySelector('.wk-free input').checked=free;
- w.querySelector('.wk-src').textContent=(live?'Forecast from Environment Canada, read just now.':sky[today]?'Forecast from Environment Canada, saved December 26.':'')+' Listings gathered December 26; check before you go.';
+ w.querySelector('.wk-src').textContent=(live?'Forecast from Environment Canada, read just now.':sky[today]?`Forecast from Environment Canada, read ${B.day(SNAPSHOT.at,today)} at ${B.clock(SNAPSHOT.at)}`.replace(/\.?$/,'.'):'')+' Listings gathered December 26; check before you go.';
 })}
 document.querySelectorAll('.wk-free input').forEach(i=>i.onchange=()=>{free=i.checked;paint()});
 paint();
-fetch('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-118?f=json&lang=en').then(r=>r.ok?r.json():Promise.reject()).then(j=>{const F=j.properties.forecastGroup.forecasts,n={};
- F.forEach(f=>{const p=f.period?.textForecastName?.en||'',x=f.textSummary?.en||'',i=/^today$/i.test(p)?0:/night/i.test(p)?-1:days.findIndex(d=>DAY[at(d).getUTCDay()]===p);if(i>=0&&!n[days[i]])n[days[i]]=[word(x),(/(High|Temperature)[^.]*/i.exec(x)||[''])[0],x.replace(/ UV index.*$/,'')]});
+// [name of the period, its text] from the weather office, laid on the days that follow `from`
+const lay=(F,from)=>{const n={},D=[...Array(7)].map((_,i)=>plus(from,i));F.forEach(([p,x])=>{const i=/^today$/i.test(p)?0:/night/i.test(p)?-1:D.findIndex(d=>DAY[at(d).getUTCDay()]===p);if(i>=0&&!n[D[i]])n[D[i]]=[word(x),(/(High|Temperature)[^.]*/i.exec(x)||[''])[0],x.replace(/ UV index.*$/,'')]});return n};
+if(SNAPSHOT.forecast){sky=lay(SNAPSHOT.forecast,SNAPSHOT.at.slice(0,10));paint()}
+fetch('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-118?f=json&lang=en').then(r=>r.ok?r.json():Promise.reject()).then(j=>{const n=lay(j.properties.forecastGroup.forecasts.map(f=>[f.period?.textForecastName?.en||'',f.textSummary?.en||'']),today);
  if(Object.keys(n).length){sky=n;live=true;paint()}}).catch(()=>{});
 document.querySelectorAll('.cal-g li').forEach(l=>l.classList.toggle('past',l.dataset.d<today));
 

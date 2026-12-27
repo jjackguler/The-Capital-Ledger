@@ -30,7 +30,7 @@ function paintCity(){
  // the city first: at most three of the eight cards are federal
  let fed=0;const list=W.rank(items,today()).filter(i=>!W.federal(i)||++fed<=3).slice(0,8);
  box.replaceChildren(...list.map(i=>card({desk:i.desk,title:i.title,href:i.link,outside:true,urgent:i.hot,meta:W.from(i.link)+', '+when(i),ours:OURS[i.link.split('/').pop()]})));
- if(note)note.textContent=stop(origin==='live'?`Read from the city’s news feed at ${B.clock(B.localNow())}.`:origin==='record'?`From our hourly record of the official notices, last read ${stamped(stamp)}.`:`A copy of the official notices saved ${B.day(SNAPSHOT.at,B.localNow())}.`);
+ if(note)note.textContent=stop(origin==='live'?`Read from the city’s news feed at ${B.clock(B.localNow())}.`:origin==='record'?`From our own record of the official notices, last read ${stamped(stamp)}.`:`A copy of the official notices saved ${B.day(SNAPSHOT.at,B.localNow())}.`);
 }
 // a time, with its day when that day is not today
 const stamped=iso=>{const t=B.localNow(new Date(iso));return (t.slice(0,10)===today()?'':B.day(t,B.localNow())+' ')+'at '+B.clock(t)};
@@ -47,9 +47,10 @@ function paintNow(s){
 addEventListener('ledger:live',e=>paintNow(e.detail));
 
 items=(SNAPSHOT.city||[]).map(([date,desk,title,slug])=>({date,desk,title,link:'https://ottawa.ca/en/city-hall/city-news/newsroom/'+slug,urgent:W.urgent(title)})).concat((SNAPSHOT.ncc||[]).map(([date,desk,title,slug,urgent])=>({date,desk,title,link:'https://ncc-ccn.gc.ca/news/'+slug,urgent:!!urgent}))).concat((SNAPSHOT.federal||[]).map(([date,desk,title,link])=>({date,desk,title,link,urgent:false})));
+if(SNAPSHOT.wire){items=SNAPSHOT.wire.items.filter(W.valid);stamp=SNAPSHOT.wire.built;origin='record'}
 paintCity();
 (async()=>{
  try{const got=W.readFeed(await get(W.FEED,'text'));if(got.length>=3){items=[...got,...items.filter(i=>W.from(i.link)!=='City of Ottawa')];origin='live';paintCity()}}catch{}
- try{const j=await get(RECORD+'?t='+Math.floor(Date.now()/6e5),'json');const got=(j.items||[]).filter(W.valid);if(got.length>=3&&Date.parse(j.built)>Date.parse(SNAPSHOT.at)){if(origin==='live'){const n=got.filter(i=>W.from(i.link)!=='City of Ottawa');if(n.length)items=[...items.filter(i=>W.from(i.link)==='City of Ottawa'),...n]}else{items=got;origin='record';stamp=j.built}paintCity()}}catch{}
+ try{const j=await get(RECORD+'?t='+Math.floor(Date.now()/6e5),'json');const got=(j.items||[]).filter(W.valid);if(got.length>=3&&Date.parse(j.built)>Date.parse(SNAPSHOT.wire?.built||0)){if(origin==='live'){const n=got.filter(i=>W.from(i.link)!=='City of Ottawa');if(n.length)items=[...items.filter(i=>W.from(i.link)==='City of Ottawa'),...n]}else{items=got;origin='record';stamp=j.built}paintCity()}}catch{}
 })();
 }

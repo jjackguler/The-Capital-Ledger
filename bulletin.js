@@ -21,7 +21,9 @@ const make=(id,type,msg,pri,start,end,lon,lat)=>({id,type,text:plain(msg),pri,st
  rank:(type==='INCIDENT'?100:0)+({HIGH:30,MEDIUM:15,UNKNOWN:12,LOW:4}[pri]||8)+(/\b(417|416|174)\b/.test(msg)?20:0)+(/\bclosed\b/i.test(msg)?10:0)});
 
 const events=(list,now)=>list.filter(e=>!e.end||e.end>now).map(e=>({...e,soon:!!e.start&&e.start>now})).sort((a,b)=>a.soon-b.soon||b.rank-a.rank);
-const readEvents=j=>j.events.filter(e=>e.status!=='ARCHIVED').map(e=>{let g=[];try{g=JSON.parse(e.geodata.coordinates).flat(3)}catch{}const s=e.schedule||[];return make(e.id,e.eventType,e.message||e.headline||'',(e.priority||'').toUpperCase(),s[0]?.startDateTime||'',s[s.length-1]?.endDateTime||'',+g[0]||null,+g[1]||null)});
+// rows as the city wrote them, then the same rows in plain words
+const rows=j=>j.events.filter(e=>e.status!=='ARCHIVED').map(e=>{let g=[];try{g=JSON.parse(e.geodata.coordinates).flat(3)}catch{}const s=e.schedule||[];return [e.id,e.eventType,e.message||e.headline||'',(e.priority||'').toUpperCase(),s[0]?.startDateTime||'',s[s.length-1]?.endDateTime||'',+g[0]||null,+g[1]||null]});
+const readEvents=j=>rows(j).map(a=>make(...a));
 const readSky=j=>{const p=j.properties,c=p.currentConditions||{},v=x=>x?.value?.en;
  return {temp:Math.round(v(c.temperature)),sky:(c.condition?.en||'').toLowerCase(),wind:+v(c.wind?.speed)||0,gust:+v(c.wind?.gust)||0,
   warn:(p.warnings||[]).filter(w=>!/ended/i.test(w.type?.en||'')).map(w=>{const s=(w.description?.en||'').toLowerCase();return s[0]?.toUpperCase()+s.slice(1)}).filter(Boolean),
@@ -81,5 +83,5 @@ function script({now,events:list,weather:w,live=true}){
  o.push(['news',"That's the city for now. We'll be right here."]);
  return o;
 }
-return {localNow,clock,day,plain,make,events,readEvents,readSky,script,read,sayEvent,last,KINDS};
+return {localNow,clock,day,plain,make,events,rows,readEvents,readSky,script,read,sayEvent,last,KINDS};
 })();
