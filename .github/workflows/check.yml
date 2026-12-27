@@ -1,0 +1,12 @@
+name: Address check
+on: {push: {branches: [claude/privacy-check]}}
+permissions: {contents: read}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          sleep 20
+          for h in the-capital-ledger the-capital-ledger-jjackgulers-projects the-capital-ledger-git-main-jjackgulers-projects the-capital-ledger-byg373hxe-jjackgulers-projects; do for p in / /style.css /saved.js; do echo "RESULT $h $p $(curl -s -o b.txt -w '%{http_code} %{redirect_url}' https://$h.vercel.app$p | cut -c1-90) ledger=$(grep -ci 'capital ledger' b.txt)"; done; done
+          for u in "https://traffic.ottawa.ca/map/service/events?accept-language=en" "https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-118?f=json&lang=en" https://raw.githubusercontent.com/jjackguler/The-Capital-Ledger/day/day.json https://ottawa.ca/en/news.rss; do echo "CORS $u $(curl -s -o /dev/null -D - -H 'Origin: https://the-capital-ledger-jjackgulers-projects.vercel.app' "$u" | grep -i 'HTTP/\|access-control-allow-origin' | tr -d '\r' | tr '\n' ' ')"; done
